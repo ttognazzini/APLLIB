@@ -429,7 +429,7 @@ Dcl-Proc BuildSQLStatement;
     from flelog +
     Where (fleLib,fleNme) = (''' + %trim(fleLib) + ''',''' + %trim(fleNme) + ''') +
   )';
-  Where = 'and';
+  Where = 'Where';
 
   // Get the total number of records before any filters, this is used for a message at the bottom
   Exec SQL Prepare sqlStm3 From :sqlStm;
@@ -440,7 +440,8 @@ Dcl-Proc BuildSQLStatement;
 
   // Filter on field name if entered
   If fldNmeFlt > '';
-    sqlStm += ' and upper(fldNme) = ''' + %upper(fldNmeFlt) + '''';
+    sqlStm += ' ' + Where + ' upper(fldNme) = ''' + %upper(fldNmeFlt) + '''';
+    Where = 'and';
   EndIf;
 
   // Select Search Values
@@ -450,8 +451,11 @@ Dcl-Proc BuildSQLStatement;
   EndIf;
 
   // handle position to if any position to values are entered
-  // Find the record number of the entered position to data and sets the current row to it
-  If pos<>posDefault;
+  // Find the record number of the entered position to data and sets the current row to it. CRTDTM sorts
+  // newest first, so it positions here; PositionSFL counts the rows before as the ones that are less.
+  If pos.crtDtm <> '';
+    PositionDate();
+  ElseIf pos<>posDefault;
     PositionSFL();
   EndIf;
 
@@ -466,6 +470,26 @@ Dcl-Proc BuildSQLStatement;
 
   // Get total number of records for selected data
   Exec SQL Get DIAGNOSTICS :numberOfRows = DB2_NUMBER_ROWS;
+
+End-Proc;
+
+
+// Find the record number of an entered create date. The dates sort newest first, so the rows before it are the
+// ones whose date, compared on as many characters as were entered, is later.
+Dcl-Proc PositionDate;
+  Dcl-S sqlStmPos Varchar(10000);
+  Dcl-S dteLen int(5);
+
+  dteLen = %len(%trim(pos.crtDtm));
+  sqlStmPos = sqlStm + ' ' + Where + ' substr(CRTDTM, 1, ' + %char(dteLen) + ') > ''' + %trim(pos.crtDtm) + '''';
+
+  Exec SQL Prepare sqlStmDte From :sqlStmPos;
+  Exec SQL Declare sqlCrsDte insensitive Cursor For sqlStmDte;
+  Exec SQL Open sqlCrsDte;
+  Exec SQL Get Diagnostics :currentRow = DB2_NUMBER_ROWS;
+  Exec SQL Close sqlCrsDte;
+
+  Clear pos;
 
 End-Proc;
 
