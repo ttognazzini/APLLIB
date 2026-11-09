@@ -3,7 +3,9 @@ Ctl-Opt Option(*SrcStmt) Main(Main) srtseq(*langidshr) DftActGrp(*No) BndDir('AP
 
 // Purge Journal Receivers
 
-Dcl-F PRGJRNO1 Printer oflind(overFlow) usropn ;
+// Qualified to this program's own library, the library list of a scheduled job may not have it.
+Dcl-S prtFile char(21);
+Dcl-F PRGJRNO1 Printer oflind(overFlow) usropn extfile(prtFile);
 
 /Copy QSRC,BASFNCV1PR // prototypes for all #$ procedures
 
@@ -55,11 +57,12 @@ Dcl-Proc Main;
   prgDte = %char(%date() - %days(prgDys):*iso) ;
   #$CMD('OVRPRTF PRGJRNO1 HOLD(*YES)');
 
+  prtFile = %trim(psdsPgmLib) + '/PRGJRNO1';
   If prtOpt <> '*NOLIST';
     Open PRGJRNO1;
   EndIf;
 
-  // Build fields for the headar record and print it
+  // Build fields for the header record and print it
   If purge = '*YES';
     hdr2 = '';
   Else;
@@ -158,9 +161,16 @@ Dcl-Proc Main;
   sqlStm += ' Order by journal_receiver_library, detach_timestamp';
 
   // Loop through Journal entries, print and delete each one.
+  // A failed prepare or open must end the job in error, not print an empty report and end normally.
   Exec SQL Prepare sqlStm from :sqlStm;
+  If sqlState >= '02';
+    #$SNDMSG('PRGJRNRCV statement not valid, ' + #$SQLMessage(sqlCode):'*ESCAPE');
+  EndIf;
   Exec SQL Declare sqlCrs cursor for sqlStm;
   Exec SQL Open sqlCrs;
+  If sqlState >= '02';
+    #$SNDMSG('PRGJRNRCV could not read journal receivers, ' + #$SQLMessage(sqlCode):'*ESCAPE');
+  EndIf;
   Clear dta;
   Exec SQL Fetch Next from sqlCrs into :dta;
   DoW sqlState < '02';
@@ -208,6 +218,9 @@ Dcl-Proc Main;
     totSiz += jrnSiz;
     Exec SQL Fetch Next from sqlCrs into :dta;
   EndDo;
+  If sqlState > '02000';
+    #$SNDMSG('PRGJRNRCV stopped reading journal receivers, ' + #$SQLMessage(sqlCode):'*ESCAPE');
+  EndIf;
   Exec SQL Close sqlCrs;
 
   // Add last library total
