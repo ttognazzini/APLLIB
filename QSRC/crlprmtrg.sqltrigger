@@ -1,0 +1,85 @@
+/************************************************************************/
+/* This source code was auto created via the APLLIB/FLEMST command. Do  */
+/* not manually update this or it will get overlaid if generated again. */
+/************************************************************************/
+
+Create or Replace Trigger CRLPRMTRG
+before Insert or Update on CRLPRM
+Referencing new row as n old row as o
+for each row mode db2row
+
+Begin
+  Declare pgm_name VARCHAR(100);
+
+  /* On create, or update and a field changes, set the mntXXX values */
+  If inserting or
+     (updating and (
+        n.active_row is distinct from o.active_row
+       or n.curl_email_parameter_id is distinct from o.curl_email_parameter_id
+       or n.system_name is distinct from o.system_name
+       or n.description is distinct from o.description
+       or n.from_email_address is distinct from o.from_email_address
+       or n.from_email_name is distinct from o.from_email_name
+       or n.email_server is distinct from o.email_server
+       or n.email_port is distinct from o.email_port
+       or n.email_security is distinct from o.email_security
+       or n.verify_certificate is distinct from o.verify_certificate
+       or n.certificate_path is distinct from o.certificate_path
+       or n.sign_in_method is distinct from o.sign_in_method
+       or n.sign_in_user is distinct from o.sign_in_user
+       or n.token_url is distinct from o.token_url
+       or n.oauth_client is distinct from o.oauth_client
+       or n.oauth_scope is distinct from o.oauth_scope
+       or n.allowed_domains is distinct from o.allowed_domains
+       or n.log_days is distinct from o.log_days
+       or n.detail_days is distinct from o.detail_days
+       or n.copy_email is distinct from o.copy_email
+       or n.copy_days is distinct from o.copy_days
+       or n.copy_maximum is distinct from o.copy_maximum
+       or n.copy_path is distinct from o.copy_path
+  )) Then
+    /* A real program on the call stack, if there is one.  Trimmed
+       because this returns CHAR(10). */
+    Set pgm_name = Trim ( Coalesce ( APLLIB.current_program() , '' ) ) ;
+
+    /* Nothing on the stack means the request arrived over SQL.  Take the
+       page the client declared, then whatever the client calls itself. */
+    If pgm_name = '' Then
+      Set pgm_name =
+        Trim ( Left ( Trim ( Coalesce ( Current Client_ProgramID , '' ) )
+                    , 100 ) ) ;
+    End If ;
+    If pgm_name = '' Then
+      Set pgm_name =
+        Trim ( Left ( Trim ( Coalesce ( Current Client_ApplName , '' ) )
+                    , 100 ) ) ;
+    End If ;
+
+    /* On create set the crtXXX values */
+    If Inserting Then
+      set n.create_time_stamp = current timestamp,
+          n.create_user = user,
+          n.create_job = job_name,
+          n.create_program = pgm_name;
+    End If ;
+
+    set n.maintenance_time_stamp = current timestamp,
+        n.maintenance_user = user,
+        n.maintenance_job = job_name,
+        n.maintenance_program = pgm_name;
+
+  End If;
+
+  /* Add all audited columns */
+
+  /* Trim all varchar columns */
+  set n.email_server = trim(n.email_server);
+  set n.certificate_path = trim(n.certificate_path);
+  set n.sign_in_user = trim(n.sign_in_user);
+  set n.token_url = trim(n.token_url);
+  set n.oauth_client = trim(n.oauth_client);
+  set n.oauth_scope = trim(n.oauth_scope);
+  set n.allowed_domains = trim(n.allowed_domains);
+  set n.copy_path = trim(n.copy_path);
+
+End

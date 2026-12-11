@@ -1,0 +1,94 @@
+/************************************************************************/
+/* This source code was auto created via the APLLIB/FLEMST command. Do  */
+/* not manually update this or it will get overlaid if generated again. */
+/************************************************************************/
+
+Create or Replace Trigger CRLLOGTRG
+before Insert or Update on CRLLOG
+Referencing new row as n old row as o
+for each row mode db2row
+
+Begin
+  Declare pgm_name VARCHAR(100);
+
+  /* On create, or update and a field changes, set the mntXXX values */
+  If inserting or
+     (updating and (
+        n.active_row is distinct from o.active_row
+       or n.curl_email_log_id is distinct from o.curl_email_log_id
+       or n.system_name is distinct from o.system_name
+       or n.email_status is distinct from o.email_status
+       or n.send_program is distinct from o.send_program
+       or n.from_email_address is distinct from o.from_email_address
+       or n.to_recipient_list is distinct from o.to_recipient_list
+       or n.cc_recipient_list is distinct from o.cc_recipient_list
+       or n.subject_text is distinct from o.subject_text
+       or n.message_type is distinct from o.message_type
+       or n.email_body is distinct from o.email_body
+       or n.message_path is distinct from o.message_path
+       or n.attachment_list is distinct from o.attachment_list
+       or n.attachment_count is distinct from o.attachment_count
+       or n.email_size is distinct from o.email_size
+       or n.email_server is distinct from o.email_server
+       or n.email_port is distinct from o.email_port
+       or n.email_security is distinct from o.email_security
+       or n.sign_in_method is distinct from o.sign_in_method
+       or n.sign_in_user is distinct from o.sign_in_user
+       or n.email_message_id is distinct from o.email_message_id
+       or n.curl_exit_code is distinct from o.curl_exit_code
+       or n.server_reply is distinct from o.server_reply
+       or n.error_message is distinct from o.error_message
+       or n.copy_path is distinct from o.copy_path
+       or n.original_log_id is distinct from o.original_log_id
+       or n.reply_to_email_address is distinct from o.reply_to_email_address
+  )) Then
+    /* A real program on the call stack, if there is one.  Trimmed
+       because this returns CHAR(10). */
+    Set pgm_name = Trim ( Coalesce ( APLLIB.current_program() , '' ) ) ;
+
+    /* Nothing on the stack means the request arrived over SQL.  Take the
+       page the client declared, then whatever the client calls itself. */
+    If pgm_name = '' Then
+      Set pgm_name =
+        Trim ( Left ( Trim ( Coalesce ( Current Client_ProgramID , '' ) )
+                    , 100 ) ) ;
+    End If ;
+    If pgm_name = '' Then
+      Set pgm_name =
+        Trim ( Left ( Trim ( Coalesce ( Current Client_ApplName , '' ) )
+                    , 100 ) ) ;
+    End If ;
+
+    /* On create set the crtXXX values */
+    If Inserting Then
+      set n.create_time_stamp = current timestamp,
+          n.create_user = user,
+          n.create_job = job_name,
+          n.create_program = pgm_name;
+    End If ;
+
+    set n.maintenance_time_stamp = current timestamp,
+        n.maintenance_user = user,
+        n.maintenance_job = job_name,
+        n.maintenance_program = pgm_name;
+
+  End If;
+
+  /* Add all audited columns */
+
+  /* Trim all varchar columns */
+  set n.to_recipient_list = trim(n.to_recipient_list);
+  set n.cc_recipient_list = trim(n.cc_recipient_list);
+  set n.subject_text = trim(n.subject_text);
+  set n.email_body = trim(n.email_body);
+  set n.message_path = trim(n.message_path);
+  set n.attachment_list = trim(n.attachment_list);
+  set n.email_server = trim(n.email_server);
+  set n.sign_in_user = trim(n.sign_in_user);
+  set n.email_message_id = trim(n.email_message_id);
+  set n.server_reply = trim(n.server_reply);
+  set n.error_message = trim(n.error_message);
+  set n.copy_path = trim(n.copy_path);
+  set n.reply_to_email_address = trim(n.reply_to_email_address);
+
+End

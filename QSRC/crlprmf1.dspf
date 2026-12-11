@@ -1,0 +1,163 @@
+     A* Curl Email Parameters - List
+     A*
+     A                                      DSPSIZ(24 80 *DS3)
+     A                                      REF(*LIBL/APLDCT)
+     A                                      CHGINPDFT(CS UL)
+     A                                      ALTHELP(CA01)
+     A                                      HELP
+     A                                      PRINT(*LIBL/QSYSPRT)
+     A*------------------------------------------------------------------------
+     A                                      HLPTITLE('Curl Email Parameters - -
+     A                                      List')
+     A          R SFL                       SFL
+     A            SEL@           1A  P
+     A            ROWCLR@        1A  P
+     A            KEY       R        H      REFFLD(CRLPRMIDN)
+     A            SEL       R        B  9  2REFFLD(OPTION)
+     A                                      DSPATR(&SEL@)
+     A            SYSNME    R        O  9  5DSPATR(&ROWCLR@)
+     A            DES       R        O  9 14DSPATR(&ROWCLR@)
+     A            SGNMTD    R        O  9 55DSPATR(&ROWCLR@)
+     A            ACVDES    R        O  9 66DSPATR(&ROWCLR@)
+     A*------------------------------------------------------------------------
+     A          R SFLCTL                    SFLCTL(SFL)
+     A                                      PAGEUP
+     A                                      PAGEDOWN
+     A                                      CF01
+     A                                      CF02
+     A                                      CF03
+     A                                      CF04
+     A                                      CF05
+     A                                      CF06
+     A                                      CF07
+     A                                      CF08
+     A                                      CF09
+     A                                      CF10
+     A                                      CF11
+     A                                      CF12
+     A                                      CF13
+     A                                      CF14
+     A                                      CF15
+     A                                      CF16
+     A                                      CF17
+     A                                      CF18
+     A                                      CF19
+     A                                      CF20
+     A                                      CF21
+     A                                      CF22
+     A                                      CF23
+     A                                      CF24
+     A                                      RTNCSRLOC(*WINDOW &CSRROW &CSRCOL)
+     A                                      RTNCSRLOC(&CSRRCD &CSRFLD &CSRPOS)
+     A                                      CSRLOC(OUTROW     OUTCOL)
+     A                                      OVERLAY
+     A                                      SFLCSRRRN(&CSRRRN1)
+     A  51                                  SFLDSP
+     A N50                                  SFLDSPCTL
+     A  50                                  SFLCLR
+     A                                      SFLSIZ(&SFLSIZ)
+     A                                      SFLPAG(0014)
+     A*                                     Start automated help text informatio
+     A          H                           HLPPNLGRP(CRLPRMD1 CRLPRMP1)
+     A                                      HLPARA(01 001 01 001)
+     A          H                           HLPPNLGRP('ENVIRONMNT' CRLPRMP1)
+     A                                      HLPARA(*FLD ENVIRONMNT)
+     A          H                           HLPPNLGRP('PGMNME' CRLPRMP1)
+     A                                      HLPARA(*FLD PGMNME)
+     A          H                           HLPPNLGRP('MDE' CRLPRMP1)
+     A                                      HLPARA(*FLD MDE)
+     A          H                           HLPPNLGRP('SCHVAL' CRLPRMP1)
+     A                                      HLPARA(*FLD SCHVAL)
+     A          H                           HLPPNLGRP('OPTIONS' CRLPRMP1)
+     A                                      HLPARA(*FLD OPTIONS)
+     A          H                           HLPPNLGRP('OPTIONS' CRLPRMP1)
+     A                                      HLPARA(08 002 22 003)
+     A          H                           HLPPNLGRP('SYSNME' CRLPRMP1)
+     A                                      HLPARA(08 005 22 012)
+     A          H                           HLPPNLGRP('DES' CRLPRMP1)
+     A                                      HLPARA(08 014 22 053)
+     A          H                           HLPPNLGRP('SGNMTD' CRLPRMP1)
+     A                                      HLPARA(08 055 22 064)
+     A          H                           HLPPNLGRP('ACVDES' CRLPRMP1)
+     A                                      HLPARA(08 066 22 073)
+     A*                                     End Automated help text information
+     A            OUTRRN1        4S 0H      SFLRCDNBR
+     A            OUTROW         3S 0H
+     A            OUTCOL         3S 0H
+     A            CSRRRN1        5S 0H
+     A            CSRRCD        10A  H
+     A            CSRFLD        10A  H
+     A            CSRPOS         4S 0H
+     A            CSRROW         3S 0H
+     A            CSRCOL         3S 0H
+     A            SFLSIZ         5S 0P
+     A            SEL1@          1A  P
+     A            SYSNME1@       1A  P
+     A            DES1@          1A  P
+     A            SGNMTD1@       1A  P
+     A            ACVDES1@       1A  P
+     A                                  1  2DATE
+     A                                      EDTWRD('0  /  /  ')
+     A                                  1 11TIME
+     A                                      EDTWRD(' 0:  :  ')
+     A            ENVIRONMNT    40A  O  1 21MSGID(AAA 0000 ENVIRONMNT)
+     A            PGMNME    R        O  1 70
+     A            MDE       R        O  2  2
+     A                                  2 30'Curl Email Parameters'
+     A                                      COLOR(WHT)
+     A                                  2 70USER
+     A            OPTIONS       79A  O  6  1COLOR(BLU)
+     A                                  4  1'Search:'
+     A            SCHVAL    R        B  4  9
+     A                                  7  1'Sel'
+     A                                      DSPATR(UL)
+     A                                      COLOR(WHT)
+     A                                  7  5'System  '
+     A                                      DSPATR(HI)
+     A                                      DSPATR(UL)
+     A                                  7 14'Description                       -
+     A                                            '
+     A                                      DSPATR(HI)
+     A                                      DSPATR(UL)
+     A                                  7 55'Sign-in   '
+     A                                      DSPATR(HI)
+     A                                      DSPATR(UL)
+     A                                  7 66'Active  '
+     A                                      DSPATR(HI)
+     A                                      DSPATR(UL)
+     A            SEL1      R        B  8  2REFFLD(OPTION)
+     A                                      DSPATR(&SEL1@)
+     A            SYSNME1   R        B  8  5REFFLD(SYSNME)
+     A                                      DSPATR(&SYSNME1@)
+     A            DES1      R        B  8 14REFFLD(DES)
+     A                                      DSPATR(&DES1@)
+     A                                      CHECK(LC)
+     A            SGNMTD1   R        B  8 55REFFLD(SGNMTD)
+     A                                      DSPATR(&SGNMTD1@)
+     A                                      CHECK(LC)
+     A            ACVDES1   R        B  8 66REFFLD(ACVDES)
+     A                                      DSPATR(&ACVDES1@)
+     A                                      CHECK(LC)
+     A*
+     A*------------------------------------------------------------------------
+     A          R FOOTER                    OVERLAY
+     A*                                     Start automated help text informatio
+     A          H                           HLPPNLGRP(CRLPRMD1 CRLPRMP1)
+     A                                      HLPARA(01 001 01 001)
+     A          H                           HLPPNLGRP('FNCKEYS' CRLPRMP1)
+     A                                      HLPARA(*FLD FNCKEYS)
+     A*                                     End Automated help text information
+     A            FNCKEYS       79A  O 23  2COLOR(BLU)
+      *
+      *------------------------------------------------------------------------
+     A          R MSGRCD                    TEXT('MSG SFL RECORD')
+     A                                      SFL SFLMSGRCD(24)
+     A            MSGKEY                    SFLMSGKEY
+     A            CALLSTK                   SFLPGMQ
+      *
+      *------------------------------------------------------------------------
+     A          R MSGCTL                    TEXT('MSG SFL CONTROL')
+     A                                      OVERLAY SFLCTL(MSGRCD) SFLSIZ(10)
+     A                                      SFLPAG(1) SFLDSPCTL SFLDSP SFLINZ
+     A N99                                  SFLEND
+     A            CALLSTK                   SFLPGMQ

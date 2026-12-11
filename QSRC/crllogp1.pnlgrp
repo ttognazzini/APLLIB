@@ -1,0 +1,243 @@
+:PNLGRP.
+.*---------------------------------------------------------------------
+:HELP   NAME=CRLLOGD1.Curl Email History - List
+:p.Every email SNDCURLEML has tried to send from this system, newest
+first: sent ones, and the ones the server refused, the settings blocked
+or that failed. A red row was not sent.
+:p.5=View shows everything the log holds about an email; Enter there
+shows its conversation with the server, the first place to look when
+an email did not arrive.
+:p.6=Resend sends the email again to its own addresses. 7=Forward sends
+it to other addresses, yours to start with. Either way you can change
+the addresses first, and it goes as a new email with its own log row.
+:p.Type in Search to show only the emails with that text in any column.
+F13 filters the list: statuses to show or leave out, a range of times
+sent, and part of a To address. The line above the list positions it;
+options are typed beside an email, not on that line.
+:p.The purge (command CRLPURGE) removes old emails by the days set with
+command CRLPRM.
+:p.This screen is for IT only.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ENVIRONMNT'.Environment
+:XH3.Environment
+:p.This field shows what environment the program is being run in. It may
+show the company name for the production environment or something like Test
+for a test environment.
+:P.Screen: CRLLOGF1 Field: ENVIRONMNT
+Type: CHAR(40)
+Location: (1,47)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='PGMNME'.Program Name
+:XH3.Program Name
+:p.This is the name of the program being run. It is helpful to reference
+when contacting I/T.
+:P.Screen: CRLLOGF1 Field: PGMNME
+Type: CHAR(10)
+Location: (1,122)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='MDE'.Program Mode
+:XH3.Program Mode
+:p.Many programs can be called in different modes. This field shows what
+mode the program is running in. The following are some common modes.
+:ul.
+:li.View/Inquiry - The information on the screen is display only, it cannot
+be updated.
+:li.Update/Revise - The data on the screen can be changed.
+:li.Add - A new record can be added.
+:li.Deactivate - The entry will be deactivated when the Enter key is pressed.
+:li.Reinstate/Reactivate - The entry will be reinstated when the Enter key
+is pressed.
+:eul.
+:P.Screen: CRLLOGF1 Field: MDE
+Type: CHAR(10)
+Location: (2,2)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SCHVAL'.Search
+:XH3.Search
+:p.The search field is used on most list screens. It allows for a generic
+search over all columns in the list.
+:p.For example, on a vendor list screen, entering TX and Comp in the search
+field will show any vendor that has TX in either the name or address, or any
+other field for that matter. And also, has the letters comp in any of the
+columns. This allows for a quick filter by state and name. However, since it
+searches all fields, it will find entries with TX in the name as well. This
+does not happen much with TX, but if searching for California, CA, you will
+get a lot of entries that CA in the name, not just in the address.
+:p.The search also handle quoted strings using double quotes. Entering a value
+in double quotes will ensure that the value is found exactly as entered. For
+example, if the search string is AMERICAN CAST, the list will include vendors
+AMERICAN CASTING and AMERICAN SPINCAST, because both have both words in the
+search term. If you only wanted to find AMERICAN CASTING, a search term of
+"AMERICAN CAST" can be entered. This will only find vendors with the two words
+next to each other, including the space. With this search term AMERICAN
+CASTINGS would show up, but AMERICAN SPINCAST would not.
+:P.Screen: CRLLOGF1 Field: SCHVAL
+Type: CHAR(40)
+Location: (4,9)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME=OPTIONS.Program Options
+:XH3.Program Options
+:P.Program options are entered in front of any entry in the list or on the
+entry line at the top of the list.
+:P.This program includes the following options.
+:UL.
+:LI.:HP2.5=View:EHP2.
+Option 5 is used on list screens to view details about an entry in the
+list. It opens the detail screen for the type of entry in the list. The
+detail screen is opened in view only mode.
+:LI.:HP2.6=Resend:EHP2.
+:p.Sends the email again to its own To and Cc addresses, which you can
+change first on the Send Again screen. It goes as a new email, with
+its own log row.
+:LI.:HP2.7=Forward:EHP2.
+:p.Sends the email to other addresses, your own to start with, on the
+Send Again screen. It goes as a new email, with its own log row.
+:EUL.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='CRTDTE1'.Sent
+:XH3.Sent
+:p.When the email was sent, or tried: the date and the time to the
+minute.
+:p.Type a date on the line above the list, like 2026-12-08, and press
+Enter to position the list to the newest email of that day. A date and
+time, like 2026-12-08 14, positions to that hour.
+:P.Screen: CRLLOGF1 Field: CRTDTE1
+Type: CHAR(16)
+Location: (8,5)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='STSDES1'.Status
+:XH3.Status
+:p.Accepted means the server took the email to deliver.
+:p.Refused means the server said no, for example to the sign-in or an
+address. Blocked means the settings stopped it before it was sent, for
+example an address outside Allowed Domains. Error means it could not be
+sent, for example the server could not be reached. Sending means it is
+being sent now, or the job ended before it finished.
+:p.Type a status on the line above the list and press Enter to position
+the list to it.
+:P.Screen: CRLLOGF1 Field: STSDES1
+Type: CHAR(8)
+Location: (8,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='TORLST1'.To
+:XH3.To
+:p.The addresses the email went to, as many as fit. 5=View shows them
+all, with the Cc addresses.
+:p.Type the start of an address on the line above the list and press
+Enter to position the list to it.
+:P.Screen: CRLLOGF1 Field: TORLST1
+Type: CHAR(40)
+Location: (8,31)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SBJTXT1'.Subject
+:XH3.Subject
+:p.The email's subject.
+:p.Type the start of a subject on the line above the list and press
+Enter to position the list to it.
+:P.Screen: CRLLOGF1 Field: SBJTXT1
+Type: CHAR(45)
+Location: (8,72)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='CRTUSR1'.User
+:XH3.User
+:p.The user whose job sent the email. 5=View shows the job and the
+program that ran SNDCURLEML.
+:p.Type a user on the line above the list and press Enter to position
+the list to it.
+:P.Screen: CRLLOGF1 Field: CRTUSR1
+Type: CHAR(10)
+Location: (8,118)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='CRTDTE'.Sent
+:XH3.Sent
+:p.When the email was sent, or tried: the date and the time to the
+minute.
+:p.Type a date on the line above the list, like 2026-12-08, and press
+Enter to position the list to the newest email of that day. A date and
+time, like 2026-12-08 14, positions to that hour.
+:P.Screen: CRLLOGF1 Field: CRTDTE
+Type: CHAR(16)
+Location: (9,5)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='STSDES'.Status
+:XH3.Status
+:p.Accepted means the server took the email to deliver.
+:p.Refused means the server said no, for example to the sign-in or an
+address. Blocked means the settings stopped it before it was sent, for
+example an address outside Allowed Domains. Error means it could not be
+sent, for example the server could not be reached. Sending means it is
+being sent now, or the job ended before it finished.
+:p.Type a status on the line above the list and press Enter to position
+the list to it.
+:P.Screen: CRLLOGF1 Field: STSDES
+Type: CHAR(8)
+Location: (9,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='TORLST'.To
+:XH3.To
+:p.The addresses the email went to, as many as fit. 5=View shows them
+all, with the Cc addresses.
+:p.Type the start of an address on the line above the list and press
+Enter to position the list to it.
+:P.Screen: CRLLOGF1 Field: TORLST
+Type: CHAR(40)
+Location: (9,31)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SBJTXT'.Subject
+:XH3.Subject
+:p.The email's subject.
+:p.Type the start of a subject on the line above the list and press
+Enter to position the list to it.
+:P.Screen: CRLLOGF1 Field: SBJTXT
+Type: CHAR(45)
+Location: (9,72)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='CRTUSR'.User
+:XH3.User
+:p.The user whose job sent the email. 5=View shows the job and the
+program that ran SNDCURLEML.
+:p.Type a user on the line above the list and press Enter to position
+the list to it.
+:P.Screen: CRLLOGF1 Field: CRTUSR
+Type: CHAR(10)
+Location: (9,118)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME=FNCKEYS.Function Keys
+:XH3.Function Keys
+:P.This screen has the following function keys
+:UL.
+:LI.:HP2.F1=Help:EHP2.
+F1 displays this help text. If used on a field, it includes the help text
+for that field. Otherwise, it shows the help text for the entire screen.
+:LI.:HP2.F3=Exit:EHP2.
+F3 exits a program. Any changes made on the screen will
+not be saved, unless the enter key is pressed first.
+:LI.:HP2.F5=Refresh:EHP2.
+F5 refreshes the screen. It will load the screen back to the state is would be
+in if it was just entered. This can be useful if a value is changed on
+another screen, or to just clear any changes made on the screen.
+:LI.:HP2.F12=Cancel:EHP2.
+F12 cancels out of the current screen. Any changes made on the screen will
+not be saved, unless the enter key is pressed first.
+:LI.:HP2.F13=Filter:EHP2.
+F3 shows the filter screen for a list program.
+:EUL.
+:EHELP.
+.*---------------------------------------------------------------------
+:EPNLGRP.

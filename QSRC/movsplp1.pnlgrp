@@ -1,0 +1,125 @@
+:PNLGRP.
+.*---------------------------------------------------------------------
+.* MOVSPLP1 - Help for command MOVSPLF (Move Spooled Files)
+.* 2026-12-11  New.  Ticket 4388.
+.*---------------------------------------------------------------------
+:HELP   NAME=MOVSPLF.Move Spooled Files - Help
+:P.The Move Spooled Files (MOVSPLF) command moves spooled files from one
+output queue to another.  Every file on the from queue that matches all
+the selections you give (spooled file, status, form type, user data and
+user) is moved; a selection left at *ALL matches everything.
+:P.Only the output queue changes.  A ready file stays ready, a held file
+stays held and a saved file stays saved; the file keeps its number, pages
+and every other attribute.  Files are moved oldest first, so they keep
+their order on the new queue.
+:P.Files that are open, being written, printing, waiting on a message or
+being sent are left where they are.  The completion message says how
+many were left.
+:P.The command ends with completion message CPF9897 saying how many files
+were moved, or escape message CPF9898 when a queue doesn't exist, both
+queues are the same, or a file could not be moved.  Each file that could
+not be moved has a diagnostic message before the escape message.  Nothing
+to move is not an error.  In a CL program use MONMSG MSGID(CPF9898).
+:P.This command replaces TK/MOVESPLF, a copy of the TAA Productivity
+Tools command MOVSPLF.  The keywords are the same.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='MOVSPLF/FROMOUTQ'.From output queue (FROMOUTQ) - Help
+:XH3.From output queue (FROMOUTQ)
+:P.The output queue the spooled files are on now.
+:P.This is a required parameter.
+:PARML.
+:PT.:PK def.*LIBL:EPK.
+:PD.The first library in the library list that has the queue.
+:PT.*CURLIB
+:PD.The current library of the job.
+:PT.:PV.library-name:EPV.
+:PD.The library the queue is in.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='MOVSPLF/TOOUTQ'.To output queue (TOOUTQ) - Help
+:XH3.To output queue (TOOUTQ)
+:P.The output queue the spooled files are moved to.  It must not be the
+same queue as the from queue.
+:P.This is a required parameter.
+:PARML.
+:PT.:PK def.*LIBL:EPK.
+:PD.The first library in the library list that has the queue.
+:PT.*CURLIB
+:PD.The current library of the job.
+:PT.:PV.library-name:EPV.
+:PD.The library the queue is in.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='MOVSPLF/FILE'.Spooled file (FILE) - Help
+:XH3.Spooled file (FILE)
+:P.Which spooled files to move, by name.
+:PARML.
+:PT.:PK def.*ALL:EPK.
+:PD.Any name.
+:PT.:PV.name:EPV.
+:PD.Only spooled files with this name, for example the printer file
+the report was written with.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='MOVSPLF/STATUS'.Status (STATUS) - Help
+:XH3.Status (STATUS)
+:P.Which spooled files to move, by status.  The status does not change
+when the file is moved.
+:PARML.
+:PT.:PK def.*ALL:EPK.
+:PD.Ready, held, saved and closed files.
+:PT.RDY
+:PD.Only ready files.
+:PT.HLD
+:PD.Only held files.
+:PT.SAV
+:PD.Only saved files (printed, and kept on the queue).
+:PT.CLO
+:PD.Only closed files (finished writing, waiting for the job to end).
+:EPARML.
+:P.Files that are open, being written, printing, waiting on a message or
+being sent are never moved.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='MOVSPLF/FORMTYPE'.Form type (FORMTYPE) - Help
+:XH3.Form type (FORMTYPE)
+:P.Which spooled files to move, by form type.
+:PARML.
+:PT.:PK def.*ALL:EPK.
+:PD.Any form type.
+:PT.*STD
+:PD.Only files with the standard form type.
+:PT.:PV.form-type:EPV.
+:PD.Only files with this form type.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='MOVSPLF/USRDTA'.User data (USRDTA) - Help
+:XH3.User data (USRDTA)
+:P.Which spooled files to move, by their user data.  Upper and lower case
+are different: put the value in quotes to give lower case letters.
+:PARML.
+:PT.:PK def.*ALL:EPK.
+:PD.Any user data.
+:PT.:PV.user-data:EPV.
+:PD.Only files with exactly this user data.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='MOVSPLF/USER'.User (USER) - Help
+:XH3.User (USER)
+:P.Which spooled files to move, by the user profile that owns them.
+:PARML.
+:PT.:PK def.*ALL:EPK.
+:PD.Any user.
+:PT.*CURRENT
+:PD.Only files owned by the user running the command.
+:PT.:PV.user-name:EPV.
+:PD.Only files owned by this user.
+:EPARML.
+:EHELP.
+:EPNLGRP.

@@ -1,0 +1,132 @@
+     A* Curl Email History - Server Conversation
+     A*
+     A                                      DSPSIZ(27 132 *DS4)
+     A                                      REF(*LIBL/APLDCT)
+     A                                      CHGINPDFT(CS UL)
+     A                                      ALTHELP(CA01)
+     A                                      HELP
+     A                                      PRINT(*LIBL/QSYSPRT)
+     A*------------------------------------------------------------------------
+     A                                      HLPTITLE('Curl Email History - Ser-
+     A                                      ver Conversation')
+     A          R SFL                       SFL
+     A            SEQNBR         5Y 0O  8  2EDTCDE(3)
+     A            DIRCDE         1A  O  8  9
+     A            LNETXT       121A  O  8 11
+     A*------------------------------------------------------------------------
+     A          R SFLCTL                    SFLCTL(SFL)
+     A                                      CF01
+     A                                      CF02
+     A                                      CF03
+     A                                      CF04
+     A                                      CF05
+     A                                      CF06
+     A                                      CF07
+     A                                      CF08
+     A                                      CF09
+     A                                      CF10
+     A                                      CF11
+     A                                      CF12
+     A                                      CF13
+     A                                      CF14
+     A                                      CF15
+     A                                      CF16
+     A                                      CF17
+     A                                      CF18
+     A                                      CF19
+     A                                      CF20
+     A                                      CF21
+     A                                      CF22
+     A                                      CF23
+     A                                      CF24
+     A                                      RTNCSRLOC(*WINDOW &CSRROW &CSRCOL)
+     A                                      RTNCSRLOC(&CSRRCD &CSRFLD &CSRPOS)
+     A                                      CSRLOC(OUTROW     OUTCOL)
+     A                                      OVERLAY
+     A                                      SFLCSRRRN(&CSRRRN1)
+     A  51                                  SFLDSP
+     A N50                                  SFLDSPCTL
+     A  50                                  SFLCLR
+     A N99                                  SFLEND(*MORE)
+     A                                      SFLSIZ(5001)
+     A                                      SFLPAG(0017)
+     A*                                     Start automated help text informatio
+     A          H                           HLPPNLGRP(CRLLOGD3 CRLLOGP3)
+     A                                      HLPARA(01 001 01 001)
+     A          H                           HLPPNLGRP('ENVIRONMNT' CRLLOGP3)
+     A                                      HLPARA(*FLD ENVIRONMNT)
+     A          H                           HLPPNLGRP('PGMNME' CRLLOGP3)
+     A                                      HLPARA(*FLD PGMNME)
+     A          H                           HLPPNLGRP('MDE' CRLLOGP3)
+     A                                      HLPARA(*FLD MDE)
+     A          H                           HLPPNLGRP('LOGIDN' CRLLOGP3)
+     A                                      HLPARA(*FLD LOGIDN)
+     A          H                           HLPPNLGRP('SBJTXT' CRLLOGP3)
+     A                                      HLPARA(*FLD SBJTXT)
+     A          H                           HLPPNLGRP('DIRCDE' CRLLOGP3)
+     A                                      HLPARA(08 009 22 009)
+     A          H                           HLPPNLGRP('LNETXT' CRLLOGP3)
+     A                                      HLPARA(08 011 22 131)
+     A          H                           HLPPNLGRP('SEQNBR' CRLLOGP3)
+     A                                      HLPARA(08 002 22 006)
+     A*                                     End Automated help text information
+     A            OUTRRN1        4S 0H      SFLRCDNBR
+     A            OUTROW         3S 0H
+     A            OUTCOL         3S 0H
+     A            CSRRRN1        5S 0H
+     A            CSRRCD        10A  H
+     A            CSRFLD        10A  H
+     A            CSRPOS         4S 0H
+     A            CSRROW         3S 0H
+     A            CSRCOL         3S 0H
+     A                                  1  2DATE
+     A                                      EDTWRD('0  /  /  ')
+     A                                  1 11TIME
+     A                                      EDTWRD(' 0:  :  ')
+     A            ENVIRONMNT    40A  O  1 47MSGID(AAA 0000 ENVIRONMNT)
+     A            PGMNME    R        O  1122
+     A            MDE       R        O  2  2
+     A                                  2 47'Curl Email History - Server Conver-
+     A                                      sation'
+     A                                      COLOR(WHT)
+     A                                  2122USER
+     A                                  4  2'Log Id'
+     A            LOGIDN         9Y 0O  4 22EDTCDE(3)
+     A                                  4 50'Subject'
+     A            SBJTXT        60A  O  4 62
+     A                                  5  2'> sent to the server   < from the -
+     A                                      server   * curl''s own notes   Sign-
+     A                                      -in lines show <hidden>'
+     A                                  7  2'Line '
+     A                                      DSPATR(HI)
+     A                                      DSPATR(UL)
+     A                                  7  9' '
+     A                                      DSPATR(HI)
+     A                                      DSPATR(UL)
+     A                                  7 11'Text                              -
+     A                                                                         -
+     A                                                                         -
+     A                                                       '
+     A                                      DSPATR(HI)
+     A                                      DSPATR(UL)
+     A          R FOOTER                    OVERLAY
+     A*                                     Start automated help text informatio
+     A          H                           HLPPNLGRP(CRLLOGD3 CRLLOGP3)
+     A                                      HLPARA(01 001 01 001)
+     A          H                           HLPPNLGRP('FNCKEYS' CRLLOGP3)
+     A                                      HLPARA(*FLD FNCKEYS)
+     A*                                     End Automated help text information
+     A            FNCKEYS      131A  O 26  2COLOR(BLU)
+      *
+      *------------------------------------------------------------------------
+     A          R MSGRCD                    TEXT('MSG SFL RECORD')
+     A                                      SFL SFLMSGRCD(27)
+     A            MSGKEY                    SFLMSGKEY
+     A            CALLSTK                   SFLPGMQ
+      *
+      *------------------------------------------------------------------------
+     A          R MSGCTL                    TEXT('MSG SFL CONTROL')
+     A                                      OVERLAY SFLCTL(MSGRCD) SFLSIZ(10)
+     A                                      SFLPAG(1) SFLDSPCTL SFLDSP SFLINZ
+     A N99                                  SFLEND
+     A            CALLSTK                   SFLPGMQ

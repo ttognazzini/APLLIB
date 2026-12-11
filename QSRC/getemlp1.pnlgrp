@@ -1,23 +1,37 @@
 :PNLGRP.
 .*---------------------------------------------------------------------
-:HELP   NAME=GETEMAIL.Get Users Email Address
-:P.This command was created to retrieve a user email address.
-:P. The command retruns the email address in the form of a 50 character
-field. The intent is to show the email address a report is going to
-on a CL prompt screen and allow the user to change it if needed.
-:P.If no address is found the returned value will just be blank.
+.* Help for command GETEML. 12/09/2026: the help names were GETEMAIL, so the command (HLPID GETEML)
+.* never found them; they are GETEML now, and the help says where the address comes from.
+.*---------------------------------------------------------------------
+:HELP   NAME=GETEML.Get Email Address - Help
+:P.Returns a user's email address, for example to show where a report
+will go on a prompt so the user can change it.
+:P.Each company keeps its users' addresses in its own place, so GETEML
+calls the program named in data area APLLIB/GETEMLPGM. With no data area,
+or a blank one, it reads the APLLIB user master: the user's email, else
+their output options email. When the named program finds nothing, the
+user master is tried as well.
+:P.If no address is found the returned value is blank.
+:P.To point a system at its own program:
+:XMP.
+CRTDTAARA DTAARA(APLLIB/GETEMLPGM) TYPE(*CHAR) LEN(21)
+          VALUE('MYLIB/MYPGM') TEXT('GETEML: address program')
+:EXMP.
+:P.The program takes two parameters: the user, CHAR(10), and the address it
+returns, CHAR(256), blank when it finds none. Program GETEMLB2 (the user
+master) is the model.
 :EHELP.
 .*---------------------------------------------------------------------
-:HELP   NAME='GETEMAIL/EMAIL'.CL Variable Name for the Address - Help
-:P.:HP2.EMAIL:EHP2. Variable to receive the email address.
-Specifies the CL variable to retrun the email address to.
-:p.This is a required parameter.
+:HELP   NAME='GETEML/EMAIL'.CL Variable to Receive Address - Help
+:P.:HP2.EMAIL:EHP2. Specifies the CL variable, CHAR(50), that receives
+the email address. It is blank when no address is found.
+:P.This is a required parameter.
 :EHELP.
 .*---------------------------------------------------------------------
-:HELP   NAME='GETEMAIL/USER'.User ID to find the Address For - Help
-:P.:HP2.USER:EHP2. Passed User ID to find the address for.
-Specifies the user ID to find the email address of.
-:p.This is an optional parameter. If not passed the jobs user ID will be used.
+:HELP   NAME='GETEML/USER'.User to Find the Address Of - Help
+:P.:HP2.USER:EHP2. Specifies the user to find the email address of.
+:P.This is an optional parameter. If it is not passed, the job's current
+user is used.
 :EHELP.
 .*---------------------------------------------------------------------
 :EPNLGRP.

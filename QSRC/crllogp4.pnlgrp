@@ -1,0 +1,203 @@
+:PNLGRP.
+.*---------------------------------------------------------------------
+:HELP   NAME=CRLLOGD4.Curl Email History - Send Again
+:p.Sends a logged email again, as a new email with its own log row.
+:p.6=Resend starts with the email's own To and Cc addresses; 7=Forward
+starts with your own address. Change them as you need, then press
+Enter to send it. F12 goes back without sending.
+:p.It goes with the same subject, From address and server. The message
+and attachments come from the copy SNDCURLEML kept (Keep Copies in
+command CRLPRM), or else from the original files while they are still
+there.
+:p.Your own address for 7=Forward comes from command GETEML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ENVIRONMNT'.Environment
+:XH3.Environment
+:p.This field shows what environment the program is being run in. It may
+show the company name for the production environment or something like Test
+for a test environment.
+:P.Screen: CRLLOGF4 Field: ENVIRONMNT
+Type: CHAR(40)
+Location: (1,47)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='PGMNME'.Program Name
+:XH3.Program Name
+:p.This is the name of the program being run. It is helpful to reference
+when contacting I/T.
+:P.Screen: CRLLOGF4 Field: PGMNME
+Type: CHAR(10)
+Location: (1,122)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='MDE'.Program Mode
+:XH3.Program Mode
+:p.Many programs can be called in different modes. This field shows what
+mode the program is running in. The following are some common modes.
+:ul.
+:li.View/Inquiry - The information on the screen is display only, it cannot
+be updated.
+:li.Update/Revise - The data on the screen can be changed.
+:li.Add - A new record can be added.
+:li.Deactivate - The entry will be deactivated when the Enter key is pressed.
+:li.Reinstate/Reactivate - The entry will be reinstated when the Enter key
+is pressed.
+:eul.
+:P.Screen: CRLLOGF4 Field: MDE
+Type: CHAR(10)
+Location: (2,2)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='LOGIDN'.Log Id
+:XH3.Log Id
+:p.The log id of the email being sent again. The new email's log row
+shows it as Resend Of.
+:P.Screen: CRLLOGF4 Field: LOGIDN
+Type: ZONED(9,0)
+Location: (4,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='STSDES'.Status
+:XH3.Status
+:p.How the email went the first time.
+:P.Screen: CRLLOGF4 Field: STSDES
+Type: CHAR(8)
+Location: (4,62)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SBJTXT'.Subject
+:XH3.Subject
+:p.The subject, sent unchanged.
+:P.Screen: CRLLOGF4 Field: SBJTXT
+Type: CHAR(110)
+Location: (5,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='FRMEML'.From
+:XH3.From
+:p.The address it comes from, the same as the first time.
+:P.Screen: CRLLOGF4 Field: FRMEML
+Type: CHAR(60)
+Location: (6,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EMLSVR'.Server
+:XH3.Server
+:p.The server it goes to, the same as the first time. The port,
+security and sign-in are this system's current settings.
+:P.Screen: CRLLOGF4 Field: EMLSVR
+Type: CHAR(60)
+Location: (7,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='TOADR1'.To
+:XH3.To
+:p.Who gets the email. Separate addresses with blanks or commas, up to
+20. The three lines run on into each other, so an address may go on
+from the end of one line to the next.
+:p.For a resend with more addresses than fit, leave them as they are
+and every one of them gets it again.
+:P.Screen: CRLLOGF4 Field: TOADR1
+Type: CHAR(110)
+Location: (10,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='TOADR2'.To
+:XH3.To
+:p.Who gets the email. Separate addresses with blanks or commas, up to
+20. The three lines run on into each other, so an address may go on
+from the end of one line to the next.
+:p.For a resend with more addresses than fit, leave them as they are
+and every one of them gets it again.
+:P.Screen: CRLLOGF4 Field: TOADR2
+Type: CHAR(110)
+Location: (11,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='TOADR3'.To
+:XH3.To
+:p.Who gets the email. Separate addresses with blanks or commas, up to
+20. The three lines run on into each other, so an address may go on
+from the end of one line to the next.
+:p.For a resend with more addresses than fit, leave them as they are
+and every one of them gets it again.
+:P.Screen: CRLLOGF4 Field: TOADR3
+Type: CHAR(110)
+Location: (12,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='CCADR1'.Cc
+:XH3.Cc
+:p.Who gets a copy, up to 20 addresses. Blank for none.
+:P.Screen: CRLLOGF4 Field: CCADR1
+Type: CHAR(110)
+Location: (13,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='CCADR2'.Cc
+:XH3.Cc
+:p.Who gets a copy, up to 20 addresses. Blank for none.
+:P.Screen: CRLLOGF4 Field: CCADR2
+Type: CHAR(110)
+Location: (14,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='MSGSRC'.Sent From
+:XH3.Sent From
+:p.Where the message and attachments come from: the copy SNDCURLEML
+kept, else the original files it was first sent from while they are
+all still there (a blocked email has no copy), with the message text
+from the log when it was typed on the command.
+:p.Nothing means it cannot be sent again, and says why: for example the
+purge removed the copy and the original files are gone. A copy belongs
+to the email's sender, so anyone else needs *ALLOBJ authority.
+:P.Screen: CRLLOGF4 Field: MSGSRC
+Type: CHAR(110)
+Location: (18,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ATACNT'.Attachments
+:XH3.Attachments
+:p.How many files were attached, and their paths as they were first
+sent. The copies are sent, under the same file names.
+:P.Screen: CRLLOGF4 Field: ATACNT
+Type: ZONED(3,0)
+Location: (19,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ATALST'.Attachments
+:XH3.Attachments
+:p.How many files were attached, and their paths as they were first
+sent. The copies are sent, under the same file names.
+:P.Screen: CRLLOGF4 Field: ATALST
+Type: CHAR(104)
+Location: (19,28)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ATALST2'.Attachments
+:XH3.Attachments
+:p.How many files were attached, and their paths as they were first
+sent. The copies are sent, under the same file names.
+:P.Screen: CRLLOGF4 Field: ATALST2
+Type: CHAR(110)
+Location: (20,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME=FNCKEYS.Function Keys
+:XH3.Function Keys
+:P.This screen has the following function keys
+:UL.
+:LI.:HP2.F1=Help:EHP2.
+F1 displays this help text. If used on a field, it includes the help text
+for that field. Otherwise, it shows the help text for the entire screen.
+:LI.:HP2.F3=Exit:EHP2.
+F3 exits a program. Any changes made on the screen will
+not be saved, unless the enter key is pressed first.
+:LI.:HP2.F12=Cancel:EHP2.
+F12 cancels out of the current screen. Any changes made on the screen will
+not be saved, unless the enter key is pressed first.
+:EUL.
+:EHELP.
+.*---------------------------------------------------------------------
+:EPNLGRP.

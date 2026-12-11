@@ -1,0 +1,197 @@
+     A* Curl Email History - Email
+     A*
+     A                                      DSPSIZ(27 132 *DS4)
+     A                                      REF(*LIBL/APLDCT)
+     A                                      CHGINPDFT(CS UL)
+     A                                      ALTHELP(CA01)
+     A                                      HELP
+     A                                      PRINT(*LIBL/QSYSPRT)
+     A*------------------------------------------------------------------------
+     A                                      HLPTITLE('Curl Email History - Ema-
+     A                                      il')
+     A          R SCREEN                    CLRL(26)
+     A                                      CF01
+     A                                      CF02
+     A                                      CF03
+     A                                      CF04
+     A                                      CF05
+     A                                      CF06
+     A                                      CF07
+     A                                      CF08
+     A                                      CF09
+     A                                      CF10
+     A                                      CF11
+     A                                      CF12
+     A                                      CF13
+     A                                      CF14
+     A                                      CF15
+     A                                      CF16
+     A                                      CF17
+     A                                      CF18
+     A                                      CF19
+     A                                      CF20
+     A                                      CF21
+     A                                      CF22
+     A                                      CF23
+     A                                      CF24
+     A                                      RTNCSRLOC(*WINDOW &CSRROW &CSRCOL)
+     A                                      RTNCSRLOC(&CSRRCD &CSRFLD &CSRPOS)
+     A                                      CSRLOC(OUTROWSCR  OUTCOLSCR)
+     A*                                     Start automated help text informatio
+     A          H                           HLPPNLGRP(CRLLOGD2 CRLLOGP2)
+     A                                      HLPARA(01 001 01 001)
+     A          H                           HLPPNLGRP('ENVIRONMNT' CRLLOGP2)
+     A                                      HLPARA(*FLD ENVIRONMNT)
+     A          H                           HLPPNLGRP('PGMNME' CRLLOGP2)
+     A                                      HLPARA(*FLD PGMNME)
+     A          H                           HLPPNLGRP('MDE' CRLLOGP2)
+     A                                      HLPARA(*FLD MDE)
+     A          H                           HLPPNLGRP('STSDES' CRLLOGP2)
+     A                                      HLPARA(*FLD STSDES)
+     A          H                           HLPPNLGRP('LOGIDN' CRLLOGP2)
+     A                                      HLPARA(*FLD LOGIDN)
+     A          H                           HLPPNLGRP('ORGLOGIDN' CRLLOGP2)
+     A                                      HLPARA(*FLD ORGLOGIDN)
+     A          H                           HLPPNLGRP('SNTSTR' CRLLOGP2)
+     A                                      HLPARA(*FLD SNTSTR)
+     A          H                           HLPPNLGRP('SNDPGM' CRLLOGP2)
+     A                                      HLPARA(*FLD SNDPGM)
+     A          H                           HLPPNLGRP('SYSNME' CRLLOGP2)
+     A                                      HLPARA(*FLD SYSNME)
+     A          H                           HLPPNLGRP('CRLCDE' CRLLOGP2)
+     A                                      HLPARA(*FLD CRLCDE)
+     A          H                           HLPPNLGRP('EMLSZE' CRLLOGP2)
+     A                                      HLPARA(*FLD EMLSZE)
+     A          H                           HLPPNLGRP('FRMEML' CRLLOGP2)
+     A                                      HLPARA(*FLD FRMEML)
+     A          H                           HLPPNLGRP('TORLST' CRLLOGP2)
+     A                                      HLPARA(*FLD TORLST)
+     A          H                           HLPPNLGRP('TORLST2' CRLLOGP2)
+     A                                      HLPARA(*FLD TORLST2)
+     A          H                           HLPPNLGRP('CCRLST' CRLLOGP2)
+     A                                      HLPARA(*FLD CCRLST)
+     A          H                           HLPPNLGRP('SBJTXT' CRLLOGP2)
+     A                                      HLPARA(*FLD SBJTXT)
+     A          H                           HLPPNLGRP('MSGTYP' CRLLOGP2)
+     A                                      HLPARA(*FLD MSGTYP)
+     A          H                           HLPPNLGRP('MSGPTH' CRLLOGP2)
+     A                                      HLPARA(*FLD MSGPTH)
+     A          H                           HLPPNLGRP('ATACNT' CRLLOGP2)
+     A                                      HLPARA(*FLD ATACNT)
+     A          H                           HLPPNLGRP('ATALST' CRLLOGP2)
+     A                                      HLPARA(*FLD ATALST)
+     A          H                           HLPPNLGRP('ATALST2' CRLLOGP2)
+     A                                      HLPARA(*FLD ATALST2)
+     A          H                           HLPPNLGRP('EMLSVR' CRLLOGP2)
+     A                                      HLPARA(*FLD EMLSVR)
+     A          H                           HLPPNLGRP('EMLPOR' CRLLOGP2)
+     A                                      HLPARA(*FLD EMLPOR)
+     A          H                           HLPPNLGRP('EMLSEC' CRLLOGP2)
+     A                                      HLPARA(*FLD EMLSEC)
+     A          H                           HLPPNLGRP('SGNMTD' CRLLOGP2)
+     A                                      HLPARA(*FLD SGNMTD)
+     A          H                           HLPPNLGRP('SGNUSR' CRLLOGP2)
+     A                                      HLPARA(*FLD SGNUSR)
+     A          H                           HLPPNLGRP('EMLMID' CRLLOGP2)
+     A                                      HLPARA(*FLD EMLMID)
+     A          H                           HLPPNLGRP('SVRRPY' CRLLOGP2)
+     A                                      HLPARA(*FLD SVRRPY)
+     A          H                           HLPPNLGRP('ERRMSG' CRLLOGP2)
+     A                                      HLPARA(*FLD ERRMSG)
+     A          H                           HLPPNLGRP('ERRMSG2' CRLLOGP2)
+     A                                      HLPARA(*FLD ERRMSG2)
+     A          H                           HLPPNLGRP('CPYPTH' CRLLOGP2)
+     A                                      HLPARA(*FLD CPYPTH)
+     A          H                           HLPPNLGRP('EMLBDY' CRLLOGP2)
+     A                                      HLPARA(*FLD EMLBDY)
+     A          H                           HLPPNLGRP('EMLBDY2' CRLLOGP2)
+     A                                      HLPARA(*FLD EMLBDY2)
+     A          H                           HLPPNLGRP('FNCKEYS' CRLLOGP2)
+     A                                      HLPARA(*FLD FNCKEYS)
+     A*                                     End Automated help text information
+     A            OUTROWSCR      3S 0H
+     A            OUTCOLSCR      3S 0H
+     A            CSRRCD        10A  H
+     A            CSRFLD        10A  H
+     A            CSRPOS         4S 0H
+     A            CSRROW         3S 0H
+     A            CSRCOL         3S 0H
+     A            STSDES@        1A  P
+     A                                  1  2DATE
+     A                                      EDTWRD('0  /  /  ')
+     A                                  1 11TIME
+     A                                      EDTWRD(' 0:  :  ')
+     A            ENVIRONMNT    40A  O  1 47MSGID(AAA 0000 ENVIRONMNT)
+     A            PGMNME    R        O  1122
+     A            MDE       R        O  2  2
+     A                                  2 54'Curl Email History - Email'
+     A                                      COLOR(WHT)
+     A                                  2122USER
+     A            STSDES         8A  O  3122DSPATR(&STSDES@)
+     A                                  4  2'Log Id'
+     A            LOGIDN         9Y 0O  4 22EDTCDE(3)
+     A                                  4 50'Resend Of'
+     A            ORGLOGIDN      9Y 0O  4 62EDTCDE(4)
+     A                                  5  2'Sent'
+     A            SNTSTR       100A  O  5 22
+     A                                  6  2'Sending Program'
+     A            SNDPGM        10A  O  6 22
+     A                                  6 50'System'
+     A            SYSNME         8A  O  6 62
+     A                                  7  2'Curl Exit Code'
+     A            CRLCDE         5Y 0O  7 22EDTCDE(3)
+     A                                  7 50'Bytes'
+     A            EMLSZE        11Y 0O  7 62EDTCDE(1)
+     A                                  8  2'From'
+     A            FRMEML        60A  O  8 22
+     A                                  9  2'To'
+     A            TORLST       110A  O  9 22
+     A            TORLST2      110A  O 10 22
+     A                                 11  2'Cc'
+     A            CCRLST       110A  O 11 22
+     A                                 12  2'Subject'
+     A            SBJTXT       110A  O 12 22
+     A                                 13  2'Message Type'
+     A            MSGTYP         5A  O 13 22
+     A                                 14  2'Message File'
+     A            MSGPTH       110A  O 14 22
+     A                                 15  2'Attachments'
+     A            ATACNT         3Y 0O 15 22EDTCDE(3)
+     A            ATALST       104A  O 15 28
+     A            ATALST2      110A  O 16 22
+     A                                 17  2'Server'
+     A            EMLSVR        60A  O 17 22
+     A                                 17 84'Port'
+     A            EMLPOR         5Y 0O 17 96EDTCDE(3)
+     A                                 17104'Security'
+     A            EMLSEC        10A  O 17116
+     A                                 18  2'Sign-in'
+     A            SGNMTD        10A  O 18 22
+     A                                 18 50'User'
+     A            SGNUSR        60A  O 18 62
+     A                                 19  2'Message-ID'
+     A            EMLMID       110A  O 19 22
+     A                                 20  2'Server Reply'
+     A            SVRRPY       110A  O 20 22
+     A                                 21  2'Error'
+     A            ERRMSG       110A  O 21 22
+     A            ERRMSG2      110A  O 22 22
+     A                                 23  2'Copy Folder'
+     A            CPYPTH       100A  O 23 22
+     A                                 24  2'Message'
+     A            EMLBDY       110A  O 24 22
+     A            EMLBDY2      110A  O 25 22
+     A            FNCKEYS      131A  O 26  2COLOR(BLU)
+      *
+      *------------------------------------------------------------------------
+     A          R MSGRCD                    TEXT('MSG SFL RECORD')
+     A                                      SFL SFLMSGRCD(27)
+     A            MSGKEY                    SFLMSGKEY
+     A            CALLSTK                   SFLPGMQ
+      *
+      *------------------------------------------------------------------------
+     A          R MSGCTL                    TEXT('MSG SFL CONTROL')
+     A                                      OVERLAY SFLCTL(MSGRCD) SFLSIZ(10)
+     A                                      SFLPAG(1) SFLDSPCTL SFLDSP SFLINZ
+     A N99                                  SFLEND
+     A            CALLSTK                   SFLPGMQ

@@ -1,0 +1,324 @@
+:PNLGRP.
+.*---------------------------------------------------------------------
+:HELP   NAME=CRLLOGD2.Curl Email History - Email
+:p.Everything the log holds about one email. Enter shows its
+conversation with the server; F12 goes back to the list.
+:p.Long values show as much as fits on the screen.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ENVIRONMNT'.Environment
+:XH3.Environment
+:p.This field shows what environment the program is being run in. It may
+show the company name for the production environment or something like Test
+for a test environment.
+:P.Screen: CRLLOGF2 Field: ENVIRONMNT
+Type: CHAR(40)
+Location: (1,47)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='PGMNME'.Program Name
+:XH3.Program Name
+:p.This is the name of the program being run. It is helpful to reference
+when contacting I/T.
+:P.Screen: CRLLOGF2 Field: PGMNME
+Type: CHAR(10)
+Location: (1,122)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='MDE'.Program Mode
+:XH3.Program Mode
+:p.Many programs can be called in different modes. This field shows what
+mode the program is running in. The following are some common modes.
+:ul.
+:li.View/Inquiry - The information on the screen is display only, it cannot
+be updated.
+:li.Update/Revise - The data on the screen can be changed.
+:li.Add - A new record can be added.
+:li.Deactivate - The entry will be deactivated when the Enter key is pressed.
+:li.Reinstate/Reactivate - The entry will be reinstated when the Enter key
+is pressed.
+:eul.
+:P.Screen: CRLLOGF2 Field: MDE
+Type: CHAR(10)
+Location: (2,2)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='STSDES'.Status
+:XH3.Status
+:p.Accepted, Refused, Blocked, Error or Sending. Red means the email
+was not sent: Error or Server Reply says why.
+:P.Screen: CRLLOGF2 Field: STSDES
+Type: CHAR(8)
+Location: (3,122)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='LOGIDN'.Log Id
+:XH3.Log Id
+:p.The email's number in the log.
+:P.Screen: CRLLOGF2 Field: LOGIDN
+Type: ZONED(9,0)
+Location: (4,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ORGLOGIDN'.Resend Of
+:XH3.Resend Of
+:p.When this email was sent again from the history (6=Resend or
+7=Forward), the log id of the email it is a copy of.
+:P.Screen: CRLLOGF2 Field: ORGLOGIDN
+Type: ZONED(9,0)
+Location: (4,62)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SNTSTR'.Sent
+:XH3.Sent
+:p.When the email was sent, or tried, and the user and job that sent
+it.
+:P.Screen: CRLLOGF2 Field: SNTSTR
+Type: CHAR(100)
+Location: (5,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SNDPGM'.Sending Program
+:XH3.Sending Program
+:p.The program that ran SNDCURLEML. Blank when it was run from a
+command line.
+:P.Screen: CRLLOGF2 Field: SNDPGM
+Type: CHAR(10)
+Location: (6,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SYSNME'.System
+:XH3.System
+:p.The system that sent the email. Its settings row (command CRLPRM),
+or the *DEFAULT row, decides how long the log keeps it.
+:P.Screen: CRLLOGF2 Field: SYSNME
+Type: CHAR(8)
+Location: (6,62)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='CRLCDE'.Curl Exit Code
+:XH3.Curl Exit Code
+:p.How curl ended: 0 when it sent the email. 6, 7 and 28 mean the
+server could not be reached, 26 that an attachment could not be read,
+35 and 60 a TLS problem, 67 a failed sign-in.
+:P.Screen: CRLLOGF2 Field: CRLCDE
+Type: ZONED(5,0)
+Location: (7,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EMLSZE'.Bytes
+:XH3.Bytes
+:p.The size of the message and its attachments before they were
+encoded for sending.
+:P.Screen: CRLLOGF2 Field: EMLSZE
+Type: ZONED(11,0)
+Location: (7,62)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='FRMEML'.From
+:XH3.From
+:p.The address the email came from.
+:P.Screen: CRLLOGF2 Field: FRMEML
+Type: CHAR(60)
+Location: (8,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='TORLST'.To
+:XH3.To
+:p.The addresses the email went to.
+:P.Screen: CRLLOGF2 Field: TORLST
+Type: CHAR(110)
+Location: (9,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='TORLST2'.To
+:XH3.To
+:p.The addresses the email went to.
+:P.Screen: CRLLOGF2 Field: TORLST2
+Type: CHAR(110)
+Location: (10,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='CCRLST'.Cc
+:XH3.Cc
+:p.The addresses that got a copy.
+:P.Screen: CRLLOGF2 Field: CCRLST
+Type: CHAR(110)
+Location: (11,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SBJTXT'.Subject
+:XH3.Subject
+:p.The email's subject.
+:P.Screen: CRLLOGF2 Field: SBJTXT
+Type: CHAR(110)
+Location: (12,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='MSGTYP'.Message Type
+:XH3.Message Type
+:p.*TEXT for a plain text message, *HTML for a web page message.
+:P.Screen: CRLLOGF2 Field: MSGTYP
+Type: CHAR(5)
+Location: (13,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='MSGPTH'.Message File
+:XH3.Message File
+:p.The IFS file the message came from (MSGSTMF), when it was not typed
+on the command.
+:P.Screen: CRLLOGF2 Field: MSGPTH
+Type: CHAR(110)
+Location: (14,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ATACNT'.Attachments
+:XH3.Attachments
+:p.How many files were attached, and their IFS paths as they were
+given to SNDCURLEML.
+:P.Screen: CRLLOGF2 Field: ATACNT
+Type: ZONED(3,0)
+Location: (15,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ATALST'.Attachments
+:XH3.Attachments
+:p.How many files were attached, and their IFS paths as they were
+given to SNDCURLEML.
+:P.Screen: CRLLOGF2 Field: ATALST
+Type: CHAR(104)
+Location: (15,28)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ATALST2'.Attachments
+:XH3.Attachments
+:p.How many files were attached, and their IFS paths as they were
+given to SNDCURLEML.
+:P.Screen: CRLLOGF2 Field: ATALST2
+Type: CHAR(110)
+Location: (16,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EMLSVR'.Server
+:XH3.Server
+:p.The email server the email was sent to.
+:P.Screen: CRLLOGF2 Field: EMLSVR
+Type: CHAR(60)
+Location: (17,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EMLPOR'.Port
+:XH3.Port
+:p.The server port that was used.
+:P.Screen: CRLLOGF2 Field: EMLPOR
+Type: ZONED(5,0)
+Location: (17,96)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EMLSEC'.Security
+:XH3.Security
+:p.How the connection was encrypted: *NONE, *STARTTLS or *TLS.
+:P.Screen: CRLLOGF2 Field: EMLSEC
+Type: CHAR(10)
+Location: (17,116)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SGNMTD'.Sign-in
+:XH3.Sign-in
+:p.How the system signed in to the server: *NONE, *LOGIN, *PLAIN or
+*OAUTH2. The password is never logged.
+:P.Screen: CRLLOGF2 Field: SGNMTD
+Type: CHAR(10)
+Location: (18,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SGNUSR'.User
+:XH3.User
+:p.The user it signed in as.
+:P.Screen: CRLLOGF2 Field: SGNUSR
+Type: CHAR(60)
+Location: (18,62)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EMLMID'.Message-ID
+:XH3.Message-ID
+:p.The Message-ID header SNDCURLEML gave the email. The mail server's
+own logs, and the copy that arrives, carry it too, so it finds the
+same email there.
+:P.Screen: CRLLOGF2 Field: EMLMID
+Type: CHAR(110)
+Location: (19,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SVRRPY'.Server Reply
+:XH3.Server Reply
+:p.The server's last reply. For an accepted email it usually says the
+email is queued for delivery.
+:P.Screen: CRLLOGF2 Field: SVRRPY
+Type: CHAR(110)
+Location: (20,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ERRMSG'.Error
+:XH3.Error
+:p.Why the email was not sent, and what to do about it. Blank when it
+was sent.
+:P.Screen: CRLLOGF2 Field: ERRMSG
+Type: CHAR(110)
+Location: (21,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ERRMSG2'.Error
+:XH3.Error
+:p.Why the email was not sent, and what to do about it. Blank when it
+was sent.
+:P.Screen: CRLLOGF2 Field: ERRMSG2
+Type: CHAR(110)
+Location: (22,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='CPYPTH'.Copy Folder
+:XH3.Copy Folder
+:p.The IFS folder with the copy of the message and attachments, kept so
+the email can be sent again. Blank when no copy was kept, or the purge
+has removed it.
+:P.Screen: CRLLOGF2 Field: CPYPTH
+Type: CHAR(100)
+Location: (23,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EMLBDY'.Message
+:XH3.Message
+:p.The start of the message, when it was typed on the command (MSG).
+Line breaks show as blanks.
+:P.Screen: CRLLOGF2 Field: EMLBDY
+Type: CHAR(110)
+Location: (24,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EMLBDY2'.Message
+:XH3.Message
+:p.The start of the message, when it was typed on the command (MSG).
+Line breaks show as blanks.
+:P.Screen: CRLLOGF2 Field: EMLBDY2
+Type: CHAR(110)
+Location: (25,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME=FNCKEYS.Function Keys
+:XH3.Function Keys
+:P.This screen has the following function keys
+:UL.
+:LI.:HP2.F1=Help:EHP2.
+F1 displays this help text. If used on a field, it includes the help text
+for that field. Otherwise, it shows the help text for the entire screen.
+:LI.:HP2.F3=Exit:EHP2.
+F3 exits a program. Any changes made on the screen will
+not be saved, unless the enter key is pressed first.
+:LI.:HP2.F12=Cancel:EHP2.
+F12 cancels out of the current screen. Any changes made on the screen will
+not be saved, unless the enter key is pressed first.
+:EUL.
+:EHELP.
+.*---------------------------------------------------------------------
+:EPNLGRP.

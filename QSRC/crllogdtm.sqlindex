@@ -1,0 +1,11 @@
+/************************************************************************/
+/* This source code was auto created via the APLLIB/FLEMST command. Do  */
+/* not manually update this or it will get overlaid if generated again. */
+/************************************************************************/
+
+Drop Index If Exists CRLLOGDTM;
+Create Index CRLLOGDTM on CRLLOG (
+  CRTDTM
+);
+
+Label on Index CRLLOGDTM is 'Curl Email Log - by Create Time';
