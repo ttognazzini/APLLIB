@@ -59,7 +59,7 @@
      A            CRNF1          4S 0H      SFLRCDNBR(CURSOR)
      A            CSRF1          5S 0H
      A                                  1  2DATE(*SYS *YY)
-     A                                      EDTCDE(W)
+     A                                      EDTCDE(Y)
      A                                  1 30'  Work with all PF''s  '
      A                                      DSPATR(RI)
      A                                  1 70'WRKFLED1-F1'
@@ -177,7 +177,7 @@
      A            CRNF1          4S 0H      SFLRCDNBR(CURSOR)
      A            CSRF1          5S 0H
      A                                  1  2DATE(*SYS *YY)
-     A                                      EDTCDE(W)
+     A                                      EDTCDE(Y)
      A                                  1 30'  Work with all PF''s  '
      A                                      DSPATR(RI)
      A                                  1 70'WRKFLD1-F2'
@@ -291,7 +291,7 @@
      A            CRNF1          4S 0H      SFLRCDNBR(CURSOR)
      A            CSRF1          5S 0H
      A                                  1  2DATE(*SYS *YY)
-     A                                      EDTCDE(W)
+     A                                      EDTCDE(Y)
      A                                  1 56'  Work with all PF''s  '
      A                                      DSPATR(RI)
      A                                  1119'WRKFLED1-F11'
@@ -394,7 +394,7 @@
      A                                      BLINK
      A                                      DSPMOD(*DS3)
      A                                  1  2DATE(*SYS *YY)
-     A                                      EDTCDE(W)
+     A                                      EDTCDE(Y)
      A                                  1 30'  Work with all PF''s  '
      A                                      DSPATR(RI)
      A                                  1 69'WRKFLED1-F4'
@@ -471,7 +471,7 @@
      A            CRNF5          4S 0H      SFLRCDNBR(CURSOR)
      A            CSRF5          5S 0H
      A                                  1  2DATE(*SYS *YY)
-     A                                      EDTCDE(W)
+     A                                      EDTCDE(Y)
      A                                  1 30'  Work with all PF''s  '
      A                                      DSPATR(RI)
      A                                  1 70'WRKFLED1-F5'

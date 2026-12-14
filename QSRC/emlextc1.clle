@@ -67,7 +67,8 @@ Pgm        Parm(&Exit_Name &Format &Action &Spool_ID +
              CHGVAR     &F1SYSNAME  &SYS_NAME
              CHGVAR     &F1SPLFNAME &SPLF_NAME
              CHGVAR     &F1SPLFNBR  &SPLF_NBR
-             CHGVAR     &TPDATE     %SST(&CRT_DATE 2 6)
+             /* MMDDYY for the screen (CRT_DATE is CYYMMDD) */
+             CHGVAR     &TPDATE     (%SST(&CRT_DATE 4 4) *CAT %SST(&CRT_DATE 2 2))
              CHGVAR     &F1CRTDATE  &TPDATE
              CHGVAR     &F1CRTTIME  &CRT_TIME
              CHGVAR     &F1OUTQ     &OUTQ_NAME
@@ -168,3 +169,4 @@ START:       SNDRCVF RCDFMT(F1)
     ENDDO
 
     ENDPGM
+

@@ -1052,7 +1052,6 @@ Dcl-Pr SQLCDMD1 EXTPGM('SQLCMDD1');
   psMess likeDs(messDs);
   psObjects likeDs(objectsDs);
   psInVr Char(4);
-  psRpId Char(10);
   psIfsFl Char(123);
   psIfsF Char(123);
   psIfsT Char(5);
@@ -1140,15 +1139,6 @@ Dcl-C F_OK 0; // File Exists
 // Display SQL Results
 Dcl-Pr SQLCMDD2 ExtPgm('SQLCMDD2');
   #$sqlstm varchar(32000) const;
-End-Pr;
-
-// Get emails for a report distribution queue
-// Parameters
-//  1. Pass in the report distribution queue to retrieve the emails for
-//  2. Variable to receive the list of email addresses
-Dcl-Pr GetEmailsFromRPT ExtPgm('SYS242');
-  distQ Char(10);
-  distEmls Char(2048);
 End-Pr;
 
 // The jobs default output queue

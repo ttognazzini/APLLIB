@@ -1,0 +1,272 @@
+:PNLGRP.
+.*---------------------------------------------------------------------
+.* SNDEMLP1 - Help for commands SNDEML (Send Email) and SNDEMLCFG
+.*            (Configure Send Email)
+.* 2026-12-10  New.  Ticket 4403.
+.*---------------------------------------------------------------------
+:HELP   NAME=SNDEML.Send Email - Help
+:P.The Send Email (SNDEML) command sends one email: To, Cc and Bcc
+addresses, a subject, a text or HTML message, files from the IFS, and
+spooled files, which go as PDF or text attachments or in the message
+itself.  Several spooled files can go in one email.
+:P.Programs should send email with SNDEML, never with a mail product's
+own command.  SNDEML hands the email to whichever mail product this
+system uses, so the same program works on any system.  The product is
+picked with command SNDEMLCFG (Configure Send Email); see its help for
+what each product needs and can do.
+:H2.How it works
+:OL.
+:LI.Every address is checked.  *CURRENT becomes the address of the
+user running the job (as command GETEML finds it).
+:LI.Each spooled file is made into a PDF by command SPLTOPDF, with
+margins, on letter paper, so it looks the same whichever product sends
+it, or into a text file.
+:LI.Every file is put in a private work directory under /tmp/sndeml,
+under the name it should have in the email, and the message is written
+there too.  The work directory is deleted after the email is sent.
+:LI.The back end for this system's mail product sends it.
+:EOL.
+:P.The command ends with a completion message saying what was sent and
+by which product, including anything that product had to do
+differently (for example, RJS has no Cc, so Cc addresses go as To).  If
+the email can't be sent, it ends with escape message CPF9898 saying why,
+and nothing is deleted.
+:H2.Limits
+:UL.
+:LI.300 To, 300 Cc and 300 Bcc addresses.
+:LI.A message of 5000 characters in MSG; any length from a file
+(MSGSTMF).
+:LI.20 spooled files and 25 attachments.
+:LI.A file name shown in the email of 128 characters, without the
+characters " \ or /.
+:EUL.
+:P.Some products allow less.  When the email is bigger than the product
+takes, SNDEML sends it in several emails if it can (more To addresses
+than the product takes), and otherwise says why it couldn't send it.
+:EHELP.
+
+:HELP NAME='SNDEML/TOADDR'.To address (TOADDR) - Help
+:XH3.To address (TOADDR)
+:P.Up to 300 addresses the email is sent to.  Everyone who gets the
+email sees the To and Cc addresses.
+:PARML.
+:PT.*NONE
+:PD.No To address.  The email needs at least one To or Cc address.
+:PT.*CURRENT
+:PD.The address of the user running the job.
+:PT.:PV.address:EPV.
+:PD.An address, as jane.doe@example.com, or with a name, as
+Jane Doe <jane.doe@example.com>.
+:EPARML.
+:EHELP.
+
+:HELP NAME='SNDEML/SUBJECT'.Subject (SUBJECT) - Help
+:XH3.Subject (SUBJECT)
+:P.The subject of the email, up to 256 characters.  It is required.
+:EHELP.
+
+:HELP NAME='SNDEML/CCADDR'.Cc address (CCADDR) - Help
+:XH3.Cc address (CCADDR)
+:P.Up to 300 addresses that get a copy.  Everyone who gets the email
+sees them.  The values are the same as for TOADDR.
+:EHELP.
+
+:HELP NAME='SNDEML/BCCADDR'.Bcc address (BCCADDR) - Help
+:XH3.Bcc address (BCCADDR)
+:P.Up to 300 addresses that get a blind copy.  No one who gets the
+email sees a Bcc address, not even another Bcc address.  With curl and
+GumboMail the Bcc addresses go only to the mail server, so one email
+does it.  RJS and KeyesMail have no Bcc, so each Bcc address gets an
+email of its own, with only that address in it.
+:P.The values are the same as for TOADDR.  Bcc addresses alone can't be
+sent: put your own address in TOADDR to send a notice only to Bcc
+addresses.
+:EHELP.
+
+:HELP NAME='SNDEML/MSG'.Message (MSG) - Help
+:XH3.Message (MSG)
+:P.The message, up to 5000 characters.  A line break can't be typed
+into a command, so the two characters \n start a new line.  For a
+longer message, write it to a file and name it in MSGSTMF.
+:P.Give MSG, MSGSTMF or both.  With both, MSG comes first, then a
+blank line, then the file.
+:EHELP.
+
+:HELP NAME='SNDEML/MSGSTMF'.Or message from file (MSGSTMF) - Help
+:XH3.Or message from file (MSGSTMF)
+:P.The path of a stream file that holds the message, of any length and
+in any CCSID, for example /home/me/notice.html.  It is read as it is:
+\n is not changed.
+:EHELP.
+
+:HELP NAME='SNDEML/MSGTYPE'.Message type (MSGTYPE) - Help
+:XH3.Message type (MSGTYPE)
+:PARML.
+:PT.*TEXT
+:PD.Plain text.
+:PT.*HTML
+:PD.HTML.  A report sent with *BODY is put in the message in a
+fixed-width block, so its columns still line up.  KeyesMail can't send
+HTML, so it attaches an HTML message as Message.html.
+:EPARML.
+:EHELP.
+
+:HELP NAME='SNDEML/SPLF'.Spooled file (SPLF) - Help
+:XH3.Spooled file (SPLF)
+:P.Up to 20 spooled files to send in this one email.  Print the reports,
+list them all here, and one email goes out with all of them.  Each one
+has five parts:
+:PARML.
+:PT.Spooled file
+:PD.The spooled file's name, as QSYSPRT.
+:PT.Job
+:PD.* for this job (the default), or the job that printed it as
+number/user/name, for example 123456/QPGMR/MYJOB.
+:PT.Spooled file number
+:PD.*LAST (the default) for the newest spooled file of that name in the
+job, *ONLY when there is just one, or its number.
+:PT.Send as
+:PD.:PV.*PDF:EPV. (the default) attaches it as a PDF made by command
+SPLTOPDF: letter paper with 1/4 inch margins, in the largest print that
+fits, so it prints from any PDF viewer exactly as it looks.  An *AFPDS
+report is converted by IBM's CPYSPLF with its own page layout and
+barcodes.
+:P.:PV.*TXT:EPV. attaches it as a text file.
+:P.:PV.*BODY:EPV. puts its text in the message, after MSG or MSGSTMF.
+Good for a short report people read on a phone.
+:PT.Name shown in the email
+:PD.The attachment's name, as Open Orders.pdf.  *DFT makes it the
+spooled file name and its user data, as QSYSPRT ORDERS.pdf.
+:EPARML.
+:P.*TXT and *BODY can't be used for *AFPDS reports: send those as
+*PDF.
+:EHELP.
+
+:HELP NAME='SNDEML/ATTACH'.Attachment (ATTACH) - Help
+:XH3.Attachment (ATTACH)
+:P.Up to 25 stream files of any kind (Excel, PDF, text) to attach.
+Each one has two parts:
+:PARML.
+:PT.IFS path
+:PD.The file, up to 1024 characters, as
+'/home/sales/open orders 12-10.xlsx'.
+:PT.Name shown in the email
+:PD.The name the person getting the email sees, so /tmp/x123.xlsx can
+arrive as Open Orders.xlsx.  *FILE (the default) keeps the file's own
+name.
+:EPARML.
+:P.A file with a long path, or a different name to show, is copied into
+the work directory first, so every mail product gets a short path ending
+in the name to show.  The original is never changed.
+:EHELP.
+
+:HELP NAME='SNDEML/FROMADDR'.From address (FROMADDR) - Help
+:XH3.From address (FROMADDR)
+:PARML.
+:PT.*SYSDFT
+:PD.The mail product's own default sender for this system.
+:PT.*CURRENT
+:PD.The address of the user running the job.
+:PT.:PV.address:EPV.
+:PD.An address.  The mail server may refuse a sender it doesn't
+allow.
+:EPARML.
+:EHELP.
+
+:HELP NAME='SNDEML/REPLYTO'.Reply-to address (REPLYTO) - Help
+:XH3.Reply-to address (REPLYTO)
+:P.Where a reply goes when it shouldn't go to the From address, for
+example a shared mailbox.  *NONE (the default) leaves it out.  *CURRENT
+is the address of the user running the job.  RJS and GumboMail can't
+set it, so it is left out with them, and the completion message says
+so.
+:EHELP.
+
+:HELP NAME='SNDEML/DLTSPLF'.Delete spooled files when sent (DLTSPLF) - Help
+:XH3.Delete spooled files when sent (DLTSPLF)
+:PARML.
+:PT.*NO
+:PD.The spooled files are kept.
+:PT.*YES
+:PD.The spooled files in SPLF are deleted once the email is sent.  If it
+isn't sent, they are kept.
+:EPARML.
+:EHELP.
+
+:HELP NAME='SNDEML/SERVICE'.Send with (SERVICE) - Help
+:XH3.Send with (SERVICE)
+:P.Which mail product sends this one email.  It is shown with F9.
+:PARML.
+:PT.*DFT
+:PD.The one picked for this system with SNDEMLCFG.  Programs should
+always use *DFT.
+:PT.*CURL, *RJS, *KEYESMAIL, *GUMBO
+:PD.That product, for this email only.  For testing: send the same
+report through two products and compare.
+:EPARML.
+:EHELP.
+
+:HELP   NAME=SNDEMLCFG.Configure Send Email - Help
+:P.The Configure Send Email (SNDEMLCFG) command picks the mail product
+that command SNDEML sends with on this system.  The prompt shows the one
+picked now.
+:P.The choice is kept in data area SNDEMLPGM, in the library SNDEML is
+in (APLLIB), as the name of the program that talks to that product.  If
+the data area is missing, SNDEML creates it naming curl.  Changing it
+takes effect for the next email, in every job.
+:P.SNDEMLCFG checks that the product is installed and warns if it
+isn't, since every email would then fail.  It doesn't send a test
+email: send one with SNDEML to your own address (TOADDR(*CURRENT)).
+:EHELP.
+
+:HELP NAME='SNDEMLCFG/BACKEND'.Send email with (BACKEND) - Help
+:XH3.Send email with (BACKEND)
+:P.The mail product.  What each one needs and can do:
+:PARML.
+:PT.*CURL
+:PD.:HP2.curl, through command SNDCURLEML.  Recommended: it does
+everything SNDEML can.:EHP2.
+:P.Needs: curl from IBM's open-source packages, in
+/QOpenSys/pkgs/bin/curl (yum install curl), and command SNDCURLEML.
+:P.Set up: the mail server, port, encryption, sign-in, default From
+address and the domains this system may email are set with command
+CRLPRM, one row for each system.  Every email it sends, and the mail
+server's replies, are in its history: command CRLLOG.
+:P.Does: To, Cc and a real Bcc (one email, and no one sees the Bcc
+addresses), HTML, Reply-To, attachments under any name, and a message of
+any length.
+:PT.*RJS
+:PD.:HP2.RJS Software's SMTPSEND, library RJSSMTP.:EHP2.
+:P.Needs: RJS SMTP installed and licensed.
+:P.Set up: the mail server and default From address are set in RJS's
+own configuration.
+:P.Can't do, and what SNDEML does instead: no Cc (Cc addresses go as
+To); no Bcc (each Bcc address gets an email of its own); 30 To
+addresses at most (more go in several emails); no Reply-To (left out);
+a message of 5000 characters at most (a longer one is refused); 30
+attachments at most.  A text message is sent as HTML in a fixed-width
+block, because line breaks can't be passed to SMTPSEND.
+:PT.*KEYESMAIL
+:PD.:HP2.Keyes Software's KeyesMail, library KMLIB.:EHP2.
+:P.Needs: KeyesMail installed and licensed.
+:P.Set up: the mail server and sender are set in KeyesMail's own
+configuration.
+:P.Can't do, and what SNDEML does instead: no Cc (sent as To); no Bcc
+(an email each); 10 To addresses of 60 characters at most (more go in
+several emails; a longer address is refused); a subject of 60
+characters (cut); text of 1024 characters on one line and no HTML (a
+longer message, or HTML, is attached as Message.txt or Message.html);
+attachment names of 42 characters at most.  KeyesMail sends later from
+its own queue, so the files are kept for 7 days.
+:PT.*GUMBO
+:PD.:HP2.Gumbo Software's GumboMail GSENDMAIL, library
+GUMBOMAIL.:EHP2.
+:P.Needs: GumboMail installed and licensed.
+:P.Set up: the mail server and default sender are set in GumboMail's
+own configuration.
+:P.Does: To, Cc, Bcc, text or HTML, attachments.  Reply-To is left
+out.  Its list limits aren't known, so an email too big for one command
+is refused.  Not yet tested on a system with GumboMail.
+:EPARML.
+:EHELP.
+:EPNLGRP.

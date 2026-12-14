@@ -27,10 +27,9 @@
 
 /* EMAIL OPTIONS, ONLY DISPLAYED IF ACTION = *EMAIL */
              PARM       KWD(EMAIL) TYPE(*CHAR) LEN(50) DFT(*CURRENT) +
-                          SPCVAL((*CURRENT '*CURRENT') (*RPTDSTID +
-                          '*RPTDSTID') (*DFT '*DFT')) MIN(0) +
-                          MAX(50) +
-                          CHOICE('EMAIL,*CURRENT,*RPTDSTID,*DFT') +
+                          SPCVAL((*CURRENT '*CURRENT') (*DFT '*DFT')) +
+                          MIN(0) MAX(50) +
+                          CHOICE('EMAIL,*CURRENT,*DFT') +
                           CHOICEPGM(*NONE) PMTCTL(P2) PROMPT('To +
                           email address(es)')
              PARM       KWD(FILENAME) TYPE(*CHAR) LEN(123) MIN(0) +
@@ -60,8 +59,6 @@
              PARM       KWD(INCVARS) TYPE(*CHAR) LEN(4) RSTD(*YES) +
                           DFT(*NO) VALUES(*NO *YES) MIN(0) +
                           PMTCTL(P2) PROMPT('Include variable overides')
-             PARM       KWD(RPTDSTID) TYPE(*CHAR) LEN(10) PMTCTL(P2) +
-                          PROMPT('Report distribution ID')
 
  MESSAGE:    ELEM       TYPE(*CHAR) LEN(5000) EXPR(*YES)
              ELEM       TYPE(*CHAR) LEN(10) RSTD(*YES) +

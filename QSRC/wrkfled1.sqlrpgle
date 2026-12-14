@@ -1,6 +1,12 @@
 **free
 Ctl-Opt OPTION(*srcstmt) SRTSEQ(*LANGIDSHR) DFTACTGRP(*NO) BNDDIR('APLLIB') Main(Main);
 // Display Files and Their Prefixes
+//
+// 2026-12-11  The emailed listing (F10, window F4) is made in a private folder of this job's under
+//             /tmp/emlsql (it was /ACOM/EMAIL/TMP), sent with command SNDEML instead of
+//             GumboMail GSENDMAIL, and the folder is removed after.  Ticket 4403.
+//             F10=Email list ended in RNX0105 every time (the time was converted with *HMS,
+//             which has separators); now *HMS0.  The screen date shows MM/DD/YYYY.
 
 // This program loads SFL F1 and F2 in the same routines, *IN82 determines
 // which one is displayed.
@@ -26,7 +32,8 @@ Dcl-S sqlStmF1 char(3000);
 Dcl-S sqlStmF5 char(3000);
 Dcl-S #date packed(8);
 Dcl-S #time packed(6);
-Dcl-S fileName char(60);
+Dcl-S fileName char(128);
+Dcl-S workDir varchar(64);
 Dcl-S cmd char(2048);
 Dcl-S filelib char(20);
 Dcl-S isBigOk  char(1);
@@ -563,9 +570,10 @@ Dcl-Proc UPDTF4;
 
   // SETUP TEMPORARY FILE NAME
   #date = %dec(%char(%date():*iso0):8:0);
-  #time = %dec(%char(%time():*hms):6:0);
+  #time = %dec(%char(%time():*hms0):6:0);
   Clear fileName;
-  fileName='/ACOM/EMAIL/TMP/WRKPF-' + %editw(#date:'    -  - 0') +
+  workDir = MakeWorkDir();
+  fileName=workDir + '/WRKPF-' + %editw(#date:'    -  - 0') +
                   '-' + %editw(#time:'  -  -  ') + '.xlsx';
   *In44 = *Off;
 
@@ -615,29 +623,29 @@ Dcl-Proc UPDTF4;
   #$CloseOut();
 
   // EMAIL THE FILE
-  cmd='GUMBOMAIL/GSENDMAIL TOSMTPNAME((' + %trim(F4EMAIL) + '))'
+  cmd='SNDEML TOADDR(''' + %trim(#$DBLQ(F4EMAIL)) + ''')'
            + ' SUBJECT(''WRKPF Listing (SYS240)'')'
-           + ' MSG(''Attached is the requested' + ' File Listing'+ EOR;
-  // ADD SELECTION CRITERIA TO THE EMAIL BODY
+           + ' MSG(''Attached is the requested File Listing';
+  // ADD SELECTION CRITERIA TO THE EMAIL BODY (\n is a new line)
   If F1DESC<>' ';
-    cmd=%trim(cmd) + 'For Description '+ %trim(f1Desc) + EOR;
+    cmd=%trim(cmd) + '\nFor Description '+ %trim(#$DBLQ(f1Desc));
   EndIf;
   If F1PRFX<>' ';
-    cmd=%trim(cmd) + 'For Prefix '+ %trim(F1PRFX) + EOR;
+    cmd=%trim(cmd) + '\nFor Prefix '+ %trim(#$DBLQ(F1PRFX));
   EndIf;
   If NOT *IN83;
-    cmd=%trim(cmd) + 'Files ending in WK excluded.'+EOR;
+    cmd=%trim(cmd) + '\nFiles ending in WK excluded.';
   EndIf;
 
   // ADD THE REST OF THE COMMAND
-  cmd=%trim(cmd) + ''' *TEXTPLAIN) ' +
-                      ' OBJ((''' + %trim(fileName) + '''))';
+  cmd=%trim(cmd) + ''')' +
+                      ' ATTACH((''' + %trim(fileName) + '''))';
 
   // RUN THE EMAIL COMMAND
   #$CMD(cmd);
 
-  // DELETE THE TEMP FILE
-  #$CMD(('DEL ''' + %trim(fileName) +''''));
+  // REMOVE THE WORK FOLDER AND THE FILE IN IT
+  #$CMD('RMVDIR DIR(''' + workDir + ''') SUBTREE(*ALL)':1);
 
 
 End-Proc;
@@ -883,6 +891,19 @@ Dcl-Proc CLSSQLF5;
 
 End-Proc;
 
+
+// A private work folder for this job: /tmp/emlsql/<job number>-<timestamp>.  Anyone may
+// make a folder in /tmp/emlsql, but only its owner can see into or remove their own.
+Dcl-Proc MakeWorkDir;
+  Dcl-Pi *n Varchar(64) End-Pi;
+  Dcl-S dir Varchar(64);
+
+  #$CMD('MKDIR DIR(''/tmp/emlsql'') DTAAUT(*RWX) OBJAUT(*NONE)':1);
+  #$CMD('CHGATR OBJ(''/tmp/emlsql'') ATR(*RSTDRNMUNL) VALUE(*YES)':1);
+  dir='/tmp/emlsql/' + psdsJobNbr + '-' + %char(%timestamp():*iso0);
+  #$CMD('MKDIR DIR(''' + dir + ''') DTAAUT(*EXCLUDE) OBJAUT(*NONE)':2);
+  Return dir;
+End-Proc;
 
 **  ERROR MESSAGES - EMA
            YOU ARE ALREADY AT THE TOP.             01

@@ -2,6 +2,11 @@
 Ctl-Opt Option(*SrcStmt:*nounref) Main(Main) DftActGrp(*No) ActGrp(*New) BndDir('APLLIB');
 
 // Email list of objects not owned by QPGMR or QSECOFR
+//
+// 2026-12-11  Sent to the user who runs it (EMAIL(*CURRENT)): the RPTDSTID parameter is
+//             gone from the SQL command (report distribution IDs came from a system no
+//             longer used, and program SYS242 is on neither box).  To send it to a
+//             group, use a Microsoft 365 distribution list's address.  Ticket 4403.
 
 /Copy QSRC,BASFNCV1PR // prototypes for all #$ procedures
 
@@ -60,8 +65,7 @@ Dcl-Proc Main;
     #$CMD('+
         SQL '''+ #$DBLQ(sqlStm) + ''' +
         ACTION(*EMAIL) +
-        EMAIL(*RPTDSTID) +
-        RPTDSTID(OBJOWNB1) +
+        EMAIL(*CURRENT) +
         FILENAME(''Object Owners'') +
         SHEET(OBJOWNB1) +
         TITLE1(''Object Owner Errors'') +
@@ -69,12 +73,7 @@ Dcl-Proc Main;
         MESSAGE(''Attached is a list of objects that are owned by the wrong users.<br><br>+
                   The list excludes users QPGMR, QSYSOPR, QSECOFR, SMAC1, and EDIUSER.<br><br>+
                   The second tab includes all objects for all owners in case that information needs +
-                  to be reviewed.<br><br>+
-                  <small>You are receiving this list becasue your user id is in RPT entry OBJOWNB1. +
-                  If you no longer want to receive this list please submit a help ticket asking to have +
-                  your user id removed from RPT entry OBJOWNB1. If someone else needs to receive this +
-                  email, please submit a help ticket requesting to have thier user id added to RPT entry +
-                  OBJOWNB1.</small>'' *TEXTHTML) +
+                  to be reviewed.'' *TEXTHTML) +
         ADDSQL((''SELECT +
                     ODLBNM AS "Library", +
                     ODOBNM AS "Object", +

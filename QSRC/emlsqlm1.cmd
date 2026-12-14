@@ -40,11 +40,8 @@
                           MIN(0)  DFT(*NONE) +
                           PROMPT('TITLE LINE 5')
              PARM       KWD(EMAIL) TYPE(*CHAR) LEN(50) DFT(*CURRENT) +
-                          SPCVAL((*CURRENT ' ') (*RPTDSTID +
-                          '*RPTDSTID')) MIN(0) MAX(50) PROMPT('To +
-                          Email Address(es)')
-             PARM       KWD(RPTDSTID) TYPE(*CHAR) LEN(10) PMTCTL(P2) +
-                          PROMPT('REPORT DISTRIBUTION ID')
+                          SPCVAL((*CURRENT ' ')) MIN(0) MAX(50) +
+                          PROMPT('To Email Address(es)')
              PARM       KWD(SUBJECT) TYPE(*CHAR) LEN(128) DFT(*NONE) +
                           MIN(0) PROMPT('Subject')
              PARM       KWD(MESSAGE) TYPE(MESSAGE) DFT(*NONE) +
@@ -68,7 +65,6 @@
                           CHOICE('*ATTACH, *TEXTPLAIN,...') +
                           PROMPT('Send as')
 
- P2:        PMTCTL     CTL(EMAIL) COND((*EQ '*RPTDSTID'))
  P3:        PMTCTL     CTL(TYPE) COND((*EQ '*JSON'))
 
              PARM       KWD(ADDSQL) TYPE(ADDSQL) +

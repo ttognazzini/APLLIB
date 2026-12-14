@@ -62,6 +62,7 @@
      A                                      HLPEXCLD
      A                                      HLPARA(*FLD F1MS05)
      A                                  1  2DATE(*JOB *YY)
+     A                                      EDTCDE(Y)
      A                                  1 30'  Email Spooled File  '
      A                                      DSPATR(RI)
      A                                  1 70'EMLEXTC1'

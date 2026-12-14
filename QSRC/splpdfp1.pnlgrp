@@ -1,0 +1,176 @@
+:PNLGRP.
+.*---------------------------------------------------------------------
+.* SPLPDFP1 - Help for command SPLTOPDF (Spooled File to PDF)
+.* 2026-12-09  New.  Ticket 4403.
+.* 2026-12-09  Writes the PDF itself: any width, *LEDGER/*A3, 1/4 inch.
+.*---------------------------------------------------------------------
+:HELP   NAME=SPLTOPDF.Spooled File to PDF - Help
+:P.The Spooled File to PDF (SPLTOPDF) command makes a PDF of a spooled
+file that looks like the printed report: on real paper (letter unless
+you say otherwise), with a margin all round, in the largest print that
+fits.  Only the spooled file has to be named; every other parameter has
+a default.
+:P.The PDF prints from any PDF viewer (Adobe Reader, Edge, Chrome) at
+actual size, exactly as it looks on the screen: the page is the real
+paper size and the margin keeps the report inside the area a printer can
+print.
+:H2.Why not CPYSPLF
+:P.IBM's CPYSPLF TOFILE(*TOSTMF) WSCST(*PDF) makes the PDF page exactly
+as big as the report.  A 132 column report becomes a page 13.2 inches
+wide, the first and last characters touch the edge of the paper, and a
+PDF viewer has to shrink it to print it.
+:H2.How it works
+:OL.
+:LI.The report is copied to a work file in QTEMP, page breaks included.
+:LI.It is measured: its longest line and the most lines on one page.
+:LI.The command picks portrait or landscape and the print size that fit
+both inside the margins, choosing the larger print.  Print is never
+bigger than 12 point, so a short report isn't blown up.
+:LI.It writes the PDF itself: one page per report page, in Courier,
+which every PDF viewer has.  Lines printed over each other (bold,
+underline) print over each other in the PDF too.
+:EOL.
+:P.Any report width fits on one page width, up to 378 columns, the
+widest a printer file can be.  Wide reports get smaller print.  With the
+default 1/4 inch margins on letter landscape:
+:UL.
+:LI.80 columns: 12 point (portrait)
+:LI.132 columns: about 9.5 point
+:LI.198 columns: about 6.3 point
+:LI.378 columns: about 3.3 point; use PAPER(*LEDGER) to make it bigger
+:EUL.
+:P.The original spooled file is never changed, held or deleted.
+:H2.AFPDS, IPDS and other kinds of spooled file
+:P.The command looks at the spooled file's printer device type first:
+:PARML.
+:PT.*SCS
+:PD.An ordinary report.  It is converted as described above.
+:PT.*AFPDS (and *LINE, *AFPDSLINE)
+:PD.Already laid out on a page by its printer file, with its fonts,
+overlays and barcodes.  It goes straight to IBM's CPYSPLF WSCST(*PDF),
+which keeps all of that, so the PDF is the same as CPYSPLF makes.  Its
+page size and margins are the printer file's: with PAGESIZE(... *UOM)
+and FRONTMGN it comes out on real paper with margins; with a page size
+in lines and columns (PAGESIZE(66 132)) the page is sized to the text
+and the text touches its left edge.  Fix that in the printer file or the
+OVRPRTF of the program that prints it.
+:PT.*IPDS
+:PD.Converted from its text, as for *SCS, because IBM's converter refuses
+IPDS.  CPYSPLF copies only the text, so :HP2.barcodes, fields printed as
+barcodes and graphics are not in the PDF:EHP2., and the completion
+message says so.  To keep them, print the report as *AFPDS
+(OVRPRTF DEVTYPE(*AFPDS)) and convert that.
+:PT.*USERASCII
+:PD.Refused: it is already in one printer's own language (PCL, for
+example), so it can't be made into a PDF.
+:EPARML.
+:P.The PDF is written in CCSID 1252 (Windows Latin 1).
+:P.The command ends with completion message CPF9897, which names the PDF
+and the layout used, or escape message CPF9898, which says what went
+wrong.  In a CL program use MONMSG MSGID(CPF9898).
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='SPLTOPDF/FILE'.Spooled file (FILE) - Help
+:XH3.Spooled file (FILE)
+:P.The name of the spooled file to convert, for example QSYSPRT or the
+printer file the report was written with.
+:P.This is a required parameter.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='SPLTOPDF/JOB'.Job name (JOB) - Help
+:XH3.Job name (JOB)
+:P.The job that made the spooled file.
+:PARML.
+:PT.:PK def.*:EPK.
+:PD.The job running this command.  A job started by the database server
+(ODBC, JDBC, Run SQL Scripts) keeps its spooled files in job QPRTJOB, so
+name that job there.
+:PT.:PV.job-number/user/job-name:EPV.
+:PD.Another job.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='SPLTOPDF/SPLNBR'.Spooled file number (SPLNBR) - Help
+:XH3.Spooled file number (SPLNBR)
+:P.Which of the job's spooled files with that name.
+:PARML.
+:PT.:PK def.*LAST:EPK.
+:PD.The one made last.
+:PT.*ONLY
+:PD.The job has only one spooled file with that name.
+:PT.:PV.1-999999:EPV.
+:PD.That spooled file number.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='SPLTOPDF/TOSTMF'.To stream file (TOSTMF) - Help
+:XH3.To stream file (TOSTMF)
+:P.The IFS path of the PDF.  Long names, long paths and spaces are all
+allowed.  The directory must already exist.
+:PARML.
+:PT.:PK def.*DFT:EPK.
+:PD./tmp/file_jobnumber_number.pdf, for example
+/tmp/QSYSPRT_123456_LAST.pdf.
+:PT.:PV.path-name:EPV.
+:PD.For example '/email/tmp/Open Orders 2026-12-09.pdf'.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='SPLTOPDF/STMFOPT'.Stream file option (STMFOPT) - Help
+:XH3.Stream file option (STMFOPT)
+:P.What to do when the PDF already exists.
+:PARML.
+:PT.:PK def.*REPLACE:EPK.
+:PD.Replace it.
+:PT.*NONE
+:PD.Leave it alone and end with an error.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='SPLTOPDF/MARGIN'.Margin, inches (MARGIN) - Help
+:XH3.Margin, inches (MARGIN)
+:P.The blank border around the report on every side, in inches.
+:PARML.
+:PT.:PK def.0.25:EPK.
+:PD.A quarter of an inch.  Office laser printers print to within about
+0.2 inch of the edge, so the whole report prints at actual size, and it
+gives the largest print.
+:PT.:PV.0-2:EPV.
+:PD.Any margin up to 2 inches.  Use 0.5 for a printer that can't print
+that close to the edge (some inkjets leave half an inch at the bottom),
+or for a report that will be bound or hole-punched.  0 puts the report
+at the edge of the paper, the way CPYSPLF does; most printers then cut
+off its edges.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='SPLTOPDF/PAPER'.Paper size (PAPER) - Help
+:XH3.Paper size (PAPER)
+:PARML.
+:PT.:PK def.*LETTER:EPK.
+:PD.8.5 x 11 inches.
+:PT.*LEGAL
+:PD.8.5 x 14 inches.
+:PT.*LEDGER
+:PD.11 x 17 inches (also called tabloid).  For very wide reports.
+:PT.*A4
+:PD.210 x 297 mm.
+:PT.*A3
+:PD.297 x 420 mm.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='SPLTOPDF/ORIENT'.Orientation (ORIENT) - Help
+:XH3.Orientation (ORIENT)
+:PARML.
+:PT.:PK def.*AUTO:EPK.
+:PD.Whichever way round gives the larger print.  On letter, a report up
+to about 100 columns comes out portrait; anything wider comes out
+landscape (11 x 8.5).
+:PT.*PORTRAIT
+:PD.The short side of the paper at the top.
+:PT.*LANDSCAPE
+:PD.The long side of the paper at the top.
+:EPARML.
+:EHELP.
+:EPNLGRP.

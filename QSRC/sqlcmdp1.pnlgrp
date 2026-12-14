@@ -86,27 +86,15 @@ is only displayed if the ACTION is *EMAIL.
 50 addresses to be included.
 :PARML.
 :PT.:PK def.*CURRENT:EPK.
-:PD.The email address stored in the ACCESSPF for the current
-user running the job is used.
-:PT.:PK.*RPTDSTID:EPK.
-:PD.The RPTDSTID field is displayed and a report distribution ID
-can be entered. The email addresses will be pulled from that ID.
+:PD.The email address of the user running the job.
 :PT.:Pk.*DFT:EPK.
 :PD.The default email address setup in the query deffinition will
 be used.
 :PT.:PV.email-address:EPV.
-:PD.Specify the email address of the recipient.
+:PD.Specify the email address of the recipient, or of a Microsoft 365
+distribution list.  Lists are kept in Microsoft 365 by the
+administrators, so there is one place for every list.
 :EPARML.
-:EHELP.
-.*---------------------------------------------------------------------
-:HELP   NAME='SQL/RPTDSTID'.Report Distribution ID (RPTDSTID)- Help
-:XH3.RPTDSTID - Report Distribution ID
-:P.Specifies a report distribution ID to pull the email addresses from.
-:NT.This parameter will not be displayed unless a special value of
-*RPTDSTID is entered in the email field.:ENT.
-:P.The email addresses will be pulled from ACCESSPF for all users
-setup in the report distribution queue for the EMAIL/*ALL/*ALL
-entry.
 :EHELP.
 .*---------------------------------------------------------------------
 :HELP   NAME='SQL/FILENAME'.File Name (FILENAME)- Help
@@ -797,13 +785,6 @@ screen.
 .*---------------------------------------------------------------------
 :HELP   NAME='SQLF8/F8EM01'.Email Addresses
 :XH3.Email Addresses
-:P.TODOsearch field allows limiting the data in the list. The field
-handles multiple words and returns any lines that have the search
-criteria.
-:EHELP.
-.*---------------------------------------------------------------------
-:HELP   NAME='SQLF8/F8RPID'.Report Distribution ID
-:XH3.Report Distribution ID
 :P.TODOsearch field allows limiting the data in the list. The field
 handles multiple words and returns any lines that have the search
 criteria.
