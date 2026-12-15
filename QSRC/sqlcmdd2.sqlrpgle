@@ -7,6 +7,8 @@ Ctl-Opt Option(*SrcStmt) srtseq(*langidshr) DftActGrp(*No) BndDir('APLLIB') alwn
 //             PDF with SPLTOPDF, instead of CPYSPLF to /ACOM/EMAIL/TMP and GumboMail
 //             GSENDMAIL.  Also fixes SUBJECT, which wiped out the addresses before it.
 //             Ticket 4403.
+// 2026-12-15  F13 email: *CURRENT (any case) works and is the default To address.  It read
+//             file ACCESSPF, which is on neither system, so *CURRENT was always refused.
 
 Dcl-F SQLCMDF2 workstn sfile(F1S:RRNF1) sfile(F11S:RRNF1)
        sfile(F2S:RRNF2) sfile(F3S:RRNF3) infds(SCRDS);
@@ -1173,7 +1175,7 @@ End-Proc;
 Dcl-Proc MOVEF8;
 
   If F8EM01=' ';
-    Exec SQL Select ACEMAIL Into :F8EM01 From ACCESSPF Where ACUPRF=:USER;
+    F8EM01='*CURRENT';
   EndIf;
 
   If F8ATTY=' ';
@@ -1190,23 +1192,24 @@ End-Proc;
 // Validate Screen F8
 Dcl-Proc VALDF8;
 
-  // If * current is used in any of the email addresses replace it with
-  // the email address from accesspf
+  // *CURRENT or *USER, in any case, is sent as *CURRENT: EMLSQL and SNDEML look up the
+  // signed-on user's address.  (This used to read file ACCESSPF, which no longer exists,
+  // so *CURRENT was always refused.)
   If %trim(#$UPIFY(F8EM01))='*USER' OR %trim(#$UPIFY(F8EM01))='*CURRENT';
-    Exec SQL Select ACEMAIL Into :F8EM01 From ACCESSPF Where ACUPRF=:USER;
+    F8EM01='*CURRENT';
   EndIf;
   If %trim(#$UPIFY(F8EM02))='*USER' OR %trim(#$UPIFY(F8EM02))='*CURRENT';
-    Exec SQL Select ACEMAIL Into :F8EM02 From ACCESSPF Where ACUPRF=:USER;
+    F8EM02='*CURRENT';
   EndIf;
   If %trim(#$UPIFY(F8EM03))='*USER' OR %trim(#$UPIFY(F8EM03))='*CURRENT';
-    Exec SQL Select ACEMAIL Into :F8EM03 From ACCESSPF Where ACUPRF=:USER;
+    F8EM03='*CURRENT';
   EndIf;
   If %trim(#$UPIFY(F8EM04))='*USER' OR %trim(#$UPIFY(F8EM04))='*CURRENT';
-    Exec SQL Select ACEMAIL Into :F8EM04 From ACCESSPF Where ACUPRF=:USER;
+    F8EM04='*CURRENT';
   EndIf;
 
   // Entry make sure the email address is valid
-  If F8EM01<>' ' AND #$VEML(F8EM01);
+  If F8EM01<>' ' AND F8EM01<>'*CURRENT' AND #$VEML(F8EM01);
     *IN51 = *ON;
     *IN50 = *ON;
     ERM=#$Cntr('ERROR - INVALID OR MISSING +
@@ -1214,7 +1217,7 @@ Dcl-Proc VALDF8;
     Return;
   EndIf;
 
-  If F8EM02<>' ' AND #$VEML(F8EM02);
+  If F8EM02<>' ' AND F8EM02<>'*CURRENT' AND #$VEML(F8EM02);
     *IN52 = *ON;
     *IN50 = *ON;
     ERM=#$Cntr('ERROR - INVALID OR MISSING +
@@ -1222,7 +1225,7 @@ Dcl-Proc VALDF8;
     Return;
   EndIf;
 
-  If F8EM03<>' ' AND #$VEML(F8EM03);
+  If F8EM03<>' ' AND F8EM03<>'*CURRENT' AND #$VEML(F8EM03);
     *IN52 = *ON;
     *IN50 = *ON;
     ERM=#$Cntr('ERROR - INVALID OR MISSING +
@@ -1230,7 +1233,7 @@ Dcl-Proc VALDF8;
     Return;
   EndIf;
 
-  If F8EM04<>' ' AND #$VEML(F8EM04);
+  If F8EM04<>' ' AND F8EM04<>'*CURRENT' AND #$VEML(F8EM04);
     *IN52 = *ON;
     *IN50 = *ON;
     ERM=#$Cntr('ERROR - INVALID OR MISSING +
@@ -1381,16 +1384,24 @@ Dcl-Proc UPDTF8PDF;
   // email service set up by SNDEMLCFG, then deletes the spooled file
   cmd='SNDEML TOADDR(';
 
-  If F8EM01<>' ';
+  If F8EM01='*CURRENT';
+    cmd+=' *CURRENT';
+  ElseIf F8EM01<>' ';
     cmd+=' ''' + %trim(#$DblQ(F8EM01)) + '''';
   EndIf;
-  If F8EM02<>' ';
+  If F8EM02='*CURRENT';
+    cmd+=' *CURRENT';
+  ElseIf F8EM02<>' ';
     cmd+=' ''' + %trim(#$DblQ(F8EM02)) + '''';
   EndIf;
-  If F8EM03<>' ';
+  If F8EM03='*CURRENT';
+    cmd+=' *CURRENT';
+  ElseIf F8EM03<>' ';
     cmd+=' ''' + %trim(#$DblQ(F8EM03)) + '''';
   EndIf;
-  If F8EM04<>' ';
+  If F8EM04='*CURRENT';
+    cmd+=' *CURRENT';
+  ElseIf F8EM04<>' ';
     cmd+=' ''' + %trim(#$DblQ(F8EM04)) + '''';
   EndIf;
   cmd+=' )';
