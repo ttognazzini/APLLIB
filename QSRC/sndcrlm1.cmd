@@ -15,9 +15,9 @@
 /* source: see SNDCRLB1 and the help text (F1), which lists every limit.  */
 /*                                                                        */
 /* CRTPNLGRP PNLGRP(APLLIB/SNDCRLP1) SRCFILE(APLLIB/QSRC) SRCMBR(SNDCRLP1)*/
-/* CRTCMD CMD(APLLIB/SNDCURLEML) PGM(*LIBL/SNDCRLB1)                      */
-/*        SRCFILE(APLLIB/QSRC) SRCMBR(SNDCRLM1)                           */
-/*        HLPPNLGRP(*LIBL/SNDCRLP1) HLPID(SNDCURLEML)                     */
+/* CRTCMD CMD(APLLIB/SNDCURLEML) PGM(APLLIB/SNDCRLB1)                     */
+/*        SRCFILE(APLLIB/QSRC) SRCMBR(SNDCRLM1) MSGF(QSYS/QCPFMSG)        */
+/*        HLPPNLGRP(APLLIB/SNDCRLP1) HLPID(SNDCURLEML)                    */
 /*                                                                        */
 /* 2026-12-07  New.  Written for BACKUPS/RSTBKUB1's help desk ticket.     */
 /* 2026-12-08  MSGSTMF, for a message over 5000 characters; help text;    */
@@ -32,6 +32,9 @@
 /*             The attachment path is 512, not 5000: CL passes ATTACH     */
 /*             with 2-byte offsets, so the whole list must fit in 32,767  */
 /*             bytes (CPD000A "List displacement too large" otherwise).   */
+/* 2026-12-16  PGM, HLPPNLGRP and MSGF named with their library, so it    */
+/*             runs as APLLIB/<command> with APLLIB off the library       */
+/*             list (Tim, for every APLLIB command).                      */
 
              CMD        PROMPT('Send email with curl')
 

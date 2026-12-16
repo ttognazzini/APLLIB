@@ -12,7 +12,8 @@
 // BACKEND(<current choice>), so the prompt shows what is set now.
 //
 // 2026-12-10  New.  Ticket 4403.
-ctl-opt main(Main) dftactgrp(*no) actgrp(*caller) bnddir('QC2LE')
+// 2026-12-16  Runs with APLLIB off the library list: the APIs and QCPFMSG are named in QSYS.
+ctl-opt main(Main) dftactgrp(*no) actgrp(*caller) bnddir('QSYS/QC2LE')
         option(*srcstmt : *nodebugio);
 
 // Options are here, not on the compile command: it is a plain PDM option 14
@@ -32,7 +33,7 @@ dcl-ds ApiError qualified;
   bytesProvided int(10) inz(0);
   bytesAvailable int(10) inz(0);
 end-ds;
-dcl-pr SendProgramMessage extpgm('QMHSNDPM');
+dcl-pr SendProgramMessage extpgm('QSYS/QMHSNDPM');
   messageId char(7) const;
   messageFile char(20) const;
   messageData char(512) const;
@@ -190,7 +191,7 @@ dcl-proc Send;
   if messageType = '*ESCAPE';
     messageId = 'CPF9898';
   endif;
-  SendProgramMessage(messageId : 'QCPFMSG   *LIBL' : text : %len(text) :
+  SendProgramMessage(messageId : 'QCPFMSG   QSYS' : text : %len(text) :
                      messageType : '*PGMBDY' : 1 : key : ApiError);
 end-proc;
 

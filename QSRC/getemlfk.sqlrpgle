@@ -8,6 +8,8 @@ Ctl-Opt Option(*SrcStmt:*nounref) DftActGrp(*No) ActGrp(*Caller) Main(Main);
 // Parameters, the same for every GETEML address program (see GETEMLB1):
 //   1. User Char(10), input
 //   2. Address Char(256), output, blank when none is found
+//
+// 12/16/2026 FKUSREML named in MRPS38S, so it runs with APLLIB (and MRPS38S) off the library list.
 
 Exec SQL Set Option Commit = *none, CloSQLCsr = *endmod;
 
@@ -21,7 +23,7 @@ Dcl-Proc Main;
   Exec SQL
     Select trim(FkEml)
     Into :address
-    From FKUSREML
+    From MRPS38S.FKUSREML
     Where FkUsr = :user
     Fetch First Row Only;
   If sqlState >= '02';

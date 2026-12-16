@@ -50,8 +50,9 @@
 //             warns that barcodes are left out, *USERASCII refused.
 // 2026-12-11  The job log text is cast to CCSID 37, so the real error shows in a job
 //             with CCSID 65535 (a green screen).  Ticket 4403.
+// 2026-12-16  Runs with APLLIB off the library list: the APIs and QCPFMSG are named in QSYS.
 
-ctl-opt main(Main) dftactgrp(*no) actgrp(*new) bnddir('QC2LE')
+ctl-opt main(Main) dftactgrp(*no) actgrp(*new) bnddir('QSYS/QC2LE')
         option(*srcstmt : *nodebugio);
 
 // Options are here, not on the compile command: it is a plain PDM option 14
@@ -110,7 +111,7 @@ dcl-ds ApiError qualified;
   bytesAvailable int(10) inz(0);
 end-ds;
 
-dcl-pr SendProgramMessage extpgm('QMHSNDPM');
+dcl-pr SendProgramMessage extpgm('QSYS/QMHSNDPM');
   messageId char(7) const;
   messageFile char(20) const;
   messageData char(512) const;
@@ -123,7 +124,7 @@ dcl-pr SendProgramMessage extpgm('QMHSNDPM');
 end-pr;
 
 // Retrieve Spooled File Attributes.  Number -1 = *LAST, 0 = *ONLY, as SPLNBR.
-dcl-pr SpooledFileAttributes extpgm('QUSRSPLA');
+dcl-pr SpooledFileAttributes extpgm('QSYS/QUSRSPLA');
   receiver char(1500);
   receiverLength int(10) const;
   format char(8) const;
@@ -893,6 +894,6 @@ dcl-proc SendMessage;
     messageId = 'CPF9898';
   endif;
   data = text;
-  SendProgramMessage(messageId : 'QCPFMSG   *LIBL' : data : %min(%len(text) : 512) :
+  SendProgramMessage(messageId : 'QCPFMSG   QSYS' : data : %min(%len(text) : 512) :
                      messageType : '*PGMBDY' : 1 : key : ApiError);
 end-proc;

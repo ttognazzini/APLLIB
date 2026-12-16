@@ -12,11 +12,14 @@
 /* list of lists can hold (CPD000A "List displacement too large").       */
 /*                                                                        */
 /* CRTPNLGRP PNLGRP(APLLIB/SNDEMLP1) SRCFILE(APLLIB/QSRC) SRCMBR(SNDEMLP1)*/
-/* CRTCMD CMD(APLLIB/SNDEML) PGM(*LIBL/SNDEMLB1)                          */
-/*        SRCFILE(APLLIB/QSRC) SRCMBR(SNDEMLM1)                           */
-/*        HLPPNLGRP(*LIBL/SNDEMLP1) HLPID(SNDEML)                         */
+/* CRTCMD CMD(APLLIB/SNDEML) PGM(APLLIB/SNDEMLB1)                         */
+/*        SRCFILE(APLLIB/QSRC) SRCMBR(SNDEMLM1) MSGF(QSYS/QCPFMSG)        */
+/*        HLPPNLGRP(APLLIB/SNDEMLP1) HLPID(SNDEML)                        */
 /*                                                                        */
 /* 2026-12-10  New.  Ticket 4403.                                         */
+/* 2026-12-16  PGM, HLPPNLGRP and MSGF named with their library, so it    */
+/*             runs as APLLIB/<command> with APLLIB off the library       */
+/*             list (Tim, for every APLLIB command).                      */
 
              CMD        PROMPT('Send Email')
 

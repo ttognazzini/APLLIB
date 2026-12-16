@@ -30,7 +30,9 @@
 //             CCSID 65535 (PATH_NAME cast to CCSID 37; it failed with SQL0332), and the
 //             paths and text passed to the IFS services are declared CCSID 37.  Ticket 4403.
 //             *CURRENT is taken in any case.
-ctl-opt main(Main) dftactgrp(*no) actgrp(*new) bnddir('QC2LE' : 'APLLIB')
+// 2026-12-16  Runs with APLLIB off the library list: the APIs and QCPFMSG are named in QSYS,
+//             GETEMLB1 in this program's library, binding directory APLLIB/APLLIB.
+ctl-opt main(Main) dftactgrp(*no) actgrp(*new) bnddir('QSYS/QC2LE' : 'APLLIB/APLLIB')
         option(*srcstmt : *nodebugio);
 
 // Options are here, not on the compile command: it is a plain PDM option 14
@@ -113,7 +115,7 @@ dcl-ds ApiErrorReturned qualified;
   reserved char(1);
   data char(240);
 end-ds;
-dcl-pr SendProgramMessage extpgm('QMHSNDPM');
+dcl-pr SendProgramMessage extpgm('QSYS/QMHSNDPM');
   messageId char(7) const;
   messageFile char(20) const;
   messageData char(3000) const;
@@ -124,7 +126,7 @@ dcl-pr SendProgramMessage extpgm('QMHSNDPM');
   messageKey char(4);
   errorCode likeds(ApiError);
 end-pr;
-dcl-pr SpooledFileAttributes extpgm('QUSRSPLA');
+dcl-pr SpooledFileAttributes extpgm('QSYS/QUSRSPLA');
   receiver char(1500);
   receiverLength int(10) const;
   format char(8) const;
@@ -146,7 +148,8 @@ dcl-ds Spla qualified;
   userData char(10) overlay(all : 91);
 end-ds;
 
-dcl-pr GetEmailAddress extpgm('GETEMLB1');
+dcl-s AddressProgram char(21);
+dcl-pr GetEmailAddress extpgm(AddressProgram);
   address char(50);
 end-pr;
 
@@ -377,6 +380,7 @@ dcl-proc CurrentAddress;
   dcl-s address char(50);
 
   address = '';
+  AddressProgram = %trim(Status.library) + '/GETEMLB1';
   monitor;
     GetEmailAddress(address);
   on-error;
@@ -941,7 +945,7 @@ dcl-proc SendMessage;
   if messageType = '*ESCAPE';
     messageId = 'CPF9898';
   endif;
-  SendProgramMessage(messageId : 'QCPFMSG   *LIBL' : text : %len(text) :
+  SendProgramMessage(messageId : 'QCPFMSG   QSYS' : text : %len(text) :
                      messageType : '*PGMBDY' : 1 : key : ApiError);
 end-proc;
 

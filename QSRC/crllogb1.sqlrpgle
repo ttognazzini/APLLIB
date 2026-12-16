@@ -17,12 +17,13 @@
 //
 // Ends with completion message CPF9897 giving the counts, or escape message CPF9898 when it could not run.
 //
-// Its tables are the ones in its own library (else the first library in the library list that has CRLLOG),
-// through QTEMP aliases, as SNDCRLB1 does: no library list and no compile option needed, so a job scheduler
-// can CALL it straight from its library and a plain option 14 compiles it.
+// Its tables are the ones in its own library, never the library list, through QTEMP aliases, as SNDCRLB1
+// does: no library list and no compile option needed, so a job scheduler can CALL it straight from its library
+// and a plain option 14 compiles it.
 //
 // 2026-12-09  New.
 // 2026-12-11  Finds its tables itself (FindTables), for the job scheduler, whose library list may not have them.
+// 2026-12-16  Runs with APLLIB off the library list: tables only from its own library, APIs and QCPFMSG in QSYS.
 
 ctl-opt main(Main) dftactgrp(*no) actgrp(*new) option(*srcstmt : *nodebugio);
 
@@ -39,7 +40,7 @@ dcl-ds ApiError qualified;
   bytesAvailable int(10) inz(0);
 end-ds;
 
-dcl-pr SendProgramMessage extpgm('QMHSNDPM');
+dcl-pr SendProgramMessage extpgm('QSYS/QMHSNDPM');
   messageId char(7) const;
   messageFile char(20) const;
   messageData char(512) const;
@@ -90,8 +91,8 @@ dcl-proc Main;
 end-proc;
 
 
-// The tables: QTEMP aliases CRLPRM, CRLLOG, CRLLGD and CRLLGI for the ones in this program's library, else in
-// the first library in the library list that has CRLLOG.
+// The tables: QTEMP aliases CRLPRM, CRLLOG, CRLLGD and CRLLGI for the ones in this program's library (never the
+// library list).
 dcl-proc FindTables;
   dcl-pi *n varchar(256) end-pi;
 
@@ -104,15 +105,7 @@ dcl-proc FindTables;
   exec sql select count(*) into :found from QSYS2.SYSTABLES
             where SYSTEM_TABLE_SCHEMA = :library and SYSTEM_TABLE_NAME = 'CRLLOG';
   if sqlcode <> 0 or found = 0;
-    exec sql
-      select trim(l.SYSTEM_SCHEMA_NAME) into :library
-        from QSYS2.LIBRARY_LIST_INFO l
-        join QSYS2.SYSTABLES t on t.SYSTEM_TABLE_SCHEMA = l.SYSTEM_SCHEMA_NAME and t.SYSTEM_TABLE_NAME = 'CRLLOG'
-       order by l.ORDINAL_POSITION
-       fetch first row only;
-    if sqlcode <> 0;
-      return 'table CRLLOG is not in library ' + %trim(Psds.programLibrary) + ' or the library list';
-    endif;
+    return 'table CRLLOG is not in library ' + %trim(Psds.programLibrary);
   endif;
 
   for found = 1 to 4;
@@ -323,6 +316,6 @@ dcl-proc SendMessage;
   if messageType = '*ESCAPE';
     messageId = 'CPF9898';
   endif;
-  SendProgramMessage(messageId : 'QCPFMSG   *LIBL' : text : %len(text) :
+  SendProgramMessage(messageId : 'QCPFMSG   QSYS' : text : %len(text) :
                      messageType : '*PGMBDY' : 1 : key : ApiError);
 end-proc;

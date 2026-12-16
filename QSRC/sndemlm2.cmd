@@ -6,12 +6,14 @@
 /* current choice: SNDEMLB2 is also the prompt override program.  The     */
 /* help (F1) is the setup guide for each product.                         */
 /*                                                                        */
-/* CRTCMD CMD(APLLIB/SNDEMLCFG) PGM(*LIBL/SNDEMLB2)                       */
-/*        SRCFILE(APLLIB/QSRC) SRCMBR(SNDEMLM2)                           */
-/*        PMTOVRPGM(*LIBL/SNDEMLB2)                                       */
-/*        HLPPNLGRP(*LIBL/SNDEMLP1) HLPID(SNDEMLCFG)                      */
+/* CRTCMD CMD(APLLIB/SNDEMLCFG) PGM(APLLIB/SNDEMLB2)                      */
+/*        SRCFILE(APLLIB/QSRC) SRCMBR(SNDEMLM2) MSGF(QSYS/QCPFMSG)        */
+/*        PMTOVRPGM(APLLIB/SNDEMLB2)                                      */
+/*        HLPPNLGRP(APLLIB/SNDEMLP1) HLPID(SNDEMLCFG)                     */
 /*                                                                        */
 /* 2026-12-10  New.  Ticket 4403.                                         */
+/* 2026-12-16  PGM, PMTOVRPGM, HLPPNLGRP and MSGF named with their        */
+/*             library: runs with APLLIB off the library list.            */
 
              CMD        PROMPT('Configure Send Email')
 

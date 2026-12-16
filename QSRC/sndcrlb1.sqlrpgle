@@ -51,8 +51,10 @@
 //             to 5000, ATTACH 50 with a shown name; folded To/Cc headers;
 //             the config written in pieces; every address and attachment in
 //             log table CRLLGI; copies kept under the shown names.
+// 2026-12-16  Runs with APLLIB off the library list: its tables only from its own library
+//             (it was the library list when they weren't there), the APIs and QCPFMSG in QSYS.
 
-ctl-opt main(Main) dftactgrp(*no) actgrp(*new) bnddir('QC2LE')
+ctl-opt main(Main) dftactgrp(*no) actgrp(*new) bnddir('QSYS/QC2LE')
         option(*srcstmt : *nodebugio);
 
 dcl-c CURL '/QOpenSys/pkgs/bin/curl';
@@ -124,7 +126,7 @@ dcl-ds ApiError qualified;
   bytesAvailable int(10) inz(0);
 end-ds;
 
-dcl-pr SendProgramMessage extpgm('QMHSNDPM');
+dcl-pr SendProgramMessage extpgm('QSYS/QMHSNDPM');
   messageId char(7) const;
   messageFile char(20) const;
   messageData char(512) const;
@@ -670,8 +672,8 @@ dcl-proc SendEmail;
 end-proc;
 
 
-// Find the tables (CRLPRM, CRLLOG, CRLLGD, CRLLGI): in this program's library first,
-// else in the library list.  QTEMP aliases point at them, so the rest of the
+// Find the tables (CRLPRM, CRLLOG, CRLLGD, CRLLGI) in this program's library,
+// never the library list.  QTEMP aliases point at them, so the rest of the
 // program needs no library name.  No tables: no settings and no log.
 dcl-proc FindTables;
   dcl-s library varchar(10);
@@ -684,16 +686,7 @@ dcl-proc FindTables;
             where SYSTEM_TABLE_SCHEMA = :library
               and SYSTEM_TABLE_NAME = 'CRLLOG';
   if sqlcode <> 0 or found = 0;
-    exec sql
-      select trim(l.SYSTEM_SCHEMA_NAME) into :library
-        from QSYS2.LIBRARY_LIST_INFO l
-        join QSYS2.SYSTABLES t on t.SYSTEM_TABLE_SCHEMA = l.SYSTEM_SCHEMA_NAME
-                              and t.SYSTEM_TABLE_NAME = 'CRLLOG'
-       order by l.ORDINAL_POSITION
-       fetch first row only;
-    if sqlcode <> 0;
-      return;
-    endif;
+    return;
   endif;
 
   for found = 1 to 4;
@@ -1473,6 +1466,6 @@ dcl-proc SendMessage;
   if messageType = '*ESCAPE';
     messageId = 'CPF9898';
   endif;
-  SendProgramMessage(messageId : 'QCPFMSG   *LIBL' : text : %len(text) :
+  SendProgramMessage(messageId : 'QCPFMSG   QSYS' : text : %len(text) :
                      messageType : '*PGMBDY' : 1 : key : ApiError);
 end-proc;

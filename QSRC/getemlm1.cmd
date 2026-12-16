@@ -1,10 +1,13 @@
    /*   CRTCMD   CMD(APLLIB/GETEML)                          +
-                 PGM(*LIBL/GETEMLB1)                         +
+                 PGM(APLLIB/GETEMLB1)                        +
                  SRCFILE(APLLIB/QSRC)                        +
-                 SRCMBR(GETEMLM1)                            +
+                 SRCMBR(GETEMLM1) MSGF(QSYS/QCPFMSG)         +
                  REPLACE(*YES)                               */
+   /*   12/16/2026 Program and help named in APLLIB: runs with   */
+   /*   APLLIB off the library list. Search index GETEML taken   */
+   /*   out: there is no such object.                            */
              CMD        PROMPT('Get Email Address') ALLOW(*IPGM +
-                          *BPGM) HLPPNLGRP(GETEMLP1) HLPSCHIDX(GETEML)
+                          *BPGM) HLPPNLGRP(APLLIB/GETEMLP1) HLPID(GETEML)
              PARM       KWD(EMAIL) TYPE(*CHAR) LEN(50) RTNVAL(*YES) +
                           MIN(1) CHOICE('Variable *CHAR LEN(50)') +
                           PROMPT('CL Variable to Receive Address')

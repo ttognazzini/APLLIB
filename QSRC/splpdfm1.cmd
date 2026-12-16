@@ -11,12 +11,15 @@
 /* parameter but FILE has a default.                                      */
 /*                                                                        */
 /* CRTPNLGRP PNLGRP(APLLIB/SPLPDFP1) SRCFILE(APLLIB/QSRC) SRCMBR(SPLPDFP1)*/
-/* CRTCMD CMD(APLLIB/SPLTOPDF) PGM(*LIBL/SPLPDFB1)                        */
-/*        SRCFILE(APLLIB/QSRC) SRCMBR(SPLPDFM1)                           */
-/*        HLPPNLGRP(*LIBL/SPLPDFP1) HLPID(SPLTOPDF)                       */
+/* CRTCMD CMD(APLLIB/SPLTOPDF) PGM(APLLIB/SPLPDFB1)                       */
+/*        SRCFILE(APLLIB/QSRC) SRCMBR(SPLPDFM1) MSGF(QSYS/QCPFMSG)        */
+/*        HLPPNLGRP(APLLIB/SPLPDFP1) HLPID(SPLTOPDF)                      */
 /*                                                                        */
 /* 2026-12-09  New.  Ticket 4403.                                         */
 /* 2026-12-09  Any width to 378 columns; *LEDGER and *A3; MARGIN 0.25.   */
+/* 2026-12-16  PGM, HLPPNLGRP and MSGF named with their library, so it    */
+/*             runs as APLLIB/<command> with APLLIB off the library       */
+/*             list (Tim, for every APLLIB command).                      */
 
              CMD        PROMPT('Spooled File to PDF')
 

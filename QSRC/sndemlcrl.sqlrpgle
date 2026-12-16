@@ -8,9 +8,9 @@
 // allowed domains) are kept with command CRLPRM, and every send is in its
 // history, command CRLLOG.
 //
-// SNDCURLEML is used from this program's library if it is there, else
-// from the library list.  It needs at least one To address, so when there
-// are only Cc addresses they are sent as To.
+// SNDCURLEML is used from this program's library, never the library
+// list.  It needs at least one To address, so when there are only Cc
+// addresses they are sent as To.
 //
 // A command string can be 32,702 characters at most.  When every address
 // doesn't fit in one, the To and Cc addresses and as many Bcc addresses as
@@ -18,6 +18,8 @@
 // of its own.
 //
 // 2026-12-10  New.  Ticket 4403.
+// 2026-12-16  SNDCURLEML only from this program's library (it was the library list
+//             when it wasn't there), so it runs with APLLIB off the library list.
 ctl-opt main(Main) dftactgrp(*no) actgrp(*caller) option(*srcstmt : *nodebugio);
 
 // Options are here, not on the compile command: it is a plain PDM option 14
@@ -48,12 +50,10 @@ dcl-proc Main;
   dcl-s alone int(10);
 
   clear result;
-  command = 'SNDCURLEML';
-  if SndEmlExists(%trim(Status.library) + '/SNDCURLEML' : '*CMD');
-    command = %trim(Status.library) + '/SNDCURLEML';
-  elseif SndEmlRun('CHKOBJ OBJ(*LIBL/SNDCURLEML) OBJTYPE(*CMD)') <> '';
+  command = %trim(Status.library) + '/SNDCURLEML';
+  if not SndEmlExists(command : '*CMD');
     result.note = 'command SNDCURLEML (curl) was not found on ' + %trim(email.system) +
-                  ' in ' + %trim(Status.library) + ' or the library list';
+                  ' in library ' + %trim(Status.library);
     return;
   endif;
   if %len(email.fromAddr) > 100;
