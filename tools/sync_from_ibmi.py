@@ -70,7 +70,10 @@ def member_text(cur, lib, srcf, mbr, old_text):
 
 
 def git(*args):
-    return subprocess.run(["git", "-C", str(REPO), *args], check=True, capture_output=True, text=True).stdout
+    r = subprocess.run(["git", "-C", str(REPO), *args], capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"git {' '.join(args)} failed (exit {r.returncode}): {(r.stderr or r.stdout).strip()}")
+    return r.stdout
 
 
 def main():

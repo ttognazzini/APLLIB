@@ -64,6 +64,20 @@ as `<member>.<source type>` in lower case with trailing blanks trimmed. SEU colo
 attributes become blanks so columns stay put, and a character the IBM i could not hold
 (an em dash in a comment) keeps the repository's copy when there is one.
 
+## The nightly refresh
+
+The Windows scheduled task "APLLIB sync to GitHub" on Tim's PC runs `tools/nightly_sync.ps1`
+every day at 4:30 PM. It refreshes the separate clone `C:\APLLIB-sync` from WINCH400 and
+publishes the result. `main` on GitHub only takes changes through a pull request, so the
+script commits the refresh on a branch `sync/ibmi-<date>-<time>`, pushes it, opens a pull
+request and merges it (no approval is needed), then deletes the branch. When nothing changed
+on the IBM i it publishes nothing.
+
+Everything git, gh and Python say goes to `%LOCALAPPDATA%\APLLIB-sync\sync.log`; a run that
+could not publish ends with `NOT published` and keeps its branch in `C:\APLLIB-sync`.
+Until 2026-12-17 the task pushed straight to `main`, which the pull-request rule rejected:
+the refreshes from 2026-10-22 on stayed in the sync clone and reached GitHub on 2026-12-17.
+
 # The Story of APLLIB
 
 The APLLIB project came as the result of a set of events that happened 
