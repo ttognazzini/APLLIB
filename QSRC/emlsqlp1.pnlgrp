@@ -146,45 +146,18 @@ data array.
 .*---------------------------------------------------------------------
 :HELP   NAME='EMLSQL/EMAIL'.Email Address - Help
 :XH3.EMAIL - Email Addresses
-:P.Specifies the email address to send to Excel file to.
-:P.The field allows email addresses up to 50 characters and allows up
-50 addresses to be included.
+:P.Specifies the email addresses to send the file to: up to 50
+addresses of up to 50 characters each.
+:P.To send to a group of people, use the address of a Microsoft 365
+distribution list.  The lists are kept in Microsoft 365, by the
+administrators, so there is one place for every list.
 :PARML.
 :PT.:PK def.*CURRENT:EPK.
-:PD.The email address stored in the ACCESSPF for the current
-user running the job is used.
-:PT.:PK def.*RPTDSTID:EPK.
-:PD.The RPTDSTID field is displayed and a report distribution ID
-can be entered. The email addresses will be pulled from that ID.
-:PT.:Pk.*USRID:EPK.
-:PD.Specify the directory entry or distribution list that file.
-supplies the email address(es). The correct form is:
-:HP2.*USRID:NAME:ADDRESS:EHP2. where :HP2.NAME:EHP2. is either a directory
-entry's "User ID" or a distribution list's "List ID"
-and where :hp2.ADDRESS:ehp2. is either a directory entry's
-"Address" or a distribution list's "List ID
-qualifier". The email address found on the directory
-entry, or the email address found on each directory
-entry found on the distribution list, is/are used.
-:PT.:PV.*USRPRF:EPV.
-:PD.Specify the user profile that supplies the email
-address. The correct form is: :hp2.*USRPRF:NAME:ehp2. where :hp2.NAME:ehp2.
-is a user profile. The directory entry associated with
-the profile is located and the email address contained
-in the directory entry is used.
+:PD.The email address of the user running the job.
 :PT.:PV.email-address:EPV.
-:PD.Specify the email address of the recipient.
+:PD.Specify the email address of the recipient, or of a Microsoft 365
+distribution list.
 :EPARML.
-:EHELP.
-.*---------------------------------------------------------------------
-:HELP   NAME='EMLSQL/RPTDSTID'.Report Distribution ID (RPTDSTID)- Help
-:XH3.RPTDSTID - Report Distribution ID
-:P.Specifies a report distribution ID to pull the email addresses from.
-:NT.This parameter will not be displayed unless a special value of
-*RPTDSTID is entered in the email field.:ENT.
-:P.The email addresses will be pulled from ACCESSPF for all users
-setup in the report distribution queue for the EMAIL/*ALL/*ALL
-entry.
 :EHELP.
 .*---------------------------------------------------------------------
 :HELP   NAME='EMLSQL/SUBJECT'.Subject (SUBJECT) - Help

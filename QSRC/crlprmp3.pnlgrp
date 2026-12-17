@@ -1,0 +1,199 @@
+:PNLGRP.
+.*---------------------------------------------------------------------
+:HELP   NAME=CRLPRMD3.Curl Email Parameters - Log and Copies
+:p.Who the system may email, how long the email log is kept, and the
+copies kept so an email can be resent from the history.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ENVIRONMNT'.Environment
+:XH3.Environment
+:p.This field shows what environment the program is being run in. It may
+show the company name for the production environment or something like Test
+for a test environment.
+:P.Screen: CRLPRMF3 Field: ENVIRONMNT
+Type: CHAR(40)
+Location: (1,47)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='PGMNME'.Program Name
+:XH3.Program Name
+:p.This is the name of the program being run. It is helpful to reference
+when contacting I/T.
+:P.Screen: CRLPRMF3 Field: PGMNME
+Type: CHAR(10)
+Location: (1,122)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='MDE'.Program Mode
+:XH3.Program Mode
+:p.Many programs can be called in different modes. This field shows what
+mode the program is running in. The following are some common modes.
+:ul.
+:li.View/Inquiry - The information on the screen is display only, it cannot
+be updated.
+:li.Update/Revise - The data on the screen can be changed.
+:li.Add - A new record can be added.
+:li.Deactivate - The entry will be deactivated when the Enter key is pressed.
+:li.Reinstate/Reactivate - The entry will be reinstated when the Enter key
+is pressed.
+:eul.
+:P.Screen: CRLPRMF3 Field: MDE
+Type: CHAR(10)
+Location: (2,2)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ACVDES'.Active
+:XH3.Active
+:p.The active field is used to designate a record as active or inactive. The
+field is used on many screens throughout the system.
+:p.Many list screens
+hide inactive records by default, F11 normally toggles between showing them
+or not. On list screens option 13 generally reactivates an entry.
+:p.On detail screens the active field is normally displayed in the upper
+right corner. It designates the status of the entry, either active or
+inactive.
+:p.On report prompt screens the active field is generally used as a filter
+to include or exclude inactive entries from the report.
+:p.On filter screens it is used as a filter. The value is toggled on the
+list screen using the F11 function, but it can be manually changed on the
+filter screen as well.
+:P.Screen: CRLPRMF3 Field: ACVDES
+Type: CHAR(8)
+Location: (3,122)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SYSNME'.System
+:XH3.System
+:p.The system the row is for, or *DEFAULT.
+:P.Screen: CRLPRMF3 Field: SYSNME
+Type: CHAR(8)
+Location: (4,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='DES'.Description
+:XH3.Description
+:p.What the row is for.
+:P.Screen: CRLPRMF3 Field: DES
+Type: CHAR(40)
+Location: (5,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ALWDMN'.Allowed Domains
+:XH3.Allowed Domains
+:p.The only domains this system may email, separated by blanks, for
+example example.com. An email with any other To or CC address is not
+sent, and is logged as blocked. Use it on a test system so test emails
+cannot reach customers or vendors.
+:p.Blank or *ANY lets the system email any address.
+:P.Screen: CRLPRMF3 Field: ALWDMN
+Type: CHAR(100)
+Location: (8,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='LOGDYS'.Log Days
+:XH3.Log Days
+:p.How many days each email stays in the log. The purge removes older
+ones. 0 keeps them forever.
+:P.Screen: CRLPRMF3 Field: LOGDYS
+Type: DECIMAL(5,0)
+Location: (12,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='DTLDYS'.Detail Days
+:XH3.Detail Days
+:p.How many days the conversation with the server is kept for each
+email. It is the first place to look when an email did not arrive, and
+it is the largest part of the log. It cannot be kept longer than the
+log itself.
+:P.Screen: CRLPRMF3 Field: DTLDYS
+Type: DECIMAL(5,0)
+Location: (13,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='CPYEMLDES'.Keep Copies
+:XH3.Keep Copies
+:p.Yes keeps a copy of each email body and its attachments, so the
+email can be resent or forwarded from the history. No keeps only the
+log. Press F4 for the list, or type ? in the field.
+:P.Screen: CRLPRMF3 Field: CPYEMLDES
+Type: CHAR(20)
+Location: (16,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='CPYDYS'.Copy Days
+:XH3.Copy Days
+:p.How many days the copies are kept. They cannot be kept longer than
+the log.
+:P.Screen: CRLPRMF3 Field: CPYDYS
+Type: DECIMAL(5,0)
+Location: (17,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='CPYMAX'.Copy Size Limit MB
+:XH3.Copy Size Limit MB
+:p.An email larger than this, attachments included, is sent and logged
+but not copied, and the log says so. 0 means no limit.
+:P.Screen: CRLPRMF3 Field: CPYMAX
+Type: DECIMAL(5,0)
+Location: (18,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='CPYPTH'.Copy Folder
+:XH3.Copy Folder
+:p.The IFS folder the copies go in, one folder for each email. Blank
+uses /sndcurleml. Only the people who can use the email history can
+read it.
+:P.Screen: CRLPRMF3 Field: CPYPTH
+Type: CHAR(100)
+Location: (19,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='CRTSTR'.Creation Information
+:XH3.Creation Information
+:p.This field shows information about an entry's creation. The field should
+always include the entry date and time. It can also include information
+about the job that created the entry and the program. The job information
+includes the job number, user and session name that made the entry.
+:P.Screen: CRLPRMF3 Field: CRTSTR
+Type: CHAR(70)
+Location: (23,10)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='MNTSTR'.Maintenance Information
+:XH3.Maintenance Information
+:p.This field shows information about the last time an entry was
+changed. The field should
+always include the change date and time. It can also include information
+about the job that changed the entry and the program. The job information
+includes the job number, user and session name that changed the entry.
+:P.Screen: CRLPRMF3 Field: MNTSTR
+Type: CHAR(70)
+Location: (24,10)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME=FNCKEYS.Function Keys
+:XH3.Function Keys
+:P.This screen has the following function keys
+:UL.
+:LI.:HP2.F1=Help:EHP2.
+F1 displays this help text. If used on a field, it includes the help text
+for that field. Otherwise, it shows the help text for the entire screen.
+:LI.:HP2.F3=Exit:EHP2.
+F3 exits a program. Any changes made on the screen will
+not be saved, unless the enter key is pressed first.
+:LI.:HP2.F4=Prompt:EHP2.
+F4 is used to prompt for a value in a field. If a field is followed by a
+question mark (?), it can be prompted. Prompting displays a list of the
+possible values for the field and allows the user to select an entry
+on the list.
+:LI.:HP2.F5=Refresh:EHP2.
+F5 refreshes the screen. It will load the screen back to the state is would be
+in if it was just entered. This can be useful if a value is changed on
+another screen, or to just clear any changes made on the screen.
+:LI.:HP2.F12=Cancel:EHP2.
+F12 cancels out of the current screen. Any changes made on the screen will
+not be saved, unless the enter key is pressed first.
+:EUL.
+:EHELP.
+.*---------------------------------------------------------------------
+:EPNLGRP.

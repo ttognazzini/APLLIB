@@ -1,0 +1,13 @@
+/************************************************************************/
+/* This source code was auto created via the APLLIB/FLEMST command. Do  */
+/* not manually update this or it will get overlaid if generated again. */
+/************************************************************************/
+
+Drop Index If Exists CRLLGILOG;
+Create Index CRLLGILOG on CRLLGI (
+  CRLLOGIDN,
+  ITMTYP,
+  SEQNBR
+);
+
+Label on Index CRLLGILOG is 'Curl Email Log Item - by Log';

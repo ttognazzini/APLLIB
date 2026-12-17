@@ -1,0 +1,116 @@
+/************************************************************************/
+/* This source code was auto created via the APLLIB/FLEMST command. Do  */
+/* not manually update this or it will get overlaid if generated again. */
+/************************************************************************/
+
+/*   Curl Email Parameters                                 */
+
+Create or Replace Table curl_email_parameters For System Name CRLPRM (
+  active_row                     for Column ACVROW    CHAR(1) Not Null Default '1',
+  curl_email_parameter_id        for Column CRLPRMIDN BIGINT Not Null
+                                 Generated Always as Identity (Start With 1 Increment by 1),
+  system_name                    for Column SYSNME    CHAR(8) Not Null With Default,
+  description                    for Column DES       CHAR(40) Not Null With Default,
+  from_email_address             for Column FRMEML    CHAR(60) Not Null With Default,
+  from_email_name                for Column FRMNME    CHAR(30) Not Null With Default,
+  email_server                   for Column EMLSVR    VARCHAR(100) ALLOCATE(40) Not Null With Default,
+  email_port                     for Column EMLPOR    DECIMAL(5,0) Not Null Default 0,
+  email_security                 for Column EMLSEC    CHAR(10) Not Null Default '*NONE',
+  verify_certificate             for Column VFYCER    CHAR(1) Not Null Default 'Y',
+  certificate_path               for Column CERPTH    VARCHAR(100) ALLOCATE(50) Not Null With Default,
+  sign_in_method                 for Column SGNMTD    CHAR(10) Not Null Default '*NONE',
+  sign_in_user                   for Column SGNUSR    VARCHAR(100) ALLOCATE(40) Not Null With Default,
+  token_url                      for Column TKNURL    VARCHAR(100) ALLOCATE(80) Not Null With Default,
+  oauth_client                   for Column OAUCLT    VARCHAR(100) ALLOCATE(40) Not Null With Default,
+  oauth_scope                    for Column OAUSCP    VARCHAR(100) ALLOCATE(60) Not Null With Default,
+  allowed_domains                for Column ALWDMN    VARCHAR(100) ALLOCATE(60) Not Null With Default,
+  log_days                       for Column LOGDYS    DECIMAL(5,0) Not Null Default 0,
+  detail_days                    for Column DTLDYS    DECIMAL(5,0) Not Null Default 0,
+  copy_email                     for Column CPYEML    CHAR(1) Not Null Default 'Y',
+  copy_days                      for Column CPYDYS    DECIMAL(5,0) Not Null Default 0,
+  copy_maximum                   for Column CPYMAX    DECIMAL(5,0) Not Null Default 0,
+  copy_path                      for Column CPYPTH    VARCHAR(100) ALLOCATE(30) Not Null With Default,
+  create_time_stamp              for Column CRTDTM    TIMESTAMP Not Null Default CURRENT_TIMESTAMP,
+  create_user                    for Column CRTUSR    CHAR(18) Not Null Default USER,
+  create_job                     for Column CRTJOB    CHAR(28) Not Null With Default,
+  create_program                 for Column CRTPGM    CHAR(10) Not Null With Default,
+  maintenance_time_stamp         for Column MNTDTM    TIMESTAMP Not Null Default CURRENT_TIMESTAMP,
+  maintenance_user               for Column MNTUSR    CHAR(18) Not Null Default USER,
+  maintenance_job                for Column MNTJOB    CHAR(28) Not Null With Default,
+  maintenance_program            for Column MNTPGM    CHAR(10) Not Null With Default,
+  row_changed_time_stamp         for Column ROWDTM    TIMESTAMP Not Null Implicitly Hidden
+                                 Generated Always For Each Row On Update As Row Change Timestamp,
+  primary key (SYSNME)
+);
+
+Label on Table CRLPRM is 'Curl Email Parameters';
+
+Label on Column CRLPRM (
+  ACVROW     is 'Active              Row',
+  CRLPRMIDN  is 'Curl Email          Parameter           Id',
+  SYSNME     is 'System              Name',
+  DES        is 'Description',
+  FRMEML     is 'From Email Address',
+  FRMNME     is 'From Email Name',
+  EMLSVR     is 'Email               Server',
+  EMLPOR     is 'Email               Port',
+  EMLSEC     is 'Email               Security',
+  VFYCER     is 'Verify              Certificate',
+  CERPTH     is 'Certificate         Path',
+  SGNMTD     is 'Sign-in             Method',
+  SGNUSR     is 'Sign-in             User',
+  TKNURL     is 'Token               URL',
+  OAUCLT     is 'OAuth               Client',
+  OAUSCP     is 'OAuth               Scope',
+  ALWDMN     is 'Allowed             Domains',
+  LOGDYS     is 'Log                 Days',
+  DTLDYS     is 'Detail              Days',
+  CPYEML     is 'Copy                Email',
+  CPYDYS     is 'Copy                Days',
+  CPYMAX     is 'Copy                Maximum             MB',
+  CPYPTH     is 'Copy                Path',
+  CRTDTM     is 'Create              Date',
+  CRTUSR     is 'Create              User',
+  CRTJOB     is 'Create              Job',
+  CRTPGM     is 'Create              Program',
+  MNTDTM     is 'Maintenance         Date',
+  MNTUSR     is 'Maintenance         User',
+  MNTJOB     is 'Maintenance         Job',
+  MNTPGM     is 'Maintenance         Program',
+  ROWDTM     is 'Row                 Changed             Date/Time'
+);
+
+Label on Column CRLPRM (
+  ACVROW     text is 'Active Row',
+  CRLPRMIDN  text is 'Curl Email Parameter Id',
+  SYSNME     text is 'System Name',
+  DES        text is 'Description',
+  FRMEML     text is 'From Email Address',
+  FRMNME     text is 'From Email Name',
+  EMLSVR     text is 'Email Server',
+  EMLPOR     text is 'Email Port',
+  EMLSEC     text is 'Email Security',
+  VFYCER     text is 'Verify Certificate',
+  CERPTH     text is 'Certificate Path',
+  SGNMTD     text is 'Sign-in Method',
+  SGNUSR     text is 'Sign-in User',
+  TKNURL     text is 'Token URL',
+  OAUCLT     text is 'OAuth Client',
+  OAUSCP     text is 'OAuth Scope',
+  ALWDMN     text is 'Allowed Domains',
+  LOGDYS     text is 'Log Days',
+  DTLDYS     text is 'Detail Days',
+  CPYEML     text is 'Copy Email',
+  CPYDYS     text is 'Copy Days',
+  CPYMAX     text is 'Copy Maximum MB',
+  CPYPTH     text is 'Copy Path',
+  CRTDTM     text is 'Create Date/Time (Time stamp)',
+  CRTUSR     text is 'Create User',
+  CRTJOB     text is 'Create Job',
+  CRTPGM     text is 'Create Program',
+  MNTDTM     text is 'Maintenance Date',
+  MNTUSR     text is 'Maintenance User',
+  MNTJOB     text is 'Maintenance Job',
+  MNTPGM     text is 'Maintenance Program',
+  ROWDTM     text is 'Row Changed Date/Time'
+);

@@ -1,0 +1,110 @@
+:PNLGRP.
+.*---------------------------------------------------------------------
+:HELP   NAME=CRLLOGD3.Curl Email History - Server Conversation
+:p.The email's conversation with the server, as curl traced it: what was
+sent (>), what the server answered (<), and curl's own notes (*). The
+sign-in lines show <hidden> in place of the user and password.
+:p.The last lines from the server usually say why an email was refused.
+Lines longer than the screen are cut off. The purge removes the
+conversation after the Detail Days set with command CRLPRM.
+:p.Enter or F12 goes back to the email.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ENVIRONMNT'.Environment
+:XH3.Environment
+:p.This field shows what environment the program is being run in. It may
+show the company name for the production environment or something like Test
+for a test environment.
+:P.Screen: CRLLOGF3 Field: ENVIRONMNT
+Type: CHAR(40)
+Location: (1,47)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='PGMNME'.Program Name
+:XH3.Program Name
+:p.This is the name of the program being run. It is helpful to reference
+when contacting I/T.
+:P.Screen: CRLLOGF3 Field: PGMNME
+Type: CHAR(10)
+Location: (1,122)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='MDE'.Program Mode
+:XH3.Program Mode
+:p.Many programs can be called in different modes. This field shows what
+mode the program is running in. The following are some common modes.
+:ul.
+:li.View/Inquiry - The information on the screen is display only, it cannot
+be updated.
+:li.Update/Revise - The data on the screen can be changed.
+:li.Add - A new record can be added.
+:li.Deactivate - The entry will be deactivated when the Enter key is pressed.
+:li.Reinstate/Reactivate - The entry will be reinstated when the Enter key
+is pressed.
+:eul.
+:P.Screen: CRLLOGF3 Field: MDE
+Type: CHAR(10)
+Location: (2,2)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='LOGIDN'.Log Id
+:XH3.Log Id
+:p.The email's number in the log.
+:P.Screen: CRLLOGF3 Field: LOGIDN
+Type: ZONED(9,0)
+Location: (4,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SBJTXT'.Subject
+:XH3.Subject
+:p.The email's subject.
+:P.Screen: CRLLOGF3 Field: SBJTXT
+Type: CHAR(60)
+Location: (4,62)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SEQNBR'.Line
+:XH3.Line
+:p.The line's number in the conversation. Line 0 is a note SNDCURLEML
+added, for example why no copy was kept, or why there is no
+conversation: the email never reached a server, or the purge removed
+it.
+:P.Screen: CRLLOGF3 Field: SEQNBR
+Type: ZONED(5,0)
+Location: (8,2)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='DIRCDE'.Direction
+:XH3.Direction
+:p.> was sent to the server, < came from the server, * is a note from
+curl or SNDCURLEML.
+:P.Screen: CRLLOGF3 Field: DIRCDE
+Type: CHAR(1)
+Location: (8,9)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='LNETXT'.Text
+:XH3.Text
+:p.The line as curl traced it.
+:P.Screen: CRLLOGF3 Field: LNETXT
+Type: CHAR(121)
+Location: (8,11)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME=FNCKEYS.Function Keys
+:XH3.Function Keys
+:P.This screen has the following function keys
+:UL.
+:LI.:HP2.F1=Help:EHP2.
+F1 displays this help text. If used on a field, it includes the help text
+for that field. Otherwise, it shows the help text for the entire screen.
+:LI.:HP2.F3=Exit:EHP2.
+F3 exits a program. Any changes made on the screen will
+not be saved, unless the enter key is pressed first.
+:LI.:HP2.F12=Cancel:EHP2.
+F12 cancels out of the current screen. Any changes made on the screen will
+not be saved, unless the enter key is pressed first.
+:EUL.
+:EHELP.
+.*---------------------------------------------------------------------
+:EPNLGRP.

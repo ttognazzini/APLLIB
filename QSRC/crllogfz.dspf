@@ -1,0 +1,174 @@
+     A* Curl Email History - Filter
+     A*
+     A                                      DSPSIZ(27 132 *DS4)
+     A                                      REF(*LIBL/APLDCT)
+     A                                      CHGINPDFT(CS UL)
+     A                                      ALTHELP(CA01)
+     A                                      HELP
+     A                                      PRINT(*LIBL/QSYSPRT)
+     A*------------------------------------------------------------------------
+     A                                      HLPTITLE('Curl Email History - Fil-
+     A                                      ter')
+     A          R SCREEN                    CLRL(26)
+     A                                      CF01
+     A                                      CF02
+     A                                      CF03
+     A                                      CF04
+     A                                      CF05
+     A                                      CF06
+     A                                      CF07
+     A                                      CF08
+     A                                      CF09
+     A                                      CF10
+     A                                      CF11
+     A                                      CF12
+     A                                      CF13
+     A                                      CF14
+     A                                      CF15
+     A                                      CF16
+     A                                      CF17
+     A                                      CF18
+     A                                      CF19
+     A                                      CF20
+     A                                      CF21
+     A                                      CF22
+     A                                      CF23
+     A                                      CF24
+     A                                      RTNCSRLOC(*WINDOW &CSRROW &CSRCOL)
+     A                                      RTNCSRLOC(&CSRRCD &CSRFLD &CSRPOS)
+     A                                      CSRLOC(OUTROWSCR  OUTCOLSCR)
+     A*                                     Start automated help text informatio
+     A          H                           HLPPNLGRP(CRLLOGDZ CRLLOGPZ)
+     A                                      HLPARA(01 001 01 001)
+     A          H                           HLPPNLGRP('ENVIRONMNT' CRLLOGPZ)
+     A                                      HLPARA(*FLD ENVIRONMNT)
+     A          H                           HLPPNLGRP('PGMNME' CRLLOGPZ)
+     A                                      HLPARA(*FLD PGMNME)
+     A          H                           HLPPNLGRP('MDE' CRLLOGPZ)
+     A                                      HLPARA(*FLD MDE)
+     A          H                           HLPPNLGRP('STSIN1' CRLLOGPZ)
+     A                                      HLPARA(*FLD STSIN1)
+     A          H                           HLPPNLGRP('STSIN2' CRLLOGPZ)
+     A                                      HLPARA(*FLD STSIN2)
+     A          H                           HLPPNLGRP('STSIN3' CRLLOGPZ)
+     A                                      HLPARA(*FLD STSIN3)
+     A          H                           HLPPNLGRP('STSIN4' CRLLOGPZ)
+     A                                      HLPARA(*FLD STSIN4)
+     A          H                           HLPPNLGRP('STSIN5' CRLLOGPZ)
+     A                                      HLPARA(*FLD STSIN5)
+     A          H                           HLPPNLGRP('STSEX1' CRLLOGPZ)
+     A                                      HLPARA(*FLD STSEX1)
+     A          H                           HLPPNLGRP('STSEX2' CRLLOGPZ)
+     A                                      HLPARA(*FLD STSEX2)
+     A          H                           HLPPNLGRP('STSEX3' CRLLOGPZ)
+     A                                      HLPARA(*FLD STSEX3)
+     A          H                           HLPPNLGRP('STSEX4' CRLLOGPZ)
+     A                                      HLPARA(*FLD STSEX4)
+     A          H                           HLPPNLGRP('STSEX5' CRLLOGPZ)
+     A                                      HLPARA(*FLD STSEX5)
+     A          H                           HLPPNLGRP('FRMDTE' CRLLOGPZ)
+     A                                      HLPARA(*FLD FRMDTE)
+     A          H                           HLPPNLGRP('FRMTIM' CRLLOGPZ)
+     A                                      HLPARA(*FLD FRMTIM)
+     A          H                           HLPPNLGRP('TODTE' CRLLOGPZ)
+     A                                      HLPARA(*FLD TODTE)
+     A          H                           HLPPNLGRP('TOTIM' CRLLOGPZ)
+     A                                      HLPARA(*FLD TOTIM)
+     A          H                           HLPPNLGRP('TORLST' CRLLOGPZ)
+     A                                      HLPARA(*FLD TORLST)
+     A          H                           HLPPNLGRP('SRTCDE' CRLLOGPZ)
+     A                                      HLPARA(*FLD SRTCDE)
+     A          H                           HLPPNLGRP('FNCKEYS' CRLLOGPZ)
+     A                                      HLPARA(*FLD FNCKEYS)
+     A*                                     End Automated help text information
+     A            OUTROWSCR      3S 0H
+     A            OUTCOLSCR      3S 0H
+     A            CSRRCD        10A  H
+     A            CSRFLD        10A  H
+     A            CSRPOS         4S 0H
+     A            CSRROW         3S 0H
+     A            CSRCOL         3S 0H
+     A            STSIN1@        1A  P
+     A            STSIN2@        1A  P
+     A            STSIN3@        1A  P
+     A            STSIN4@        1A  P
+     A            STSIN5@        1A  P
+     A            STSEX1@        1A  P
+     A            STSEX2@        1A  P
+     A            STSEX3@        1A  P
+     A            STSEX4@        1A  P
+     A            STSEX5@        1A  P
+     A            FRMDTE@        1A  P
+     A            FRMTIM@        1A  P
+     A            TODTE@         1A  P
+     A            TOTIM@         1A  P
+     A            TORLST@        1A  P
+     A            SRTCDE@        1A  P
+     A                                  1  2DATE
+     A                                      EDTWRD('0  /  /  ')
+     A                                  1 11TIME
+     A                                      EDTWRD(' 0:  :  ')
+     A            ENVIRONMNT    40A  O  1 47MSGID(AAA 0000 ENVIRONMNT)
+     A            PGMNME    R        O  1122
+     A            MDE       R        O  2  2
+     A                                  2 53'Curl Email History - Filter'
+     A                                      COLOR(WHT)
+     A                                  2122USER
+     A                                  4  2'Show only the emails that match ev-
+     A                                      erything filled in. Blank shows all-
+     A                                      .'
+     A                                  6  2'Include Status'
+     A            STSIN1        10A  B  6 22DSPATR(&STSIN1@)
+     A            STSIN2        10A  B  6 34DSPATR(&STSIN2@)
+     A            STSIN3        10A  B  6 46DSPATR(&STSIN3@)
+     A            STSIN4        10A  B  6 58DSPATR(&STSIN4@)
+     A            STSIN5        10A  B  6 70DSPATR(&STSIN5@)
+     A                                  7  2'Exclude Status'
+     A            STSEX1        10A  B  7 22DSPATR(&STSEX1@)
+     A            STSEX2        10A  B  7 34DSPATR(&STSEX2@)
+     A            STSEX3        10A  B  7 46DSPATR(&STSEX3@)
+     A            STSEX4        10A  B  7 58DSPATR(&STSEX4@)
+     A            STSEX5        10A  B  7 70DSPATR(&STSEX5@)
+     A                                  6 84'Accepted, Refused, Blocked, Error,-
+     A                                       Sending'
+     A                                      COLOR(WHT)
+     A                                  7 84'F4 on a status lists them'
+     A                                      COLOR(WHT)
+     A                                  9  2'Sent From'
+     A            FRMDTE        10A  B  9 22DSPATR(&FRMDTE@)
+     A                                      CHECK(LC)
+     A            FRMTIM         5A  B  9 34DSPATR(&FRMTIM@)
+     A                                 10  2'Sent To'
+     A            TODTE         10A  B 10 22DSPATR(&TODTE@)
+     A                                      CHECK(LC)
+     A            TOTIM          5A  B 10 34DSPATR(&TOTIM@)
+     A                                  9 42'Date 2026-12-08, or *TODAY, or *TO-
+     A                                      DAY-7 for a week ago'
+     A                                      COLOR(WHT)
+     A                                 10 42'Time 14:30 (blank: the whole day)'
+     A                                      COLOR(WHT)
+     A                                 12  2'To Address'
+     A            TORLST        60A  B 12 22DSPATR(&TORLST@)
+     A                                      CHECK(LC)
+     A                                 13 22'Part of an address, like smith or -
+     A                                      @paccar.com'
+     A                                      COLOR(WHT)
+     A                                 15  2'Sort By'
+     A            SRTCDE    R        B 15 22DSPATR(&SRTCDE@)
+     A                                 15 42'1=Sent (newest first), 2=Status, 3-
+     A                                      =To, 4=Subject, 5=User'
+     A                                      COLOR(WHT)
+     A            FNCKEYS      131A  O 26  2COLOR(BLU)
+      *
+      *------------------------------------------------------------------------
+     A          R MSGRCD                    TEXT('MSG SFL RECORD')
+     A                                      SFL SFLMSGRCD(27)
+     A            MSGKEY                    SFLMSGKEY
+     A            CALLSTK                   SFLPGMQ
+      *
+      *------------------------------------------------------------------------
+     A          R MSGCTL                    TEXT('MSG SFL CONTROL')
+     A                                      OVERLAY SFLCTL(MSGRCD) SFLSIZ(10)
+     A                                      SFLPAG(1) SFLDSPCTL SFLDSP SFLINZ
+     A N99                                  SFLEND
+     A            CALLSTK                   SFLPGMQ

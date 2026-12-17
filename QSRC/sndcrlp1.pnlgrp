@@ -1,0 +1,251 @@
+:PNLGRP.
+.*---------------------------------------------------------------------
+.* SNDCRLP1 - Help for command SNDCURLEML (Send email with curl)
+.* 2026-12-08  New.
+.* 2026-12-09  Rewritten for command CRLPRM (settings), the history
+.*             (command CRLLOG), and SNDEML's changes: 300 addresses,
+.*             BCCADDR, REPLYTO, 50 attachments with shown names.
+.*---------------------------------------------------------------------
+:HELP   NAME=SNDCURLEML.Send Email with curl - Help
+:P.The Send Email with curl (SNDCURLEML) command sends one email, with
+up to 50 attachments, from a program or a command line.  It does not use
+RJS, SNDDST, KeyesMail or the system SMTP settings, so it works on a
+system where those are switched off.
+:H2.How it sends
+:P.The command writes the message to a file in /tmp, then runs the
+IBM i open source program curl (/QOpenSys/pkgs/bin/curl) in PASE.  curl
+builds the email itself: the message is the first part and each
+attachment is another part, base64 encoded.  The /tmp files are deleted
+when the command ends, whether or not the email was sent.
+:P.When the mail server takes the email the command ends with completion
+message CPF9897.  When it can't send, it ends with escape message
+CPF9898, which says what went wrong and what to do.  In a CL program use
+MONMSG MSGID(CPF9898) if the program should carry on after a failure.
+:H2.Settings: command CRLPRM
+:P.Each system's settings are kept in one row, maintained with command
+CRLPRM: the From address and name, the mail server and port, encryption
+(none, STARTTLS or TLS), sign-in (none, LOGIN, PLAIN or OAuth 2.0), the
+domains this system may email, and how long the history and copies are
+kept.  A row named *DEFAULT is used by a system without a row of its
+own.  Passwords and OAuth secrets are kept in a validation list, never
+in the table.
+:P.Allowed Domains is what keeps a test system from emailing a customer
+or vendor: set it to your own domain there.  When an address is outside
+it, nothing is sent and the email is logged as Blocked.
+:H2.History: command CRLLOG
+:P.Every email is logged: who sent it, to whom, the subject, the result,
+and the conversation with the mail server.  Every To, Cc and Bcc address
+and every attachment is kept, even when there are too many to show in
+the list.  Command CRLLOG shows the history and can send an email
+again, or forward it.  Command CRLPURGE removes history older than the
+days set in CRLPRM.
+:H2.Requirements
+:UL.
+:LI.curl must be installed: package curl, from ACS Tools > Open Source
+Package Management.  If curl is missing, the command says so and sends
+nothing.
+:LI.The job's user needs to read every attachment and message file.
+:LI.The mail server's name must be found by DNS from the IBM i.
+:EUL.
+:H2.Limits
+:UL.
+:LI.300 To, 300 Cc and 300 Bcc addresses, 50 attachments.  A command
+string run with QCMDEXC holds at most 32,702 characters, so a program
+that sends to hundreds of addresses reaches that first.
+:LI.MSG holds 5000 characters at most.  For a longer message write it to
+a file and name the file in MSGSTMF.
+:LI.The whole email must be under the mail server's size limit, often
+10 to 25 MB.  Base64 makes each attachment about a third bigger.
+:LI.An attachment path holds 512 characters, and the name shown 128.
+Neither can hold a double quote (") or a backslash, and the name can't
+hold a slash.
+:EUL.
+:H2.Delivered is not the same as sent
+:P.CPF9897 means the mail server took the email.  It does not mean the
+email reached the mailbox.  If it can't be delivered, the bounce goes to
+the From address.
+:H2.Examples
+:P.A short message.  \n starts a new line:
+:XMP.
+SNDCURLEML TOADDR('it@example.com')
+           SUBJECT('Nightly job finished')
+           MSG('All steps ran.\nNo errors.')
+:EXMP.
+:P.A spreadsheet to two people, shown as Open Orders.xlsx:
+:XMP.
+SNDCURLEML TOADDR('a@example.com' 'b@example.com')
+           SUBJECT('Open orders')
+           MSG('The open orders are attached.')
+           ATTACH(('/home/reports/OO20261209.xlsx' 'Open Orders.xlsx'))
+:EXMP.
+:P.Two attachments, the second under its own name, with a hidden copy
+and replies going to the help desk:
+:XMP.
+SNDCURLEML TOADDR('vendor@example.com')
+           SUBJECT('Purchase order 123456')
+           MSG('Our order is attached.')
+           ATTACH(('/tmp/po/123456.pdf' 'PO 123456.pdf')
+                  ('/tmp/po/terms.pdf'))
+           BCCADDR('buyer@example.com')
+           REPLYTO('purchasing@example.com')
+:EXMP.
+:P.A long message, written to a file first:
+:XMP.
+SNDCURLEML TOADDR('it@example.com')
+           SUBJECT('Month-end report')
+           MSGSTMF('/tmp/monthend.txt')
+:EXMP.
+:P.From RPG, through QCMDEXC, double every apostrophe in the text.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SNDCURLEML/TOADDR'.To address - Help
+:XH3.To address (TOADDR)
+:P.The addresses the email is sent to, up to 300, one per entry, like
+name@example.com, each up to 256 characters.  Display names
+("Jo Smith" <jo@...>) are not allowed.
+:P.Every address must be in a domain that Allowed Domains (command
+CRLPRM) allows, when it is set.
+:P.When the To header is longer than one line it is folded onto more
+lines, as mail systems expect.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SNDCURLEML/SUBJECT'.Subject - Help
+:XH3.Subject (SUBJECT)
+:P.The subject line, up to 256 characters.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SNDCURLEML/CCADDR'.Cc address - Help
+:XH3.Cc address (CCADDR)
+:P.Addresses to copy, up to 300, one per entry.  The same rules as To
+address apply.  Everyone who gets the email sees them.
+:PARML.
+:PT.*NONE
+:PD.No copies.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SNDCURLEML/BCCADDR'.Bcc address - Help
+:XH3.Bcc address (BCCADDR)
+:P.Addresses that get a hidden copy, up to 300, one per entry.  The same
+rules as To address apply.
+:P.These addresses are given only to the mail server.  They are not in
+the email's headers, so no one who gets the email, including the other
+Bcc addresses, can see them.  The history (command CRLLOG) keeps them,
+and sending the email again from there sends to them again.
+:PARML.
+:PT.*NONE
+:PD.No hidden copies.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SNDCURLEML/MSG'.Message - Help
+:XH3.Message (MSG)
+:P.The message, up to 5000 characters.  A command string can't hold a
+line break, so the two characters \n start a new line.
+:P.For a longer message use MSGSTMF instead.  Give MSG or MSGSTMF, not
+both.
+:PARML.
+:PT.*NONE
+:PD.No message in this parameter.  Use MSGSTMF, or send attachments
+with an empty message.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SNDCURLEML/MSGSTMF'.Message from file - Help
+:XH3.Message from file (MSGSTMF)
+:P.The path of a file that holds the message, up to 5000 characters,
+for a message longer than 5000 characters.  The file has no length
+limit of its own; the whole email must still fit the mail server's size
+limit.
+:P.Any text file in the IFS works, and so does a source member, named
+like /QSYS.LIB/MYLIB.LIB/QSRC.FILE/MYMBR.MBR.  The file is copied and
+converted to UTF-8 from its own CCSID, so its CCSID must be right
+(WRKLNK, option 8).  Line breaks in the file are line breaks in the
+email; \n is not changed.
+:PARML.
+:PT.*NONE
+:PD.The message is in MSG.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SNDCURLEML/MSGTYPE'.Message type - Help
+:XH3.Message type (MSGTYPE)
+:P.How the message is shown.
+:PARML.
+:PT.*TEXT
+:PD.Plain text.
+:PT.*HTML
+:PD.HTML.  Write the whole message as HTML; use <br> or <p> for line
+breaks.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SNDCURLEML/ATTACH'.Attachment - Help
+:XH3.Attachment (ATTACH)
+:P.Up to 50 IFS files to attach: Excel, PDF, text or any other kind.
+Each is sent base64 encoded, as it is; it is not converted.  Each entry
+has two parts:
+:PARML.
+:PT.IFS path
+:PD.The file, up to 512 characters.  It can't hold a double quote (")
+or a backslash.
+:PT.Name shown in the email
+:PD.The file name the person who gets the email sees, up to 128
+characters, for example Open Orders.xlsx for a file kept as
+/tmp/OO20261209.xlsx.  It can't hold a double quote, a backslash or a
+slash.  *FILE, the default, shows the file's own name, the last part
+of the path.
+:EPARML.
+:P.Files sent under their own names need only their paths:
+ATTACH('/a/r1.pdf' '/a/r2.pdf') is two attachments.  To give a name,
+put the entry in its own parentheses: ATTACH(('/a/r1.pdf' 'Report.pdf')
+('/a/r2.pdf')).  Without them, ATTACH('/a/r1.pdf' 'Report.pdf') is two
+attachments, and the second, a file named Report.pdf, is not found.
+:P.To attach a spooled file, copy it to the IFS first, for example with
+CPYSPLF TOFILE(*TOSTMF).
+:PARML.
+:PT.*NONE
+:PD.No attachments.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SNDCURLEML/FROMADDR'.From address - Help
+:XH3.From address (FROMADDR)
+:P.The address the email comes from.  Bounces go back to it.  It must be
+an address the mail server accepts.
+:PARML.
+:PT.*SYSDFT
+:PD.The From address in this system's settings (command CRLPRM).
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SNDCURLEML/REPLYTO'.Reply-to address - Help
+:XH3.Reply-to address (REPLYTO)
+:P.The address a reply goes to, when it should not go to the From
+address: for example a purchasing mailbox, when the email comes from a
+system account.  It is sent as the email's Reply-To header.  The same
+rules as To address apply.
+:PARML.
+:PT.*NONE
+:PD.Replies go to the From address.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SNDCURLEML/SMTPHOST'.Mail server - Help
+:XH3.Mail server (SMTPHOST)
+:P.The mail server that takes the email.  The port, encryption and
+sign-in still come from this system's settings (command CRLPRM).
+:PARML.
+:PT.*SYSDFT
+:PD.The mail server in this system's settings (command CRLPRM).
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SNDCURLEML/RESENDOF'.Resend of - Help
+:XH3.Resend of (RESENDOF)
+:P.Used by the history (command CRLLOG) when it sends an email again:
+the log id of the email being sent again, so the history shows the two
+together.  Leave it at 0.
+:EHELP.
+.*---------------------------------------------------------------------
+:EPNLGRP.

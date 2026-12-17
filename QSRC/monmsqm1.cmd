@@ -1,7 +1,8 @@
    /*   CRTCMD CMD(APLLIB/MONMSQ) PGM(APLLIB/MONMSQC1)              */
    /*          SRCFILE(APLLIB/QSRC) SRCMBR(MONMSQM1) REPLACE(*YES)  */
+/* 2026-12-17 Program and help named APLLIB/: runs without APLLIB on the library list */
              CMD        PROMPT('Monitor Message Queue') MAXPOS(2) TEXT(*CMDPMT) +
-                          ALLOW(*ALL) HLPID(MONMSQ) HLPPNLGRP(MONMSQP1)
+                          ALLOW(*ALL) HLPID(MONMSQ) HLPPNLGRP(APLLIB/MONMSQP1)
 
              PARM       KWD(MSGQ) TYPE(QUAL1) MIN(1) PROMPT('Message Queue')
  QUAL1:      QUAL       TYPE(*NAME) MIN(1) EXPR(*YES)
@@ -25,4 +26,3 @@
              PARM       KWD(DEBUG) TYPE(*CHAR) LEN(4) RSTD(*YES) +
                           DFT(*NO) VALUES(*NO *YES) SPCVAL((*NO +
                           '*NO') (*YES '*YES')) PROMPT('Debug')
-

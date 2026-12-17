@@ -5,7 +5,9 @@
 /*         SRCMBR(SRC2IFM1)                      */
 /*         REPLACE(*YES)                         */
 /*                                                 */
-CMD PROMPT('Source Member to IFS File') TEXT(*CMDPMT) HLPID(SRC2IFS) HLPPNLGRP(SRC2IFP1)
+/* 2026-12-17 Program and help named APLLIB/: runs without APLLIB on the library list */
+CMD PROMPT('Source Member to IFS File') TEXT(*CMDPMT) HLPID(SRC2IFS) +
+    HLPPNLGRP(APLLIB/SRC2IFP1)
 
  PARM SRCFILE TYPE(QUAL) MIN(1) PROMPT('Source File')
  PARM MBR     TYPE(*CHAR) LEN(10) MIN(1) PROMPT('Member') EXPR(*YES)

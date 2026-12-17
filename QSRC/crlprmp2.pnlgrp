@@ -1,0 +1,261 @@
+:PNLGRP.
+.*---------------------------------------------------------------------
+:HELP   NAME=CRLPRMD2.Curl Email Parameters - Server/Sign-in
+:p.How a system sends email: the From address, the email server and how
+the system signs in to it. Enter goes on to the Log and Copies screen.
+:p.The password or secret is never shown and is not kept in the
+parameters file. It is kept encrypted in a validation list that only
+SNDCURLEML and this screen can use.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ENVIRONMNT'.Environment
+:XH3.Environment
+:p.This field shows what environment the program is being run in. It may
+show the company name for the production environment or something like Test
+for a test environment.
+:P.Screen: CRLPRMF2 Field: ENVIRONMNT
+Type: CHAR(40)
+Location: (1,47)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='PGMNME'.Program Name
+:XH3.Program Name
+:p.This is the name of the program being run. It is helpful to reference
+when contacting I/T.
+:P.Screen: CRLPRMF2 Field: PGMNME
+Type: CHAR(10)
+Location: (1,122)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='MDE'.Program Mode
+:XH3.Program Mode
+:p.Many programs can be called in different modes. This field shows what
+mode the program is running in. The following are some common modes.
+:ul.
+:li.View/Inquiry - The information on the screen is display only, it cannot
+be updated.
+:li.Update/Revise - The data on the screen can be changed.
+:li.Add - A new record can be added.
+:li.Deactivate - The entry will be deactivated when the Enter key is pressed.
+:li.Reinstate/Reactivate - The entry will be reinstated when the Enter key
+is pressed.
+:eul.
+:P.Screen: CRLPRMF2 Field: MDE
+Type: CHAR(10)
+Location: (2,2)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ACVDES'.Active
+:XH3.Active
+:p.The active field is used to designate a record as active or inactive. The
+field is used on many screens throughout the system.
+:p.Many list screens
+hide inactive records by default, F11 normally toggles between showing them
+or not. On list screens option 13 generally reactivates an entry.
+:p.On detail screens the active field is normally displayed in the upper
+right corner. It designates the status of the entry, either active or
+inactive.
+:p.On report prompt screens the active field is generally used as a filter
+to include or exclude inactive entries from the report.
+:p.On filter screens it is used as a filter. The value is toggled on the
+list screen using the F11 function, but it can be manually changed on the
+filter screen as well.
+:P.Screen: CRLPRMF2 Field: ACVDES
+Type: CHAR(8)
+Location: (3,122)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SYSNMECPY'.Copy From System
+:XH3.Copy From System
+:p.The row being copied. A copy does not take the saved password or
+secret: enter it again for the new row.
+:P.Screen: CRLPRMF2 Field: SYSNMECPY
+Type: CHAR(8)
+Location: (4,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SYSNME'.System
+:XH3.System
+:p.*DEFAULT, or the name of the system the row is for: the local
+database name (CURRENT SERVER, shown by WRKRDBDIRE as *LOCAL), which is
+normally the system name. It cannot be changed after the row is added.
+:p.*DEFAULT is used by every system without an active row of its own.
+:P.Screen: CRLPRMF2 Field: SYSNME
+Type: CHAR(8)
+Location: (5,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='DES'.Description
+:XH3.Description
+:p.What the row is for, for example Production or Test box.
+:P.Screen: CRLPRMF2 Field: DES
+Type: CHAR(40)
+Location: (6,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='FRMEML'.From Address
+:XH3.From Address
+:p.The address emails come from when the command does not give one
+(FROMADDR). The server may refuse an address it does not expect.
+:P.Screen: CRLPRMF2 Field: FRMEML
+Type: CHAR(60)
+Location: (8,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='FRMNME'.From Name
+:XH3.From Name
+:p.The name shown with the From address, for example the system name.
+It is used only when the email comes from the From Address above.
+:P.Screen: CRLPRMF2 Field: FRMNME
+Type: CHAR(30)
+Location: (9,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EMLSVR'.Email Server
+:XH3.Email Server
+:p.The email server, by name or address, for example smtp.example.com.
+The command can name another one (SMTPHOST). Blank means the command
+must name it.
+:P.Screen: CRLPRMF2 Field: EMLSVR
+Type: CHAR(100)
+Location: (10,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EMLPOR'.Port
+:XH3.Port
+:p.The server port. 0 uses the usual port for the security chosen: 25
+for None, 587 for STARTTLS and 465 for TLS.
+:P.Screen: CRLPRMF2 Field: EMLPOR
+Type: DECIMAL(5,0)
+Location: (11,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EMLSECDES'.Security
+:XH3.Security
+:p.How the connection to the server is encrypted.
+:p.None sends the email unencrypted, as most trusted-address relays expect.
+:p.STARTTLS connects normally, then switches to an encrypted connection
+and refuses to send if the server cannot.
+:p.TLS is encrypted from the start (smtps).
+:p.Press F4 for the list, or type ? in the field.
+:P.Screen: CRLPRMF2 Field: EMLSECDES
+Type: CHAR(20)
+Location: (12,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='VFYCERDES'.Verify Certificate
+:XH3.Verify Certificate
+:p.Yes checks the server's certificate, so the email is not sent to a
+server pretending to be yours. If the certificate is signed by your own
+certificate authority, give its file in Certificate File.
+:p.No skips the check. Use it only to test.
+:P.Screen: CRLPRMF2 Field: VFYCERDES
+Type: CHAR(20)
+Location: (13,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='CERPTH'.Certificate File
+:XH3.Certificate File
+:p.The IFS file, in PEM format, of the certificate authority that signed
+the server's certificate, for example your company's internal CA. Blank
+uses the certificates curl already trusts.
+:P.Screen: CRLPRMF2 Field: CERPTH
+Type: CHAR(100)
+Location: (14,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SGNMTDDES'.Sign-in Method
+:XH3.Sign-in Method
+:p.How the system signs in to the server.
+:p.None signs in to nothing: the server accepts mail from this system
+because it trusts the address it comes from.
+:p.LOGIN and PLAIN sign in with a user and password.
+:p.OAuth 2.0 gets a token from the Token URL with the OAuth client and its
+secret, and signs in with it, as Microsoft 365 requires.
+:p.A sign-in needs Security STARTTLS or TLS, so the password is never sent
+unencrypted. Press F4 for the list, or type ? in the field.
+:P.Screen: CRLPRMF2 Field: SGNMTDDES
+Type: CHAR(20)
+Location: (16,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SGNUSR'.Sign-in User
+:XH3.Sign-in User
+:p.The user or mailbox to sign in as, often the From address.
+:P.Screen: CRLPRMF2 Field: SGNUSR
+Type: CHAR(100)
+Location: (17,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='PWDNEW'.Password or Secret
+:XH3.Password or Secret
+:p.The password for LOGIN or PLAIN, or the client secret for OAuth 2.0.
+What you type is not shown, and it is never shown again.
+:p.Leave it blank to keep the saved one. Type *REMOVE to remove it.
+Setting Sign-in Method to None removes it too.
+:P.Screen: CRLPRMF2 Field: PWDNEW
+Type: CHAR(100)
+Location: (18,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='PWDSTS'.Secret Saved
+:XH3.Secret Saved
+:p.Yes when a password or secret is saved for this system.
+:P.Screen: CRLPRMF2 Field: PWDSTS
+Type: CHAR(3)
+Location: (19,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='TKNURL'.Token URL
+:XH3.Token URL
+:p.For OAuth 2.0: the https address that issues tokens. For Microsoft 365
+it is https&colon.//login.microsoftonline.com/tenant/oauth2/v2.0/token,
+where tenant is your Microsoft 365 tenant id.
+:P.Screen: CRLPRMF2 Field: TKNURL
+Type: CHAR(100)
+Location: (20,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='OAUCLT'.OAuth Client
+:XH3.OAuth Client
+:p.For OAuth 2.0: the client (application) id the token is issued to.
+:P.Screen: CRLPRMF2 Field: OAUCLT
+Type: CHAR(100)
+Location: (21,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='OAUSCP'.OAuth Scope
+:XH3.OAuth Scope
+:p.For OAuth 2.0: the scope to ask for. For Microsoft 365 it is
+https&colon.//outlook.office365.com/.default.
+:P.Screen: CRLPRMF2 Field: OAUSCP
+Type: CHAR(100)
+Location: (22,25)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME=FNCKEYS.Function Keys
+:XH3.Function Keys
+:P.This screen has the following function keys
+:UL.
+:LI.:HP2.F1=Help:EHP2.
+F1 displays this help text. If used on a field, it includes the help text
+for that field. Otherwise, it shows the help text for the entire screen.
+:LI.:HP2.F3=Exit:EHP2.
+F3 exits a program. Any changes made on the screen will
+not be saved, unless the enter key is pressed first.
+:LI.:HP2.F4=Prompt:EHP2.
+F4 is used to prompt for a value in a field. If a field is followed by a
+question mark (?), it can be prompted. Prompting displays a list of the
+possible values for the field and allows the user to select an entry
+on the list.
+:LI.:HP2.F5=Refresh:EHP2.
+F5 refreshes the screen. It will load the screen back to the state is would be
+in if it was just entered. This can be useful if a value is changed on
+another screen, or to just clear any changes made on the screen.
+:LI.:HP2.F12=Cancel:EHP2.
+F12 cancels out of the current screen. Any changes made on the screen will
+not be saved, unless the enter key is pressed first.
+:EUL.
+:EHELP.
+.*---------------------------------------------------------------------
+:EPNLGRP.

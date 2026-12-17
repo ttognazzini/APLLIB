@@ -1,0 +1,230 @@
+:PNLGRP.
+.*---------------------------------------------------------------------
+:HELP   NAME=CRLPRMD1.Curl Email Parameters - List
+:p.The settings SNDCURLEML (APLLIB) uses to send email: one row for each
+system that needs its own, and a *DEFAULT row for every other system.
+SNDCURLEML uses the active row for the system it runs on, or the *DEFAULT
+row when that system has none. With no row at all it still sends, as long
+as the command names the server (SMTPHOST) and the From address.
+:p.Every email SNDCURLEML sends, blocked ones too, is logged with the
+settings it used.
+:p.This screen is for IT only.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ENVIRONMNT'.Environment
+:XH3.Environment
+:p.This field shows what environment the program is being run in. It may
+show the company name for the production environment or something like Test
+for a test environment.
+:P.Screen: CRLPRMF1 Field: ENVIRONMNT
+Type: CHAR(40)
+Location: (1,21)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='PGMNME'.Program Name
+:XH3.Program Name
+:p.This is the name of the program being run. It is helpful to reference
+when contacting I/T.
+:P.Screen: CRLPRMF1 Field: PGMNME
+Type: CHAR(10)
+Location: (1,70)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='MDE'.Program Mode
+:XH3.Program Mode
+:p.Many programs can be called in different modes. This field shows what
+mode the program is running in. The following are some common modes.
+:ul.
+:li.View/Inquiry - The information on the screen is display only, it cannot
+be updated.
+:li.Update/Revise - The data on the screen can be changed.
+:li.Add - A new record can be added.
+:li.Deactivate - The entry will be deactivated when the Enter key is pressed.
+:li.Reinstate/Reactivate - The entry will be reinstated when the Enter key
+is pressed.
+:eul.
+:P.Screen: CRLPRMF1 Field: MDE
+Type: CHAR(10)
+Location: (2,2)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SCHVAL'.Search
+:XH3.Search
+:p.The search field is used on most list screens. It allows for a generic
+search over all columns in the list.
+:p.For example, on a vendor list screen, entering TX and Comp in the search
+field will show any vendor that has TX in either the name or address, or any
+other field for that matter. And also, has the letters comp in any of the
+columns. This allows for a quick filter by state and name. However, since it
+searches all fields, it will find entries with TX in the name as well. This
+does not happen much with TX, but if searching for California, CA, you will
+get a lot of entries that CA in the name, not just in the address.
+:p.The search also handle quoted strings using double quotes. Entering a value
+in double quotes will ensure that the value is found exactly as entered. For
+example, if the search string is AMERICAN CAST, the list will include vendors
+AMERICAN CASTING and AMERICAN SPINCAST, because both have both words in the
+search term. If you only wanted to find AMERICAN CASTING, a search term of
+"AMERICAN CAST" can be entered. This will only find vendors with the two words
+next to each other, including the space. With this search term AMERICAN
+CASTINGS would show up, but AMERICAN SPINCAST would not.
+:P.Screen: CRLPRMF1 Field: SCHVAL
+Type: CHAR(40)
+Location: (4,9)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME=OPTIONS.Program Options
+:XH3.Program Options
+:P.Program options are entered in front of any entry in the list or on the
+entry line at the top of the list.
+:P.This program includes the following options.
+:UL.
+:LI.:HP2.1=Select:EHP2.
+Option 1 is generally used for add on maintenance screens or select when
+prompting. The options are included in blue at the top of the list. The mode
+is displayed in the upper left hand corner below the date.
+:LI.:HP2.1=Add:EHP2.
+Option 1 is generally used for add on maintenance screens or select when
+prompting. The options are included in blue at the top of the list. The mode
+is displayed in the upper left hand corner below the date.
+:LI.:HP2.2=Update:EHP2.
+Option 2 is used to update an entry in a list. It goes to the detail screen
+for whatever type of entry is being listed.
+:LI.:HP2.3=Copy:EHP2.
+Option 3 is used to copy an entry in a list. It goes to the detail screen
+for the type of entry in the list. The detail screen will be in copy
+mode. Copy mode allows a new entry to be created with most of the same values
+as the entry being copied.
+:LI.:HP2.4=Deactivate:EHP2.
+Option 4 deactivates an entry in list. Deactivating an entry does not delete
+it. It just flags it as inactive. Most list screens hide inactive entries
+by default. Inactive entries are also excluded from most reports by
+default. Inactive entries can be reactivated if needed.
+:LI.:HP2.5=View:EHP2.
+Option 5 is used on list screens to view details about an entry in the
+list. It opens the detail screen for the type of entry in the list. The
+detail screen is opened in view only mode.
+:LI.:HP2.13=Reactivate:EHP2.
+Option 13 is used to reactivate inactive entries in a list. By default list
+screens hide inactive entries. F11 is normally used to toggle between viewing
+and hiding inactive entries.
+:EUL.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SYSNME1'.System
+:XH3.System
+:p.*DEFAULT, or the name of the system the row is for. The name is the
+local database name (CURRENT SERVER, shown by WRKRDBDIRE as *LOCAL),
+which is normally the system name.
+:p.SNDCURLEML uses the active row for the system it runs on, or the
+*DEFAULT row when that system has none.
+:p.Type a name on the line above the list and press Enter to position
+the list to it.
+:P.Screen: CRLPRMF1 Field: SYSNME1
+Type: CHAR(8)
+Location: (8,5)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='DES1'.Description
+:XH3.Description
+:p.What the row is for, for example Production or Test box.
+:p.Type the start of a description on the line above the list and press
+Enter to position the list to it.
+:P.Screen: CRLPRMF1 Field: DES1
+Type: CHAR(40)
+Location: (8,14)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SGNMTD1'.Sign-in
+:XH3.Sign-in
+:p.How the system signs in to the email server.
+:p.None means no sign-in: the server accepts mail from the system
+because it trusts the address it comes from.
+:p.LOGIN and PLAIN sign in with a user and password. OAuth 2.0 signs in
+with a token, as Microsoft 365 requires.
+:p.Type a method on the line above the list and press Enter to position
+the list to it.
+:P.Screen: CRLPRMF1 Field: SGNMTD1
+Type: CHAR(10)
+Location: (8,55)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ACVDES1'.Active Description
+:XH3.Active Description
+:p.This field or column denotes that an entry is active or inactive.
+:P.Screen: CRLPRMF1 Field: ACVDES1
+Type: CHAR(8)
+Location: (8,66)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SYSNME'.System
+:XH3.System
+:p.*DEFAULT, or the name of the system the row is for. The name is the
+local database name (CURRENT SERVER, shown by WRKRDBDIRE as *LOCAL),
+which is normally the system name.
+:p.SNDCURLEML uses the active row for the system it runs on, or the
+*DEFAULT row when that system has none.
+:p.Type a name on the line above the list and press Enter to position
+the list to it.
+:P.Screen: CRLPRMF1 Field: SYSNME
+Type: CHAR(8)
+Location: (9,5)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='DES'.Description
+:XH3.Description
+:p.What the row is for, for example Production or Test box.
+:p.Type the start of a description on the line above the list and press
+Enter to position the list to it.
+:P.Screen: CRLPRMF1 Field: DES
+Type: CHAR(40)
+Location: (9,14)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SGNMTD'.Sign-in
+:XH3.Sign-in
+:p.How the system signs in to the email server.
+:p.None means no sign-in: the server accepts mail from the system
+because it trusts the address it comes from.
+:p.LOGIN and PLAIN sign in with a user and password. OAuth 2.0 signs in
+with a token, as Microsoft 365 requires.
+:p.Type a method on the line above the list and press Enter to position
+the list to it.
+:P.Screen: CRLPRMF1 Field: SGNMTD
+Type: CHAR(10)
+Location: (9,55)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ACVDES'.Active Description
+:XH3.Active Description
+:p.This field or column denotes that an entry is active or inactive.
+:P.Screen: CRLPRMF1 Field: ACVDES
+Type: CHAR(8)
+Location: (9,66)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME=FNCKEYS.Function Keys
+:XH3.Function Keys
+:P.This screen has the following function keys
+:UL.
+:LI.:HP2.F1=Help:EHP2.
+F1 displays this help text. If used on a field, it includes the help text
+for that field. Otherwise, it shows the help text for the entire screen.
+:LI.:HP2.F3=Exit:EHP2.
+F3 exits a program. Any changes made on the screen will
+not be saved, unless the enter key is pressed first.
+:LI.:HP2.F5=Refresh:EHP2.
+F5 refreshes the screen. It will load the screen back to the state is would be
+in if it was just entered. This can be useful if a value is changed on
+another screen, or to just clear any changes made on the screen.
+:LI.:HP2.F6=Add:EHP2.
+F6 allows a new entry to be added to a list screen.
+:LI.:HP2.F11=Hide Inactive:EHP2.
+:p.Shows the inactive rows, or hides them again. SNDCURLEML ignores an
+inactive row.
+:LI.:HP2.F12=Cancel:EHP2.
+F12 cancels out of the current screen. Any changes made on the screen will
+not be saved, unless the enter key is pressed first.
+:EUL.
+:EHELP.
+.*---------------------------------------------------------------------
+:EPNLGRP.

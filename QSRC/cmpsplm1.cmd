@@ -7,8 +7,9 @@
 /*        SRCMBR(CMPSPLM1)                                          */
 /*        REPLACE(*YES)                                             */
 /********************************************************************/
+/* 2026-12-17 Program and help named APLLIB/: runs without APLLIB on the library list */
              CMD        PROMPT('Compare Spool Files') HLPID(*CMD) +
-                          HLPPNLGRP(CMPSPLP1)
+                          HLPPNLGRP(APLLIB/CMPSPLP1)
 
              PARM       KWD(SPLFILE1) TYPE(*NAME) MIN(1) +
                           PROMPT('Spooled file 1')
@@ -60,4 +61,3 @@
           PARM KWD(ADDRPL) TYPE(*CHAR) LEN(8) DFT(*REPLACE) SPCVAL((*REPLACE) +
                           (*ADD)) PROMPT('Replace or add records') +
                           CHOICE('*REPLACE, *ADD')
-

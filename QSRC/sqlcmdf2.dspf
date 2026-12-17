@@ -92,12 +92,12 @@
      A            CRNF1          4S 0H      SFLRCDNBR(CURSOR)
      A            CSRF1          5S 0H
      A                                  1  2DATE(*SYS *YY)
-     A                                      EDTCDE(W)
+     A                                      EDTCDE(Y)
      A                                  1 13TIME
      A                                  1 32'SQL Query Manager'
      A                                      DSPATR(HI)
      A                                  1 58USER
-     A                                  1 70'SYS274D-F1'
+     A                                  1 70'SQLCMDD2-F1'
      A                                  2 34'Display Query'
      A                                      DSPATR(HI)
      A                                  2 57'Data Width . . . :'
@@ -234,12 +234,12 @@
      A            CRNF1          4S 0H      SFLRCDNBR(CURSOR)
      A            CSRF1          5S 0H
      A                                  1  2DATE(*SYS *YY)
-     A                                      EDTCDE(W)
+     A                                      EDTCDE(Y)
      A                                  1 13TIME
      A                                  1 58'SQL Query Manager'
      A                                      DSPATR(HI)
      A                                  1110USER
-     A                                  1122'SYS274D-F11'
+     A                                  1121'SQLCMDD2-F11'
      A                                  2 60'Display Query'
      A                                      DSPATR(HI)
      A                                  2101'Data Width . . . :'
@@ -375,12 +375,12 @@
      A            CRNF2          4S 0H      SFLRCDNBR(CURSOR)
      A            CSRF2          5S 0H
      A                                  1  2DATE(*SYS *YY)
-     A                                      EDTCDE(W)
+     A                                      EDTCDE(Y)
      A                                  1 13TIME
      A                                  1 32'SQL Query Manager'
      A                                      DSPATR(HI)
      A                                  1 58USER
-     A                                  1 70'SYS274D-F2'
+     A                                  1 70'SQLCMDD2-F2'
      A                                  2 34'Column Details'
      A                                      DSPATR(HI)
      A                                  4  2'Seq'
@@ -469,12 +469,12 @@
      A            CRNF3          4S 0H      SFLRCDNBR(CURSOR)
      A            CSRF3          5S 0H
      A                                  1  2DATE(*SYS *YY)
-     A                                      EDTCDE(W)
+     A                                      EDTCDE(Y)
      A                                  1 13TIME
      A                                  1 32'SQL Query Manager'
      A                                      DSPATR(HI)
      A                                  1 58USER
-     A                                  1 70'SYS274D-F3'
+     A                                  1 70'SQLCMDD2-F3'
      A                                  2 34'SQL Statement'
      A                                      DSPATR(HI)
      A                                  4  2'Statement                         -
@@ -588,12 +588,12 @@
      A  *DS4                                HLPARA(24 080 24 080)
      A  *DS3                                HLPARA(24 080 24 080)
      A                                  1  2DATE(*SYS *YY)
-     A                                      EDTCDE(W)
+     A                                      EDTCDE(Y)
      A                                  1 13TIME
      A                                  1 32'SQL Query Manager'
      A                                      DSPATR(HI)
      A                                  1 58USER
-     A                                  1 70'SYS274D-F8'
+     A                                  1 70'SQLCMDD2-F8'
      A                                  2 34'Email Options'
      A                                      DSPATR(HI)
      A                                  4  2'To. . . . . . .'
@@ -711,12 +711,12 @@
      A  *DS4                                HLPARA(24 080 24 080)
      A  *DS3                                HLPARA(24 080 24 080)
      A                                  1  2DATE(*SYS *YY)
-     A                                      EDTCDE(W)
+     A                                      EDTCDE(Y)
      A                                  1 13TIME
      A                                  1 32'SQL Query Manager'
      A                                      DSPATR(HI)
      A                                  1 58USER
-     A                                  1 70'SYS274D-F9'
+     A                                  1 70'SQLCMDD2-F9'
      A                                  2 34'Print Options'
      A                                      DSPATR(HI)
      A                                  4  2'Report Titles                     -
@@ -802,12 +802,12 @@
      A                                      PAGEDOWN(27)
      A                                      HOME(27)
      A                                  1  2DATE(*SYS *YY)
-     A                                      EDTCDE(W)
+     A                                      EDTCDE(Y)
      A                                  1 13TIME
      A                                  1 32'SQL Query Manager'
      A                                      DSPATR(HI)
      A                                  1 58USER
-     A                                  1 70'SYS274D-F21'
+     A                                  1 69'SQLCMDD2-F21'
      A                                  2 28'Save as Stream File in IFS'
      A                                      DSPATR(HI)
      A                                  6  2'Folder . . . . . .'
@@ -888,12 +888,12 @@
      A                                      PAGEDOWN(27)
      A                                      HOME(27)
      A                                  1  2DATE(*SYS *YY)
-     A                                      EDTCDE(W)
+     A                                      EDTCDE(Y)
      A                                  1 13TIME
      A                                  1 32'SQL Query Manager'
      A                                      DSPATR(HI)
      A                                  1 58USER
-     A                                  1 70'SYS274D-F22'
+     A                                  1 69'SQLCMDD2-F22'
      A                                  2 28'Save as Stream File in IFS'
      A                                      DSPATR(HI)
      A            ERM           50A  O 24 16DSPATR(HI)
@@ -945,12 +945,12 @@
      A                                      PAGEDOWN(27)
      A                                      HOME(27)
      A                                  1  2DATE(*SYS *YY)
-     A                                      EDTCDE(W)
+     A                                      EDTCDE(Y)
      A                                  1 13TIME
      A                                  1 32'SQL Query Manager'
      A                                      DSPATR(HI)
      A                                  1 58USER
-     A                                  1 70'SYS274D-F23'
+     A                                  1 69'SQLCMDD2-F23'
      A                                  2 30'Save as Physical File'
      A                                      DSPATR(HI)
      A                                 10  2'File . . . . . . .'

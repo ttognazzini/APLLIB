@@ -1,10 +1,11 @@
  /* CRTCMD CMD(APLLIB/EMLSQL)                                      +
-           PGM(*LIBL/EMLSQLB1)                                     +
+           PGM(APLLIB/EMLSQLB1)                                    +
            SRCFILE(APLLIB/QSRC)                                    +
            SRCMBR(EMLSQLM1)                                        +
            REPLACE(*YES)                                           */
+ /* 2026-12-17  Program and help named APLLIB/: runs without APLLIB on the library list */
              CMD        PROMPT('Email SQL as a File') TEXT(*CMDPMT) +
-                          HLPID(EMLSQL) HLPPNLGRP(EMLSQL)
+                          HLPID(EMLSQL) HLPPNLGRP(APLLIB/EMLSQLP1)
 
              PARM       KWD(SQL) TYPE(*CHAR) LEN(5000) MIN(1) +
                           PROMPT('SQL Statement')
@@ -40,11 +41,8 @@
                           MIN(0)  DFT(*NONE) +
                           PROMPT('TITLE LINE 5')
              PARM       KWD(EMAIL) TYPE(*CHAR) LEN(50) DFT(*CURRENT) +
-                          SPCVAL((*CURRENT ' ') (*RPTDSTID +
-                          '*RPTDSTID')) MIN(0) MAX(50) PROMPT('To +
-                          Email Address(es)')
-             PARM       KWD(RPTDSTID) TYPE(*CHAR) LEN(10) PMTCTL(P2) +
-                          PROMPT('REPORT DISTRIBUTION ID')
+                          SPCVAL((*CURRENT ' ')) MIN(0) MAX(50) +
+                          PROMPT('To Email Address(es)')
              PARM       KWD(SUBJECT) TYPE(*CHAR) LEN(128) DFT(*NONE) +
                           MIN(0) PROMPT('Subject')
              PARM       KWD(MESSAGE) TYPE(MESSAGE) DFT(*NONE) +
@@ -68,7 +66,6 @@
                           CHOICE('*ATTACH, *TEXTPLAIN,...') +
                           PROMPT('Send as')
 
- P2:        PMTCTL     CTL(EMAIL) COND((*EQ '*RPTDSTID'))
  P3:        PMTCTL     CTL(TYPE) COND((*EQ '*JSON'))
 
              PARM       KWD(ADDSQL) TYPE(ADDSQL) +

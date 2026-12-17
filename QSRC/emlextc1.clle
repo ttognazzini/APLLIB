@@ -21,6 +21,12 @@
    ADDEXITPGM EXITPNT(QIBM_QSP_SPLF_LSTACT) FORMAT(LASP0100)       +
           PGMNBR(*LOW) PGM(EMLEXTC1) PGMDTA(*JOB 1 D)              +
                                                                    +
+   2026-12-17  RTVSPLFA, GETEML, VALEML, CNTVAR and the display    +
+               file are named APLLIB/. RTVSPLFA was found through  +
+               the library list, which reached TAATOOL/RTVSPLFA    +
+               first when TAATOOL is ahead of APLLIB. The ADDLIBLE +
+               APLLIB is removed (EMLEXTF1 names APLLIB/EMLEXTP1). +
+                                                                   +
  *******************************************************************/
 Pgm        Parm(&Exit_Name &Format &Action &Spool_ID +
                  &Spl_ID_Len)
@@ -48,13 +54,12 @@ Pgm        Parm(&Exit_Name &Format &Action &Spool_ID +
     DCL   &USER       *CHAR 10
     DCL   &USRDTA     *CHAR 10
     DCL   &jobn       *CHAR  6
-    DCLF  FILE(EMLEXTF1) RCDFMT(F1)
+    DCLF  FILE(APLLIB/EMLEXTF1) RCDFMT(F1)
 
     RTVJOBA    USER(&USER) NBR(&JOBN)
 
-    /* Several commands are in APLLIB, add to end of LIBL if not already there */
-    ADDLIBLE   LIB(APLLIB) POSITION(*LAST)
-    monmsg cpf0000
+    /* The commands, the display file and its help are named APLLIB/: the library list is */
+    /* not used and APLLIB is no longer added to it (2026-12-17)                          */
 
     IF COND(&EXIT_NAME = 'QIBM_QSP_SPLF_LSTACT') THEN(DO)
        IF COND(&FORMAT = 'LASP0100') THEN(DO)
@@ -67,17 +72,18 @@ Pgm        Parm(&Exit_Name &Format &Action &Spool_ID +
              CHGVAR     &F1SYSNAME  &SYS_NAME
              CHGVAR     &F1SPLFNAME &SPLF_NAME
              CHGVAR     &F1SPLFNBR  &SPLF_NBR
-             CHGVAR     &TPDATE     %SST(&CRT_DATE 2 6)
+             /* MMDDYY for the screen (CRT_DATE is CYYMMDD) */
+             CHGVAR     &TPDATE     (%SST(&CRT_DATE 4 4) *CAT %SST(&CRT_DATE 2 2))
              CHGVAR     &F1CRTDATE  &TPDATE
              CHGVAR     &F1CRTTIME  &CRT_TIME
              CHGVAR     &F1OUTQ     &OUTQ_NAME
              CHGVAR     &F1OUTQLIB  &OUTQ_LIB
-             RTVSPLFA   SPLF(&SPLF_NAME) +
+             APLLIB/RTVSPLFA SPLF(&SPLF_NAME) +
                           JOB(&JOB_NUMBER/&USER_NAME/&JOB_NAME) +
                           SPLNBR(&F1SPLFNBR) DEVTYPE(&F1DEVTYP) +
                           PRTTYPE(&F1PRTTYPE) USRDTA(&USRDTA) +
                           TOTPAG(&F1TOTPAG)
-             GETEML   EMAIL(&F1EMAIL)
+             APLLIB/GETEML EMAIL(&F1EMAIL)
              IF (&USRDTA *NE ' ') ( CHGVAR +
                         &F1SUBJ (&SPLF_NAME *TCAT '(' *TCAT &USRDTA *TCAT +
                         ') - Email from spooled file'))
@@ -104,35 +110,35 @@ START:       SNDRCVF RCDFMT(F1)
 
 /* GIVE ERROR IF ANY OTHER FUNCTION KEY IS PRESSED */
              IF (&IN27) (DO)
-                CNTVAR &ERM 'ERROR - INVALID FUNCTION KEY.'
+                APLLIB/CNTVAR &ERM 'ERROR - INVALID FUNCTION KEY.'
                 GOTO START
              ENDDO
 
 /* VALIDATION SECTION */
-             VALEML &F1EMAIL &PASS
+             APLLIB/VALEML &F1EMAIL &PASS
              IF (&PASS *EQ 'F') (DO)
                 CHGVAR &IN50 '1'
                 CHGVAR &IN51 '1'
-                CNTVAR &ERM 'ERROR - INVALID EMAIL ADDRESS.'
+                APLLIB/CNTVAR &ERM 'ERROR - INVALID EMAIL ADDRESS.'
                 GOTO START
              ENDDO
 
              IF (&F1CCAD *NE ' ') (DO)
-             VALEML &F1CCAD  &PASS
+             APLLIB/VALEML &F1CCAD  &PASS
                 IF (&PASS *EQ 'F') (DO)
                    CHGVAR &IN50 '1'
                    CHGVAR &IN52 '1'
-                   CNTVAR &ERM 'ERROR - INVALID EMAIL ADDRESS.'
+                   APLLIB/CNTVAR &ERM 'ERROR - INVALID EMAIL ADDRESS.'
                    GOTO START
                 ENDDO
              ENDDO
 
              IF (&F1CCAD2 *NE ' ') (DO)
-             VALEML &F1CCAD2  &PASS
+             APLLIB/VALEML &F1CCAD2  &PASS
                 IF (&PASS *EQ 'F') (DO)
                    CHGVAR &IN50 '1'
                    CHGVAR &IN53 '1'
-                   CNTVAR &ERM 'ERROR - INVALID EMAIL ADDRESS.'
+                   APLLIB/CNTVAR &ERM 'ERROR - INVALID EMAIL ADDRESS.'
                    GOTO START
                 ENDDO
              ENDDO
@@ -144,7 +150,7 @@ START:       SNDRCVF RCDFMT(F1)
                  &CONVTYPE *NE 'HTX' & &CONVTYPE *NE 'PCL' & &CONVTYPE *NE 'DIW') (DO)
                 CHGVAR &IN50 '1'
                 CHGVAR &IN54 '1'
-                CNTVAR &ERM 'ERROR - INVALID CONVERSION TYPE.'
+                APLLIB/CNTVAR &ERM 'ERROR - INVALID CONVERSION TYPE.'
                 GOTO START
              ENDDO
 

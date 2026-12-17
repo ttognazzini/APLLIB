@@ -32,7 +32,7 @@
      A                                      PAGEDOWN(27)
      A                                      HOME(27)
      A                                  1  2DATE(*JOB *YY)
-     A                                      EDTWRD('    /  / 0')
+     A                                      EDTCDE(Y)
      A                                  1 26'Display Data Queue Description'
      A                                      DSPATR(HI)
      A                                  1 70'DSPDTQD1-F1'

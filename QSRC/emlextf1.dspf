@@ -4,7 +4,7 @@
      A                                      CHGINPDFT(CS)
      A                                      HELP
      A                                      ALTHELP(CA01)
-     A                                      HLPPNLGRP(START EMLEXTP1)
+     A                                      HLPPNLGRP(START APLLIB/EMLEXTP1)
      A                                      HLPTITLE('EMAIL SPOOLED FILE')
      A          R F1
      A*%%TS  SD  20250815  114900  TTOGNAZZIN  REL-V7R5M0  5770-WDS
@@ -36,32 +36,33 @@
      A                                      PAGEUP(27)
      A                                      PAGEDOWN(27)
      A                                      HOME(27)
-     A          H                           HLPPNLGRP(EMAIL EMLEXTP1)
+     A          H                           HLPPNLGRP(EMAIL APLLIB/EMLEXTP1)
      A                                      HLPARA(*FLD F1EMAIL)
-     A          H                           HLPPNLGRP(CCAD EMLEXTP1)
+     A          H                           HLPPNLGRP(CCAD APLLIB/EMLEXTP1)
      A                                      HLPARA(*FLD F1CCAD)
-     A          H                           HLPPNLGRP(CCAD EMLEXTP1)
+     A          H                           HLPPNLGRP(CCAD APLLIB/EMLEXTP1)
      A                                      HLPEXCLD
      A                                      HLPARA(*FLD F1CCAD2)
-     A          H                           HLPPNLGRP(EMAIL EMLEXTP1)
+     A          H                           HLPPNLGRP(EMAIL APLLIB/EMLEXTP1)
      A                                      HLPARA(*FLD F1EMAIL)
-     A          H                           HLPPNLGRP(SUBJECT EMLEXTP1)
+     A          H                           HLPPNLGRP(SUBJECT APLLIB/EMLEXTP1)
      A                                      HLPARA(*FLD F1SUBJ)
-     A          H                           HLPPNLGRP(MESSAGE EMLEXTP1)
+     A          H                           HLPPNLGRP(MESSAGE APLLIB/EMLEXTP1)
      A                                      HLPARA(*FLD F1MS01)
-     A          H                           HLPPNLGRP(MESSAGE EMLEXTP1)
+     A          H                           HLPPNLGRP(MESSAGE APLLIB/EMLEXTP1)
      A                                      HLPEXCLD
      A                                      HLPARA(*FLD F1MS02)
-     A          H                           HLPPNLGRP(MESSAGE EMLEXTP1)
+     A          H                           HLPPNLGRP(MESSAGE APLLIB/EMLEXTP1)
      A                                      HLPEXCLD
      A                                      HLPARA(*FLD F1MS03)
-     A          H                           HLPPNLGRP(MESSAGE EMLEXTP1)
+     A          H                           HLPPNLGRP(MESSAGE APLLIB/EMLEXTP1)
      A                                      HLPEXCLD
      A                                      HLPARA(*FLD F1MS04)
-     A          H                           HLPPNLGRP(MESSAGE EMLEXTP1)
+     A          H                           HLPPNLGRP(MESSAGE APLLIB/EMLEXTP1)
      A                                      HLPEXCLD
      A                                      HLPARA(*FLD F1MS05)
      A                                  1  2DATE(*JOB *YY)
+     A                                      EDTCDE(Y)
      A                                  1 30'  Email Spooled File  '
      A                                      DSPATR(RI)
      A                                  1 70'EMLEXTC1'

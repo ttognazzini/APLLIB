@@ -4,11 +4,12 @@
 //     If a user is not passed, it will set the job back to the user
 //     initally signed on.
 //     A password is not needed, but will be used if passed.
+//  2026-12-17 The three APIs are named QSYS/: nothing is found through the library list
 
 /copy APLLIB/QSRC,$ctlopt  // Default Ctl-Opt's, does not include activation group
 
 // Prototype for the QMHSNDPM API
-Dcl-Pr SendMessage extpgm('QMHSNDPM');
+Dcl-Pr SendMessage extpgm('QSYS/QMHSNDPM');
   msgId       char(7)   const;
   msgFileLib  char(20)  const;
   msgData     char(256) const;
@@ -26,7 +27,7 @@ Dcl-S msgKey   char(4);
 Dcl-S errCode  char(16) inz;
 
 //  Get Profile Handle API
-Dcl-Pr GetProfile extpgm('QSYGETPH');
+Dcl-Pr GetProfile extpgm('QSYS/QSYGETPH');
   UserID char(10)   const; // userid to retrieve a profile handle for
   Password char(10) const; // password of the user-id above
   Handle    char(12);      // the profile handle that's returned
@@ -34,7 +35,7 @@ Dcl-Pr GetProfile extpgm('QSYGETPH');
 End-Pr;
 
 //  Set User Profile API:
-Dcl-Pr SetProfile extpgm('QWTSETP');
+Dcl-Pr SetProfile extpgm('QSYS/QWTSETP');
   Handle    char(12) const; // User Profile handle (returned by QSYGETPH API)
   ErrorCode char(32766) options(*varsize: *nopass); // standard API error code structure
 End-Pr;

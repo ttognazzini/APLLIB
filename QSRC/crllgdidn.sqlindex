@@ -1,0 +1,11 @@
+/************************************************************************/
+/* This source code was auto created via the APLLIB/FLEMST command. Do  */
+/* not manually update this or it will get overlaid if generated again. */
+/************************************************************************/
+
+Drop Index If Exists CRLLGDIDN;
+Create Unique Index CRLLGDIDN on CRLLGD (
+  CRLLGDIDN
+);
+
+Label on Index CRLLGDIDN is 'Curl Email Log Detail - Id';

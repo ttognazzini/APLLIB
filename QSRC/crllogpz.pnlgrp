@@ -1,0 +1,239 @@
+:PNLGRP.
+.*---------------------------------------------------------------------
+:HELP   NAME=CRLLOGDZ.Curl Email History - Filter
+:p.Shows only the emails that match every filter filled in. Leave a
+filter blank to show all. Enter goes back to the list with the filters;
+F12 goes back without changing them.
+:p.F5 on the list (Refresh) clears the filters.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ENVIRONMNT'.Environment
+:XH3.Environment
+:p.This field shows what environment the program is being run in. It may
+show the company name for the production environment or something like Test
+for a test environment.
+:P.Screen: CRLLOGFZ Field: ENVIRONMNT
+Type: CHAR(40)
+Location: (1,47)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='PGMNME'.Program Name
+:XH3.Program Name
+:p.This is the name of the program being run. It is helpful to reference
+when contacting I/T.
+:P.Screen: CRLLOGFZ Field: PGMNME
+Type: CHAR(10)
+Location: (1,122)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='MDE'.Program Mode
+:XH3.Program Mode
+:p.Many programs can be called in different modes. This field shows what
+mode the program is running in. The following are some common modes.
+:ul.
+:li.View/Inquiry - The information on the screen is display only, it cannot
+be updated.
+:li.Update/Revise - The data on the screen can be changed.
+:li.Add - A new record can be added.
+:li.Deactivate - The entry will be deactivated when the Enter key is pressed.
+:li.Reinstate/Reactivate - The entry will be reinstated when the Enter key
+is pressed.
+:eul.
+:P.Screen: CRLLOGFZ Field: MDE
+Type: CHAR(10)
+Location: (2,2)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='STSIN1'.Include Status
+:XH3.Include Status
+:p.Shows only the emails with these statuses. Fill in one or more:
+Accepted, Refused, Blocked, Error or Sending. F4 lists them, and the
+start of one is enough.
+:p.For example Refused alone shows only the emails the server said no
+to.
+:P.Screen: CRLLOGFZ Field: STSIN1
+Type: CHAR(10)
+Location: (6,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='STSIN2'.Include Status
+:XH3.Include Status
+:p.Shows only the emails with these statuses. Fill in one or more:
+Accepted, Refused, Blocked, Error or Sending. F4 lists them, and the
+start of one is enough.
+:p.For example Refused alone shows only the emails the server said no
+to.
+:P.Screen: CRLLOGFZ Field: STSIN2
+Type: CHAR(10)
+Location: (6,34)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='STSIN3'.Include Status
+:XH3.Include Status
+:p.Shows only the emails with these statuses. Fill in one or more:
+Accepted, Refused, Blocked, Error or Sending. F4 lists them, and the
+start of one is enough.
+:p.For example Refused alone shows only the emails the server said no
+to.
+:P.Screen: CRLLOGFZ Field: STSIN3
+Type: CHAR(10)
+Location: (6,46)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='STSIN4'.Include Status
+:XH3.Include Status
+:p.Shows only the emails with these statuses. Fill in one or more:
+Accepted, Refused, Blocked, Error or Sending. F4 lists them, and the
+start of one is enough.
+:p.For example Refused alone shows only the emails the server said no
+to.
+:P.Screen: CRLLOGFZ Field: STSIN4
+Type: CHAR(10)
+Location: (6,58)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='STSIN5'.Include Status
+:XH3.Include Status
+:p.Shows only the emails with these statuses. Fill in one or more:
+Accepted, Refused, Blocked, Error or Sending. F4 lists them, and the
+start of one is enough.
+:p.For example Refused alone shows only the emails the server said no
+to.
+:P.Screen: CRLLOGFZ Field: STSIN5
+Type: CHAR(10)
+Location: (6,70)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='STSEX1'.Exclude Status
+:XH3.Exclude Status
+:p.Leaves out the emails with these statuses. F4 lists them.
+:p.For example Accepted leaves only the emails that had a problem.
+:P.Screen: CRLLOGFZ Field: STSEX1
+Type: CHAR(10)
+Location: (7,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='STSEX2'.Exclude Status
+:XH3.Exclude Status
+:p.Leaves out the emails with these statuses. F4 lists them.
+:p.For example Accepted leaves only the emails that had a problem.
+:P.Screen: CRLLOGFZ Field: STSEX2
+Type: CHAR(10)
+Location: (7,34)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='STSEX3'.Exclude Status
+:XH3.Exclude Status
+:p.Leaves out the emails with these statuses. F4 lists them.
+:p.For example Accepted leaves only the emails that had a problem.
+:P.Screen: CRLLOGFZ Field: STSEX3
+Type: CHAR(10)
+Location: (7,46)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='STSEX4'.Exclude Status
+:XH3.Exclude Status
+:p.Leaves out the emails with these statuses. F4 lists them.
+:p.For example Accepted leaves only the emails that had a problem.
+:P.Screen: CRLLOGFZ Field: STSEX4
+Type: CHAR(10)
+Location: (7,58)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='STSEX5'.Exclude Status
+:XH3.Exclude Status
+:p.Leaves out the emails with these statuses. F4 lists them.
+:p.For example Accepted leaves only the emails that had a problem.
+:P.Screen: CRLLOGFZ Field: STSEX5
+Type: CHAR(10)
+Location: (7,70)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='FRMDTE'.Sent From
+:XH3.Sent From
+:p.Shows only the emails sent at or after this date and time.
+:p.The date is like 2026-12-08, or *TODAY, or *TODAY-7 for a week ago.
+*TODAY stays *TODAY, so the filter still means today tomorrow. The
+time is like 14:30; blank is the start of the day. A time with no date
+means today.
+:P.Screen: CRLLOGFZ Field: FRMDTE
+Type: CHAR(10)
+Location: (9,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='FRMTIM'.Sent From
+:XH3.Sent From
+:p.Shows only the emails sent at or after this date and time.
+:p.The date is like 2026-12-08, or *TODAY, or *TODAY-7 for a week ago.
+*TODAY stays *TODAY, so the filter still means today tomorrow. The
+time is like 14:30; blank is the start of the day. A time with no date
+means today.
+:P.Screen: CRLLOGFZ Field: FRMTIM
+Type: CHAR(5)
+Location: (9,34)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='TODTE'.Sent To
+:XH3.Sent To
+:p.Shows only the emails sent at or before this date and time, the
+same way as Sent From. A blank time is the end of the day, so
+*TODAY-1 in both shows yesterday's.
+:P.Screen: CRLLOGFZ Field: TODTE
+Type: CHAR(10)
+Location: (10,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='TOTIM'.Sent To
+:XH3.Sent To
+:p.Shows only the emails sent at or before this date and time, the
+same way as Sent From. A blank time is the end of the day, so
+*TODAY-1 in both shows yesterday's.
+:P.Screen: CRLLOGFZ Field: TOTIM
+Type: CHAR(5)
+Location: (10,34)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='TORLST'.To Address
+:XH3.To Address
+:p.Shows only the emails with this in their To addresses, anywhere in
+them, capitals or not: smith, or @paccar.com for everyone there.
+:P.Screen: CRLLOGFZ Field: TORLST
+Type: CHAR(60)
+Location: (12,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SRTCDE'.Sort By
+:XH3.Sort By
+:p.The list's order: 1 is the time sent, newest first. 2 to 5 sort by
+status, To, subject or user, newest first within each.
+:P.Screen: CRLLOGFZ Field: SRTCDE
+Type: DECIMAL(2,0)
+Location: (15,22)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME=FNCKEYS.Function Keys
+:XH3.Function Keys
+:P.This screen has the following function keys
+:UL.
+:LI.:HP2.F1=Help:EHP2.
+F1 displays this help text. If used on a field, it includes the help text
+for that field. Otherwise, it shows the help text for the entire screen.
+:LI.:HP2.F3=Exit:EHP2.
+F3 exits a program. Any changes made on the screen will
+not be saved, unless the enter key is pressed first.
+:LI.:HP2.F4=Prompt:EHP2.
+F4 is used to prompt for a value in a field. If a field is followed by a
+question mark (?), it can be prompted. Prompting displays a list of the
+possible values for the field and allows the user to select an entry
+on the list.
+:LI.:HP2.F5=Refresh:EHP2.
+F5 refreshes the screen. It will load the screen back to the state is would be
+in if it was just entered. This can be useful if a value is changed on
+another screen, or to just clear any changes made on the screen.
+:LI.:HP2.F12=Cancel:EHP2.
+F12 cancels out of the current screen. Any changes made on the screen will
+not be saved, unless the enter key is pressed first.
+:EUL.
+:EHELP.
+.*---------------------------------------------------------------------
+:EPNLGRP.

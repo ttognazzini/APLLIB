@@ -2,6 +2,13 @@
 Ctl-Opt Option(*SrcStmt) srtseq(*langidshr) DftActGrp(*No) BndDir('APLLIB') alwnull(*usrctl) ActGrp(*Caller);
 
 // SQL Query Manager - Display Query
+//
+// 2026-12-11  The emailed PDF (UPDTF8PDF) is sent with command SNDEML, which makes the
+//             PDF with SPLTOPDF, instead of CPYSPLF to /ACOM/EMAIL/TMP and GumboMail
+//             GSENDMAIL.  Also fixes SUBJECT, which wiped out the addresses before it.
+//             Ticket 4403.
+// 2026-12-15  F13 email: *CURRENT (any case) works and is the default To address.  It read
+//             file ACCESSPF, which is on neither system, so *CURRENT was always refused.
 
 Dcl-F SQLCMDF2 workstn sfile(F1S:RRNF1) sfile(F11S:RRNF1)
        sfile(F2S:RRNF2) sfile(F3S:RRNF3) infds(SCRDS);
@@ -1168,7 +1175,7 @@ End-Proc;
 Dcl-Proc MOVEF8;
 
   If F8EM01=' ';
-    Exec SQL Select ACEMAIL Into :F8EM01 From ACCESSPF Where ACUPRF=:USER;
+    F8EM01='*CURRENT';
   EndIf;
 
   If F8ATTY=' ';
@@ -1185,23 +1192,24 @@ End-Proc;
 // Validate Screen F8
 Dcl-Proc VALDF8;
 
-  // If * current is used in any of the email addresses replace it with
-  // the email address from accesspf
-  If %trim(F8EM01)='*USER' OR %trim(F8EM01)='*CURRENT';
-    Exec SQL Select ACEMAIL Into :F8EM01 From ACCESSPF Where ACUPRF=:USER;
+  // *CURRENT or *USER, in any case, is sent as *CURRENT: EMLSQL and SNDEML look up the
+  // signed-on user's address.  (This used to read file ACCESSPF, which no longer exists,
+  // so *CURRENT was always refused.)
+  If %trim(#$UPIFY(F8EM01))='*USER' OR %trim(#$UPIFY(F8EM01))='*CURRENT';
+    F8EM01='*CURRENT';
   EndIf;
-  If %trim(F8EM02)='*USER' OR %trim(F8EM02)='*CURRENT';
-    Exec SQL Select ACEMAIL Into :F8EM02 From ACCESSPF Where ACUPRF=:USER;
+  If %trim(#$UPIFY(F8EM02))='*USER' OR %trim(#$UPIFY(F8EM02))='*CURRENT';
+    F8EM02='*CURRENT';
   EndIf;
-  If %trim(F8EM03)='*USER' OR %trim(F8EM03)='*CURRENT';
-    Exec SQL Select ACEMAIL Into :F8EM03 From ACCESSPF Where ACUPRF=:USER;
+  If %trim(#$UPIFY(F8EM03))='*USER' OR %trim(#$UPIFY(F8EM03))='*CURRENT';
+    F8EM03='*CURRENT';
   EndIf;
-  If %trim(F8EM04)='*USER' OR %trim(F8EM04)='*CURRENT';
-    Exec SQL Select ACEMAIL Into :F8EM04 From ACCESSPF Where ACUPRF=:USER;
+  If %trim(#$UPIFY(F8EM04))='*USER' OR %trim(#$UPIFY(F8EM04))='*CURRENT';
+    F8EM04='*CURRENT';
   EndIf;
 
   // Entry make sure the email address is valid
-  If F8EM01<>' ' AND #$VEML(F8EM01);
+  If F8EM01<>' ' AND F8EM01<>'*CURRENT' AND #$VEML(F8EM01);
     *IN51 = *ON;
     *IN50 = *ON;
     ERM=#$Cntr('ERROR - INVALID OR MISSING +
@@ -1209,7 +1217,7 @@ Dcl-Proc VALDF8;
     Return;
   EndIf;
 
-  If F8EM02<>' ' AND #$VEML(F8EM02);
+  If F8EM02<>' ' AND F8EM02<>'*CURRENT' AND #$VEML(F8EM02);
     *IN52 = *ON;
     *IN50 = *ON;
     ERM=#$Cntr('ERROR - INVALID OR MISSING +
@@ -1217,7 +1225,7 @@ Dcl-Proc VALDF8;
     Return;
   EndIf;
 
-  If F8EM03<>' ' AND #$VEML(F8EM03);
+  If F8EM03<>' ' AND F8EM03<>'*CURRENT' AND #$VEML(F8EM03);
     *IN52 = *ON;
     *IN50 = *ON;
     ERM=#$Cntr('ERROR - INVALID OR MISSING +
@@ -1225,7 +1233,7 @@ Dcl-Proc VALDF8;
     Return;
   EndIf;
 
-  If F8EM04<>' ' AND #$VEML(F8EM04);
+  If F8EM04<>' ' AND F8EM04<>'*CURRENT' AND #$VEML(F8EM04);
     *IN52 = *ON;
     *IN50 = *ON;
     ERM=#$Cntr('ERROR - INVALID OR MISSING +
@@ -1233,7 +1241,7 @@ Dcl-Proc VALDF8;
     Return;
   EndIf;
 
-  // Make sure an email address or report dist id is entered
+  // Make sure an email address is entered
   If F8EM01=' ';
     *IN51 = *ON;
     *IN50 = *ON;
@@ -1367,43 +1375,42 @@ Dcl-Proc UPDTF8PDF;
       #$TITLE5:
       #$PNAME);
 
-  // Build a file name
+  // The name of the pdf
   psFile='SQL'+%trim(WSID) +
       %trim(%char(#date))+%trim(%char(#time));
+  ObjPath=%trim(psFile)+'.pdf';
 
-  ObjPath='/ACOM/EMAIL/TMP/'+%trim(psFile);
+  // Email the report as a pdf.  SNDEML makes the pdf (SPLTOPDF), sends it with the
+  // email service set up by SNDEMLCFG, then deletes the spooled file
+  cmd='SNDEML TOADDR(';
 
-  // Add .pdf extension if not already on there
-  If #$UPIFY(#$LAST(ObjPath:4)) <>'.PDF';
-    ObjPath=%trim(ObjPath)+'.pdf';
+  If F8EM01='*CURRENT';
+    cmd+=' *CURRENT';
+  ElseIf F8EM01<>' ';
+    cmd+=' ''' + %trim(#$DblQ(F8EM01)) + '''';
   EndIf;
-
-  // convert the spool file to a pdf
-  #$Cmd('CPYSPLF FILE(SQLCMDO1) TOFILE(*TOSTMF) SPLNBR(*LAST) TOSTMF(''' +
-         %trim(ObjPath) + ''') WSCST(*PDF)':2);
-
-  // Delete the splf
-  #$Cmd('DLTSPLF FILE(SQLCMDO1) SPLNBR(*LAST)':2);
-
-  // Build a command to email the query
-  cmd='GUMBOMAIL/GSENDMAIL TOSMTPNAME(';
-
-  If F8EM01<>' ';
-    cmd+=' (' + %trim(F8EM01) + ')';
+  If F8EM02='*CURRENT';
+    cmd+=' *CURRENT';
+  ElseIf F8EM02<>' ';
+    cmd+=' ''' + %trim(#$DblQ(F8EM02)) + '''';
   EndIf;
-  If F8EM02<>' ';
-    cmd+=' (' + %trim(F8EM02) + ')';
+  If F8EM03='*CURRENT';
+    cmd+=' *CURRENT';
+  ElseIf F8EM03<>' ';
+    cmd+=' ''' + %trim(#$DblQ(F8EM03)) + '''';
   EndIf;
-  If F8EM03<>' ';
-    cmd+=' (' + %trim(F8EM03) + ')';
-  EndIf;
-  If F8EM04<>' ';
-    cmd+=' (' + %trim(F8EM04) + ')';
+  If F8EM04='*CURRENT';
+    cmd+=' *CURRENT';
+  ElseIf F8EM04<>' ';
+    cmd+=' ''' + %trim(#$DblQ(F8EM04)) + '''';
   EndIf;
   cmd+=' )';
 
+  // SNDEML needs a subject: the pdf's name when none is entered
   If F8SUBJ<>' ';
-    cmd=' SUBJECT(''' + %trim(#$DblQ(F8SUBJ)) + ''')';
+    cmd+=' SUBJECT(''' + %trim(#$DblQ(F8SUBJ)) + ''')';
+  Else;
+    cmd+=' SUBJECT(''' + %trim(ObjPath) + ''')';
   EndIf;
 
   message='';
@@ -1438,11 +1445,11 @@ Dcl-Proc UPDTF8PDF;
     message+=%trimr(#$DblQ(F8MS10))+'<br>';
   EndIf;
   If message<>' ';
-    cmd+=' MSG(''' + message+''' *TEXTHTML)';
+    cmd+=' MSG(''' + message + ''') MSGTYPE(*HTML)';
   EndIf;
 
-  // Append created pdf file
-  cmd+=' OBJ( (''' +%trim(ObjPath) + ''' *ATTACHPDF ) )';
+  // the report, as a pdf
+  cmd+=' SPLF((SQLCMDO1 * *LAST *PDF ''' + %trim(ObjPath) + ''')) DLTSPLF(*YES)';
 
   #$Cmd(cmd:2);
 

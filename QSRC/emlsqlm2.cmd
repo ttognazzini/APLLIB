@@ -1,10 +1,11 @@
  /* CRTCMD CMD(APLLIB/SQL2XLS)                                     +
-           PGM(*LIBL/EMLSQLB2)                                     +
+           PGM(APLLIB/EMLSQLB2)                                    +
            SRCFILE(APLLIB/QSRC)                                    +
            SRCMBR(EMLSQLM2)                                        +
            REPLACE(*YES)                                           */
+ /* 2026-12-17  Program and help named APLLIB/: runs without APLLIB on the library list */
              CMD        PROMPT('SQL to Excel') TEXT(*CMDPMT) +
-                          HLPID(SQL2XLS) HLPPNLGRP(EMLSQLP2)
+                          HLPID(SQL2XLS) HLPPNLGRP(APLLIB/EMLSQLP2)
 
              PARM       KWD(SQL) TYPE(*CHAR) LEN(5000) MIN(1) +
                           PROMPT('SQL Statement')
@@ -37,4 +38,3 @@
              PARM       KWD(TITLE5) TYPE(*CHAR) LEN(80) +
                           MIN(0)  DFT(*NONE) +
                           PROMPT('TITLE LINE 5')
-

@@ -1,20 +1,109 @@
 :PNLGRP.
 .*---------------------------------------------------------------------
-:HELP   NAME=DUPSPLF.Duplicates an Output Queue
-:P.This command is used to duplicate an output queue and then
-change it. It is intended to overcome the security restrictions on
-QUSRSYS.
+.* DUPSPFP1 - Help for command DUPSPLF (Duplicate Spooled File)
+.* 2026-12-15  Rewritten with the command.  Ticket 4477.
+.*---------------------------------------------------------------------
+:HELP   NAME=DUPSPLF.Duplicate Spooled File - Help
+:P.The Duplicate Spooled File (DUPSPLF) command makes a copy of a
+spooled file.  The copy has every attribute of the original (status,
+hold, save, pages, page size, overlay and so on) except the ones you
+change with this command: its name, output queue, form type, number of
+copies and user data.
+:P.The copy belongs to the job that runs the command.  A held original
+gives a held copy; release it with RLSSPLF.
+:P.The command ends with completion message CPF9897, or escape message
+CPF9898 when the original or the output queue is not found or the copy
+fails.  In a CL program use MONMSG MSGID(CPF9898).
+:P.This command replaces TAATOOL/DUPSPLF from the TAA Productivity
+Tools.  The keywords are the same.
 :EHELP.
 .*---------------------------------------------------------------------
-:HELP   NAME='DUPSPLF/FRMOUTQ'.From Output Queue
-:XH3.FRMOUTQ - From Output Queue
-:P.Enter the from output queue to copy. This is a qualified parameter.
+:HELP NAME='DUPSPLF/FILE'.Spooled file (FILE) - Help
+:XH3.Spooled file (FILE)
+:P.The name of the spooled file to copy.
+:P.This is a required parameter.
 :EHELP.
 .*---------------------------------------------------------------------
-:HELP   NAME='DUPSPLF/TOOUTQ'.To Output Queue
-:XH3.TOOUTQ - To Output Queue
-:P.Enter the output queue to create. This is a qualified parameter, the
-library is required.
+:HELP NAME='DUPSPLF/NEWSPLF'.New spooled file name (NEWSPLF) - Help
+:XH3.New spooled file name (NEWSPLF)
+:P.The name the copy gets.
+:PARML.
+:PT.:PK def.*SAME:EPK.
+:PD.The same name as the original.
+:PT.:PV.name:EPV.
+:PD.This name.
+:EPARML.
 :EHELP.
 .*---------------------------------------------------------------------
+:HELP NAME='DUPSPLF/JOB'.Job name (JOB) - Help
+:XH3.Job name (JOB)
+:P.The job that owns the original spooled file.
+:PARML.
+:PT.:PK def.*:EPK.
+:PD.The job that runs the command.
+:PT.:PV.job-name:EPV.
+:PD.The job, given as number/user/name.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='DUPSPLF/SPLNBR'.Spooled file number (SPLNBR) - Help
+:XH3.Spooled file number (SPLNBR)
+:P.Which of the job's spooled files with that name to copy.
+:PARML.
+:PT.:PK def.*ONLY:EPK.
+:PD.The job has only one spooled file with that name.
+:PT.*LAST
+:PD.The job's newest spooled file with that name.
+:PT.:PV.number:EPV.
+:PD.The spooled file with this number.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='DUPSPLF/OUTQ'.Output queue (OUTQ) - Help
+:XH3.Output queue (OUTQ)
+:P.The output queue the copy is put on.
+:PARML.
+:PT.:PK def.*SAME:EPK.
+:PD.The original's output queue.
+:PT.:PV.queue-name:EPV.
+:PD.This output queue.  Its library is *LIBL (the first library in the
+library list that has the queue), *CURLIB or a library name.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='DUPSPLF/FORMTYPE'.Form type (FORMTYPE) - Help
+:XH3.Form type (FORMTYPE)
+:P.The form type of the copy.
+:PARML.
+:PT.:PK def.*SAME:EPK.
+:PD.The original's form type.
+:PT.*STD
+:PD.The standard form type.
+:PT.:PV.form-type:EPV.
+:PD.This form type.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='DUPSPLF/COPIES'.Copies (COPIES) - Help
+:XH3.Copies (COPIES)
+:P.How many copies of the copy are printed.
+:PARML.
+:PT.:PK def.*SAME:EPK.
+:PD.The original's number of copies.
+:PT.:PV.1-255:EPV.
+:PD.This many.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='DUPSPLF/USRDTA'.User data (USRDTA) - Help
+:XH3.User data (USRDTA)
+:P.The user data of the copy.  Upper and lower case are kept: put the
+value in quotes to give lower case letters.
+:PARML.
+:PT.:PK def.*SAME:EPK.
+:PD.The original's user data.
+:PT.:PV.user-data:EPV.
+:PD.This user data.
+:EPARML.
+:EHELP.
 :EPNLGRP.

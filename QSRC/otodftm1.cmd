@@ -1,5 +1,5 @@
 /*   CRTCMD CMD(APLLIB/OTODFT)    +
-            PGM(*LIBL/OTODFTB1)   +
+            PGM(APLLIB/OTODFTB1)  +
             SRCFILE(APLLIB/QSRC)  +
             SRCMBR(OTODFTM1)      +
             REPLACE(*YES)         */

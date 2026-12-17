@@ -1,0 +1,166 @@
+     A* Curl Email Parameters - Log and Copies
+     A*
+     A                                      DSPSIZ(27 132 *DS4)
+     A                                      REF(*LIBL/APLDCT)
+     A                                      CHGINPDFT(CS UL)
+     A                                      ALTHELP(CA01)
+     A                                      HELP
+     A                                      PRINT(*LIBL/QSYSPRT)
+     A*------------------------------------------------------------------------
+     A                                      HLPTITLE('Curl Email Parameters - -
+     A                                      Log and Copies')
+     A          R SCREEN                    CLRL(26)
+     A                                      CF01
+     A                                      CF02
+     A                                      CF03
+     A                                      CF04
+     A                                      CF05
+     A                                      CF06
+     A                                      CF07
+     A                                      CF08
+     A                                      CF09
+     A                                      CF10
+     A                                      CF11
+     A                                      CF12
+     A                                      CF13
+     A                                      CF14
+     A                                      CF15
+     A                                      CF16
+     A                                      CF17
+     A                                      CF18
+     A                                      CF19
+     A                                      CF20
+     A                                      CF21
+     A                                      CF22
+     A                                      CF23
+     A                                      CF24
+     A                                      RTNCSRLOC(*WINDOW &CSRROW &CSRCOL)
+     A                                      RTNCSRLOC(&CSRRCD &CSRFLD &CSRPOS)
+     A                                      CSRLOC(OUTROWSCR  OUTCOLSCR)
+     A*                                     Start automated help text informatio
+     A          H                           HLPPNLGRP(CRLPRMD3 CRLPRMP3)
+     A                                      HLPARA(01 001 01 001)
+     A          H                           HLPPNLGRP('ENVIRONMNT' CRLPRMP3)
+     A                                      HLPARA(*FLD ENVIRONMNT)
+     A          H                           HLPPNLGRP('PGMNME' CRLPRMP3)
+     A                                      HLPARA(*FLD PGMNME)
+     A          H                           HLPPNLGRP('MDE' CRLPRMP3)
+     A                                      HLPARA(*FLD MDE)
+     A          H                           HLPPNLGRP('ACVDES' CRLPRMP3)
+     A                                      HLPARA(*FLD ACVDES)
+     A          H                           HLPPNLGRP('SYSNME' CRLPRMP3)
+     A                                      HLPARA(*FLD SYSNME)
+     A          H                           HLPPNLGRP('DES' CRLPRMP3)
+     A                                      HLPARA(*FLD DES)
+     A          H                           HLPPNLGRP('ALWDMN' CRLPRMP3)
+     A                                      HLPARA(*FLD ALWDMN)
+     A          H                           HLPPNLGRP('LOGDYS' CRLPRMP3)
+     A                                      HLPARA(*FLD LOGDYS)
+     A          H                           HLPPNLGRP('DTLDYS' CRLPRMP3)
+     A                                      HLPARA(*FLD DTLDYS)
+     A          H                           HLPPNLGRP('CPYEMLDES' CRLPRMP3)
+     A                                      HLPARA(*FLD CPYEMLDES)
+     A          H                           HLPPNLGRP('CPYDYS' CRLPRMP3)
+     A                                      HLPARA(*FLD CPYDYS)
+     A          H                           HLPPNLGRP('CPYMAX' CRLPRMP3)
+     A                                      HLPARA(*FLD CPYMAX)
+     A          H                           HLPPNLGRP('CPYPTH' CRLPRMP3)
+     A                                      HLPARA(*FLD CPYPTH)
+     A          H                           HLPPNLGRP('CRTSTR' CRLPRMP3)
+     A                                      HLPARA(*FLD CRTSTR)
+     A          H                           HLPPNLGRP('MNTSTR' CRLPRMP3)
+     A                                      HLPARA(*FLD MNTSTR)
+     A          H                           HLPPNLGRP('FNCKEYS' CRLPRMP3)
+     A                                      HLPARA(*FLD FNCKEYS)
+     A*                                     End Automated help text information
+     A            OUTROWSCR      3S 0H
+     A            OUTCOLSCR      3S 0H
+     A            CSRRCD        10A  H
+     A            CSRFLD        10A  H
+     A            CSRPOS         4S 0H
+     A            CSRROW         3S 0H
+     A            CSRCOL         3S 0H
+     A            ALWDMN@        1A  P
+     A            LOGDYS@        1A  P
+     A            DTLDYS@        1A  P
+     A            CPYEMLDES@     1A  P
+     A            CPYDYS@        1A  P
+     A            CPYMAX@        1A  P
+     A            CPYPTH@        1A  P
+     A            ACVDES@        1A  P
+     A                                  1  2DATE
+     A                                      EDTWRD('0  /  /  ')
+     A                                  1 11TIME
+     A                                      EDTWRD(' 0:  :  ')
+     A            ENVIRONMNT    40A  O  1 47MSGID(AAA 0000 ENVIRONMNT)
+     A            PGMNME    R        O  1122
+     A            MDE       R        O  2  2
+     A                                  2 48'Curl Email Parameters - Log and Co-
+     A                                      pies'
+     A                                      COLOR(WHT)
+     A                                  2122USER
+     A            ACVDES         8A  O  3122DSPATR(&ACVDES@)
+     A                                  4  2'System'
+     A            SYSNME    R        O  4 25
+     A                                  5  2'Description'
+     A            DES       R        O  5 25
+     A                                  7  2'Who Can Be Emailed'
+     A                                      COLOR(WHT)
+     A                                  8  2'Allowed Domains'
+     A            ALWDMN       100A  B  8 25DSPATR(&ALWDMN@)
+     A                                      CHECK(LC)
+     A                                  9 25'Blank or *ANY = any address. Separ-
+     A                                      ate domains with blanks.'
+     A                                 11  2'Keep'
+     A                                      COLOR(WHT)
+     A                                 12  2'Log Days'
+     A            LOGDYS    R        B 12 25DSPATR(&LOGDYS@)
+     A                                      EDTCDE(3)
+     A                                 12 33'Days to keep the log of each email-
+     A                                      . 0 = keep forever.'
+     A                                 13  2'Detail Days'
+     A            DTLDYS    R        B 13 25DSPATR(&DTLDYS@)
+     A                                      EDTCDE(3)
+     A                                 13 33'Days to keep the server conversati-
+     A                                      on. No more than Log Days.'
+     A                                 15  2'Copies for Resending'
+     A                                      COLOR(WHT)
+     A                                 16  2'Keep Copies'
+     A            CPYEMLDES     20A  B 16 25DSPATR(&CPYEMLDES@)
+     A                                      CHECK(LC)
+     A                                 16 46'?'
+     A                                 16 49'Yes saves the body and attachments-
+     A                                       so an email can be resent'
+     A                                 17  2'Copy Days'
+     A            CPYDYS    R        B 17 25DSPATR(&CPYDYS@)
+     A                                      EDTCDE(3)
+     A                                 17 33'Days to keep the copies. No more t-
+     A                                      han Log Days.'
+     A                                 18  2'Copy Size Limit MB'
+     A            CPYMAX    R        B 18 25DSPATR(&CPYMAX@)
+     A                                      EDTCDE(3)
+     A                                 18 33'Larger emails are logged but not c-
+     A                                      opied. 0 = no limit.'
+     A                                 19  2'Copy Folder'
+     A            CPYPTH       100A  B 19 25DSPATR(&CPYPTH@)
+     A                                      CHECK(LC)
+     A                                 20 25'IFS folder for the copies. Blank =-
+     A                                       /sndcurleml.'
+     A                                 23  2'Created'
+     A            CRTSTR    R        O 23 10
+     A                                 24  2'Last'
+     A            MNTSTR    R        O 24 10
+     A            FNCKEYS      131A  O 26  2COLOR(BLU)
+      *
+      *------------------------------------------------------------------------
+     A          R MSGRCD                    TEXT('MSG SFL RECORD')
+     A                                      SFL SFLMSGRCD(27)
+     A            MSGKEY                    SFLMSGKEY
+     A            CALLSTK                   SFLPGMQ
+      *
+      *------------------------------------------------------------------------
+     A          R MSGCTL                    TEXT('MSG SFL CONTROL')
+     A                                      OVERLAY SFLCTL(MSGRCD) SFLSIZ(10)
+     A                                      SFLPAG(1) SFLDSPCTL SFLDSP SFLINZ
+     A N99                                  SFLEND
+     A            CALLSTK                   SFLPGMQ

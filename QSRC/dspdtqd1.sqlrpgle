@@ -2,6 +2,9 @@
 Ctl-Opt Option(*SRCSTMT:*nounref) DftActGrp(*no) BndDir('APLLIB') Main(Main);
 
 // DSPDTAQD - Display Data Queue
+//
+// 2026-12-11  Entry dates show MM/DD/YY (edit code Y on the 8-digit date gave 20/26/12),
+//             and the screen date MM/DD/YYYY.  Ticket 4403.
 
 Dcl-F DSPDTQF1 WORKSTN SFILE(F2S:RRN);
 
@@ -428,7 +431,12 @@ Dcl-Proc SRLOADONEPAGE;
 
       // Convert *dts system time stamp data to usable date
       CVTDATTIM('*DTS': LISTENTRYDS.DATETIME: '*YYMD': SCDDATTIM:#$DTAQERR);
-      QUDATE = %editc(SCDDAT:'Y');
+      // MM/DD/YY (SCDDAT is YYYYMMDD; edit code Y on it gave 20/26/12)
+      Monitor;
+        QUDATE = %char(%date(SCDDAT:*ISO):*MDY/);
+      On-Error;
+        QUDATE = *Blanks;
+      EndMon;
       QUTIME = %editw(SCDHMS:'  :  : 0');
 
       SRTEMPQDS();
@@ -526,3 +534,4 @@ Dcl-Proc SRDATATODSP;
   EndIf;
 
 End-Proc;
+

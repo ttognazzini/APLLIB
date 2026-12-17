@@ -4,6 +4,9 @@
 /* THE RTVSPLFA COMMAND RETRIEVES THE SPOOLED FILE INFORMATION     */
 /* ONE OR MORE PARAMETERS MAY BE RETURNED                          */
 /*                                                                 */
+/* 2026-12-17  CALLS QSYS/QUSRSPLA AND NAMES MSGF(QSYS/QCPFMSG), SO   */
+/*             RTVSPLFA RUNS WITHOUT APLLIB ON THE LIBRARY LIST.   */
+/*                                                                 */
 /*******************************************************************/
  PGM        PARM(&SPLF &FULLJOB &SPLNBR &FORMTYPE &OUTPTY +
                           &CPYLEFT &COPIES &MAXRCDS &FILESEP +
@@ -107,7 +110,7 @@
              CHGVAR     &DSLEND 1000
              CHGVAR     %BIN(&DSLENB 1 4) &DSLEND
                         /* CALL API TO RTV SPLFA */
-             CALL       QUSRSPLA PARM(&DS &DSLENB 'SPLA0100' +
+             CALL       QSYS/QUSRSPLA PARM(&DS &DSLENB 'SPLA0100' +
                           &QLFJOB &INTJOB &INTSPLF &SPLF &SPLNBRB)
  SPLNBR:     CHGVAR     &SPLNBRD %BIN(&DS 77 4)
              CHGVAR     &RTVSPLNBR &SPLNBRD
@@ -222,7 +225,7 @@
              RETURN     /* NORMAL END OF PROGRAM */
  STDERR1:               /* STANDARD ERROR HANDLING ROUTINE */
              IF         &ERRORSW SNDPGMMSG MSGID(CPF9999) +
-                          MSGF(QCPFMSG) MSGTYPE(*ESCAPE)
+                          MSGF(QSYS/QCPFMSG) MSGTYPE(*ESCAPE)
              CHGVAR     &ERRORSW '1' /* SET TO FAIL ON ERROR */
              RCVMSG     MSGTYPE(*EXCP) RMV(*NO) KEYVAR(&KEYVAR)
  STDERR2:    RCVMSG     MSGTYPE(*PRV) MSGKEY(&KEYVAR) RMV(*NO) +

@@ -39,6 +39,7 @@ Dcl-S rc   int(10);
 Dcl-S DH   Pointer; // Directory Handle
 Dcl-S frmObj varchar(132);
 Dcl-S cleanName varchar(132);
+Dcl-S fileName varchar(132);
 Dcl-S toPth varchar(132);
 Dcl-S orgToPth like(toPth);
 Dcl-S cnt packed(5);
@@ -131,8 +132,9 @@ End-Proc;
 
 Dcl-Proc MoveFile;
 
-  // clean the file name
-  cleanName = %trim(%subst(D_NAME:1:D_NAMELEN));
+  // the exact name, which can start with a blank, and a trimmed copy for the destination
+  fileName = %subst(D_NAME:1:D_NAMELEN);
+  cleanName = %trim(fileName);
 
   // Ignore . anbd .. entries
   If cleanName in %list('.':'..');
@@ -163,7 +165,7 @@ Dcl-Proc MoveFile;
     rc = access(%trimr(toPth) : F_OK);
   EndDo;
 
-  frmObj = %trim(frmPth) + '/' + cleanName;
+  frmObj = %trim(frmPth) + '/' + fileName;
 
   // Change the CCSID of the from object
   #$CMD('CHGATR OBJ(''' + frmObj + ''') ATR(*CCSID) VALUE(1252)':1);

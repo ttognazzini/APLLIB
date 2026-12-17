@@ -1,11 +1,12 @@
    /*   CRTCMD CMD(APLLIB/GETDTE)                        +
-               PGM(*LIBL/GETDTE)                         +
+               PGM(APLLIB/GETDTEC1)                      +
                SRCFILE(APLLIB/QSRC)                      +
                SRCMBR(GETDTEM1)                          +
                REPLACE(*YES)                             */
+ /* 2026-12-17  Program and help named APLLIB/: runs without APLLIB on the library list */
              CMD        PROMPT('Get Current Date (YYYYMMDD)') +
                           MAXPOS(1) ALLOW(*IPGM *BPGM *IREXX +
-                          *BREXX) HLPID(GETDATE) HLPPNLGRP(GETDTEP1)
+                          *BREXX) HLPID(GETDATE) HLPPNLGRP(APLLIB/GETDTEP1)
              PARM       KWD(Dec8) TYPE(*DEC) LEN(8) RTNVAL(*YES) +
                           PROMPT('Variable for YYYYMMDD    (8 0)')
              PARM       KWD(Chr8) TYPE(*CHAR) LEN(8) RTNVAL(*YES) +

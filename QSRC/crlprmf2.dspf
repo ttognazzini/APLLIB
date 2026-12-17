@@ -1,0 +1,207 @@
+     A* Curl Email Parameters - Server and Sign-in
+     A*
+     A                                      DSPSIZ(27 132 *DS4)
+     A                                      REF(*LIBL/APLDCT)
+     A                                      CHGINPDFT(CS UL)
+     A                                      ALTHELP(CA01)
+     A                                      HELP
+     A                                      PRINT(*LIBL/QSYSPRT)
+     A*------------------------------------------------------------------------
+     A                                      HLPTITLE('Curl Email Parameters - -
+     A                                      Server/Sign-in')
+     A          R SCREEN                    CLRL(26)
+     A                                      CF01
+     A                                      CF02
+     A                                      CF03
+     A                                      CF04
+     A                                      CF05
+     A                                      CF06
+     A                                      CF07
+     A                                      CF08
+     A                                      CF09
+     A                                      CF10
+     A                                      CF11
+     A                                      CF12
+     A                                      CF13
+     A                                      CF14
+     A                                      CF15
+     A                                      CF16
+     A                                      CF17
+     A                                      CF18
+     A                                      CF19
+     A                                      CF20
+     A                                      CF21
+     A                                      CF22
+     A                                      CF23
+     A                                      CF24
+     A                                      RTNCSRLOC(*WINDOW &CSRROW &CSRCOL)
+     A                                      RTNCSRLOC(&CSRRCD &CSRFLD &CSRPOS)
+     A                                      CSRLOC(OUTROWSCR  OUTCOLSCR)
+     A*                                     Start automated help text informatio
+     A          H                           HLPPNLGRP(CRLPRMD2 CRLPRMP2)
+     A                                      HLPARA(01 001 01 001)
+     A          H                           HLPPNLGRP('ENVIRONMNT' CRLPRMP2)
+     A                                      HLPARA(*FLD ENVIRONMNT)
+     A          H                           HLPPNLGRP('PGMNME' CRLPRMP2)
+     A                                      HLPARA(*FLD PGMNME)
+     A          H                           HLPPNLGRP('MDE' CRLPRMP2)
+     A                                      HLPARA(*FLD MDE)
+     A          H                           HLPPNLGRP('ACVDES' CRLPRMP2)
+     A                                      HLPARA(*FLD ACVDES)
+     A          H                           HLPPNLGRP('SYSNMECPY' CRLPRMP2)
+     A                                      HLPARA(*FLD SYSNMECPY)
+     A          H                           HLPPNLGRP('SYSNME' CRLPRMP2)
+     A                                      HLPARA(*FLD SYSNME)
+     A          H                           HLPPNLGRP('DES' CRLPRMP2)
+     A                                      HLPARA(*FLD DES)
+     A          H                           HLPPNLGRP('FRMEML' CRLPRMP2)
+     A                                      HLPARA(*FLD FRMEML)
+     A          H                           HLPPNLGRP('FRMNME' CRLPRMP2)
+     A                                      HLPARA(*FLD FRMNME)
+     A          H                           HLPPNLGRP('EMLSVR' CRLPRMP2)
+     A                                      HLPARA(*FLD EMLSVR)
+     A          H                           HLPPNLGRP('EMLPOR' CRLPRMP2)
+     A                                      HLPARA(*FLD EMLPOR)
+     A          H                           HLPPNLGRP('EMLSECDES' CRLPRMP2)
+     A                                      HLPARA(*FLD EMLSECDES)
+     A          H                           HLPPNLGRP('VFYCERDES' CRLPRMP2)
+     A                                      HLPARA(*FLD VFYCERDES)
+     A          H                           HLPPNLGRP('CERPTH' CRLPRMP2)
+     A                                      HLPARA(*FLD CERPTH)
+     A          H                           HLPPNLGRP('SGNMTDDES' CRLPRMP2)
+     A                                      HLPARA(*FLD SGNMTDDES)
+     A          H                           HLPPNLGRP('SGNUSR' CRLPRMP2)
+     A                                      HLPARA(*FLD SGNUSR)
+     A          H                           HLPPNLGRP('PWDNEW' CRLPRMP2)
+     A                                      HLPARA(*FLD PWDNEW)
+     A          H                           HLPPNLGRP('PWDSTS' CRLPRMP2)
+     A                                      HLPARA(*FLD PWDSTS)
+     A          H                           HLPPNLGRP('TKNURL' CRLPRMP2)
+     A                                      HLPARA(*FLD TKNURL)
+     A          H                           HLPPNLGRP('OAUCLT' CRLPRMP2)
+     A                                      HLPARA(*FLD OAUCLT)
+     A          H                           HLPPNLGRP('OAUSCP' CRLPRMP2)
+     A                                      HLPARA(*FLD OAUSCP)
+     A          H                           HLPPNLGRP('FNCKEYS' CRLPRMP2)
+     A                                      HLPARA(*FLD FNCKEYS)
+     A*                                     End Automated help text information
+     A            OUTROWSCR      3S 0H
+     A            OUTCOLSCR      3S 0H
+     A            CSRRCD        10A  H
+     A            CSRFLD        10A  H
+     A            CSRPOS         4S 0H
+     A            CSRROW         3S 0H
+     A            CSRCOL         3S 0H
+COPY A            FRMKEYS@       1A  P
+COPY A            SYSNMECPY@     1A  P
+KEY  A            SYSNME@        1A  P
+     A            DES@           1A  P
+     A            FRMEML@        1A  P
+     A            FRMNME@        1A  P
+     A            EMLSVR@        1A  P
+     A            EMLPOR@        1A  P
+     A            EMLSECDES@     1A  P
+     A            VFYCERDES@     1A  P
+     A            CERPTH@        1A  P
+     A            SGNMTDDES@     1A  P
+     A            SGNUSR@        1A  P
+     A            PWDNEW@        1A  P
+     A            TKNURL@        1A  P
+     A            OAUCLT@        1A  P
+     A            OAUSCP@        1A  P
+     A            ACVDES@        1A  P
+     A                                  1  2DATE
+     A                                      EDTWRD('0  /  /  ')
+     A                                  1 11TIME
+     A                                      EDTWRD(' 0:  :  ')
+     A            ENVIRONMNT    40A  O  1 47MSGID(AAA 0000 ENVIRONMNT)
+     A            PGMNME    R        O  1122
+     A            MDE       R        O  2  2
+     A                                  2 46'Curl Email Parameters - Server and-
+     A                                       Sign-in'
+     A                                      COLOR(WHT)
+     A                                  2122USER
+     A            ACVDES         8A  O  3122DSPATR(&ACVDES@)
+     A                                  4  2'Copy From System'
+     A                                      DSPATR(&FRMKEYS@)
+     A            SYSNMECPY R        O  4 25REFFLD(SYSNME)
+     A                                      DSPATR(&SYSNMECPY@)
+     A                                      ALIAS(SYSTEM_NAME_COPY)
+     A                                  5  2'System'
+     A            SYSNME    R        B  5 25DSPATR(&SYSNME@)
+     A                                  5 35'*DEFAULT, or a system name (DSPNET-
+     A                                      A)'
+     A                                  6  2'Description'
+     A            DES       R        B  6 25DSPATR(&DES@)
+     A                                      CHECK(LC)
+     A                                  7  2'Sending'
+     A                                      COLOR(WHT)
+     A                                  8  2'From Address'
+     A            FRMEML    R        B  8 25DSPATR(&FRMEML@)
+     A                                      CHECK(LC)
+     A                                  9  2'From Name'
+     A            FRMNME    R        B  9 25DSPATR(&FRMNME@)
+     A                                      CHECK(LC)
+     A                                 10  2'Email Server'
+     A            EMLSVR       100A  B 10 25DSPATR(&EMLSVR@)
+     A                                      CHECK(LC)
+     A                                 11  2'Port'
+     A            EMLPOR    R        B 11 25DSPATR(&EMLPOR@)
+     A                                      EDTCDE(3)
+     A                                 11 33'0 = the usual port: 25, 587 for ST-
+     A                                      ARTTLS, 465 for TLS'
+     A                                 12  2'Security'
+     A            EMLSECDES     20A  B 12 25DSPATR(&EMLSECDES@)
+     A                                      CHECK(LC)
+     A                                 12 46'?'
+     A                                 12 49'None, STARTTLS or TLS'
+     A                                 13  2'Verify Certificate'
+     A            VFYCERDES     20A  B 13 25DSPATR(&VFYCERDES@)
+     A                                      CHECK(LC)
+     A                                 13 46'?'
+     A                                 13 49'Yes checks the server''s certifica-
+     A                                      te'
+     A                                 14  2'Certificate File'
+     A            CERPTH       100A  B 14 25DSPATR(&CERPTH@)
+     A                                      CHECK(LC)
+     A                                 15  2'Sign-in'
+     A                                      COLOR(WHT)
+     A                                 16  2'Sign-in Method'
+     A            SGNMTDDES     20A  B 16 25DSPATR(&SGNMTDDES@)
+     A                                      CHECK(LC)
+     A                                 16 46'?'
+     A                                 16 49'None sends from a trusted address;-
+     A                                       or LOGIN, PLAIN, OAuth 2.0'
+     A                                 17  2'Sign-in User'
+     A            SGNUSR       100A  B 17 25DSPATR(&SGNUSR@)
+     A                                      CHECK(LC)
+     A                                 18  2'Password or Secret'
+     A            PWDNEW       100A  B 18 25DSPATR(&PWDNEW@)
+     A                                      CHECK(LC)
+     A                                 19  2'Secret Saved'
+     A            PWDSTS         3A  O 19 25
+     A                                 19 30'Never shown. Blank keeps the saved-
+     A                                       one; *REMOVE removes it.'
+     A                                 20  2'Token URL'
+     A            TKNURL       100A  B 20 25DSPATR(&TKNURL@)
+     A                                      CHECK(LC)
+     A                                 21  2'OAuth Client'
+     A            OAUCLT       100A  B 21 25DSPATR(&OAUCLT@)
+     A                                      CHECK(LC)
+     A                                 22  2'OAuth Scope'
+     A            OAUSCP       100A  B 22 25DSPATR(&OAUSCP@)
+     A                                      CHECK(LC)
+     A            FNCKEYS      131A  O 26  2COLOR(BLU)
+      *
+      *------------------------------------------------------------------------
+     A          R MSGRCD                    TEXT('MSG SFL RECORD')
+     A                                      SFL SFLMSGRCD(27)
+     A            MSGKEY                    SFLMSGKEY
+     A            CALLSTK                   SFLPGMQ
+      *
+      *------------------------------------------------------------------------
+     A          R MSGCTL                    TEXT('MSG SFL CONTROL')
+     A                                      OVERLAY SFLCTL(MSGRCD) SFLSIZ(10)
+     A                                      SFLPAG(1) SFLDSPCTL SFLDSP SFLINZ
+     A N99                                  SFLEND
+     A            CALLSTK                   SFLPGMQ

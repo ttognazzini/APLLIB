@@ -1,0 +1,62 @@
+/************************************************************************/
+/* This source code was auto created via the APLLIB/FLEMST command. Do  */
+/* not manually update this or it will get overlaid if generated again. */
+/************************************************************************/
+
+Create or Replace Trigger CRLLGITRG
+before Insert or Update on CRLLGI
+Referencing new row as n old row as o
+for each row mode db2row
+
+Begin
+  Declare pgm_name VARCHAR(100);
+
+  /* On create, or update and a field changes, set the mntXXX values */
+  If inserting or
+     (updating and (
+        n.active_row is distinct from o.active_row
+       or n.curl_email_log_item_id is distinct from o.curl_email_log_item_id
+       or n.curl_email_log_id is distinct from o.curl_email_log_id
+       or n.item_type is distinct from o.item_type
+       or n.sequence_number is distinct from o.sequence_number
+       or n.item_value is distinct from o.item_value
+       or n.attachment_name is distinct from o.attachment_name
+  )) Then
+    /* A real program on the call stack, if there is one.  Trimmed
+       because this returns CHAR(10). */
+    Set pgm_name = Trim ( Coalesce ( APLLIB.current_program() , '' ) ) ;
+
+    /* Nothing on the stack means the request arrived over SQL.  Take the
+       page the client declared, then whatever the client calls itself. */
+    If pgm_name = '' Then
+      Set pgm_name =
+        Trim ( Left ( Trim ( Coalesce ( Current Client_ProgramID , '' ) )
+                    , 100 ) ) ;
+    End If ;
+    If pgm_name = '' Then
+      Set pgm_name =
+        Trim ( Left ( Trim ( Coalesce ( Current Client_ApplName , '' ) )
+                    , 100 ) ) ;
+    End If ;
+
+    /* On create set the crtXXX values */
+    If Inserting Then
+      set n.create_time_stamp = current timestamp,
+          n.create_user = user,
+          n.create_job = job_name,
+          n.create_program = pgm_name;
+    End If ;
+
+    set n.maintenance_time_stamp = current timestamp,
+        n.maintenance_user = user,
+        n.maintenance_job = job_name,
+        n.maintenance_program = pgm_name;
+
+  End If;
+
+  /* Add all audited columns */
+
+  /* Trim all varchar columns */
+  set n.item_value = trim(n.item_value);
+
+End

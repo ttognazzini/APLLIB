@@ -2,6 +2,21 @@
 Ctl-Opt Option(*SrcStmt) srtseq(*langidshr) DftActGrp(*No) BndDir('APLLIB') actgrp(*new);
 
 // SQL Query Manager
+//
+// 2026-12-11  Emailed PDFs (UPDTF8PDF, PROCEMAILPDF) are sent with command SNDEML
+//             instead of GumboMail GSENDMAIL; SNDEML makes the PDF with SPLTOPDF.
+//             Ticket 4403.
+// 2026-12-11  RPTDSTID (report distribution IDs, from a system no longer used) is gone
+//             from the command and screens F8 and F17; send to a Microsoft 365
+//             distribution list's address instead.  EMAIL(*CURRENT) is no longer
+//             refused as an invalid address.  A saved query with no message lines
+//             sends no message (it was nine empty lines).  In batch, a failed email ends
+//             the command with the reason instead of an RPG inquiry.  Ticket 4403.
+// 2026-12-11  *CURRENT is taken on every address field (command, email screen, query and
+//             email defaults), in any case; *USER means the same.  Ticket 4403.
+// 2026-12-11  The list's Entry Date column shows MM/DD/YY (it showed YY/MM/DD).
+// 2026-12-14  SQL fetches the field list (F12) and object list (F20) into work fields:
+//             WINCH400's SQL precompiler can't see those subfile fields.  Ticket 4403.
 
 Dcl-F SQLCMDF1 workstn sfile(F1S:RRNF1) sfile(F2S:RRNF2) sfile(F4S:RRNF4)
 sfile(F5S:RRNF5) sfile(F10S:RRNF10) sfile(F11S:RRNF11) sfile(F12S:RRNF12)
@@ -116,6 +131,19 @@ Dcl-S Where Char(5);
 Dcl-S CurLast packed(5);
 Dcl-S version packed(5);
 Dcl-S Sf12Len2 packed(6);
+
+// SQL fetches into these, then they go to the subfile fields.  WINCH400's SQL precompiler
+// doesn't see the F12S and F20S subfile fields (SQL0312); WINCHTST's does.  Ticket 4403.
+Dcl-S Row12Fld char(10);
+Dcl-S Row12Buf zoned(5:0);
+Dcl-S Row12Len zoned(6:0);
+Dcl-S Row12Dec zoned(3:0);
+Dcl-S Row12Txt char(30);
+Dcl-S Row12Typ char(1);
+Dcl-S Row12Use char(1);
+Dcl-S Row20Lib char(10);
+Dcl-S Row20Obj char(10);
+Dcl-S Row20Text char(50);
 Dcl-S prvWrd Char(10);
 Dcl-S F21FileNo Char(65);
 Dcl-S F21Extn Char(5);
@@ -176,7 +204,6 @@ Dcl-Pi SQLCMDD1;
   psMess likeDs(messDs);
   psObjects likeDs(objectsDs);
   psInVr Char(4);
-  psRpId Char(10);
   psIfsFl Char(123);
   psIfsF Char(123);
   psIfsT Char(5);
@@ -436,25 +463,6 @@ Dcl-Proc VALDPARM;
 
   // if the action is email, make sure a valid email address exists
   If psActn='*EMAIL';
-    // if a report distribution queue is passed try to get the email
-    // addresses from it and add them to the array
-    // If PSRPID<>' ';
-    //   tpEmail='';
-    //   Exec SQL Declare SQLCRS2 Cursor For
-    //   Select ACEMAIL From QUSRIJS/QAIJS2RD
-    //   JOIN ACCESSPF on R2RCP=ACUPRF
-    //     Where  R2NAME=:psRpId   and
-    //   R2SPLF='EMAIL' and ACEMAIL<>' ';
-    //   Exec SQL Open SQLCRS2;
-    //   Exec SQL Fetch Next From SQLCRS2 Into :tpEmail;
-    //   DoW not #$SQLSTT();
-    //     psEMLCNT+=1;
-    //     psEM(psEMLCNT)=tpEmail;
-    //     Exec SQL Fetch Next From SQLCRS2 Into :tpEmail;
-    //   EndDo;
-    //   Exec SQL Close SQLCRS2;
-    // EndIf;
-
     For i=1 To psEMLCNT;
       // // if *current is used in any of the email addresses replace it with
       // // the email address from accesspf
@@ -464,14 +472,7 @@ Dcl-Proc VALDPARM;
       //   psEM(i)=F8Em01;
       // EndIf;
 
-      // if *rptdstid is used get rid of it and roll up the addresses
-      // If %trim(psEM(i))='*RPTDSTID';
-      //   For x=i To 49;
-      //     psEM(x)=psEM(x+1);
-      //   EndFor;
-      //   psEM(50)='';
-      //   psEMLCNT-=1;
-      // EndIf;
+      psEM(i)=SpecialAddress(psEM(i));
 
       // if *dft is used and a query name is not passed giver error
       If %trim(psEM(i))='*DFT' and
@@ -486,23 +487,23 @@ Dcl-Proc VALDPARM;
       // if *dft is used in any of the email addresses replace it with
       // the email address from sqllstpf, add extras to end of array
       If %trim(psEM(i))='*DFT';
-        psEM(i)=sqlEm01;
+        psEM(i)=SpecialAddress(sqlEm01);
         If SQLEM02<>' ';
           psEMLCNT+=1;
-          psEM(psEMLCNT)=sqlEm02;
+          psEM(psEMLCNT)=SpecialAddress(sqlEm02);
         EndIf;
         If SQLEM03<>' ';
           psEMLCNT+=1;
-          psEM(psEMLCNT)=sqlEm03;
+          psEM(psEMLCNT)=SpecialAddress(sqlEm03);
         EndIf;
         If SQLEM04<>' ';
           psEMLCNT+=1;
-          psEM(psEMLCNT)=sqlEm04;
+          psEM(psEMLCNT)=SpecialAddress(sqlEm04);
         EndIf;
       EndIf;
 
       // entry make sure the email address is valid
-      If psEM(i)<>' ' and #$VEML(psEM(i));
+      If psEM(i)<>' ' and psEM(i)<>'*CURRENT' and #$VEML(psEM(i));
         #$SndMsg('ERROR - INVALID EMAIL ADDRESS: ' +
           %trim(psEM(i)));
         *INLR = *ON;
@@ -1008,10 +1009,10 @@ Dcl-Proc GETSQLF1;
   SF1Name=SqlName;
   If *IN82;
     SF1LrUs=SqlLrUs;
-    SF1LrDt=%rem(SqlLrDt:1000000);
+    SF1LrDt=MDY(SqlLrDt);
   Else;
     SF1LrUs=SqlEnUs;
-    SF1LrDt=%rem(SqlEnDt:1000000);
+    SF1LrDt=MDY(SqlEnDt);
   EndIf;
 
   SF1Name=SqlName;
@@ -1506,9 +1507,9 @@ Dcl-Proc VALDF3;
   EndIf;
 
   // entry make sure the email address is valid if entered
+  F3EM01=SpecialAddress(F3EM01);
   If F3EM01<>' ' and F3EM01<>'*USER' and
   F3EM01<>'*CURRENT' and
-  F3EM01<>'*RPDDSTQ' and
   F3EM01<>'*PROMPT' and #$VEML(F3EM01);
     *IN55 = *ON;
     *IN50 = *ON;
@@ -2758,7 +2759,6 @@ Dcl-Proc MOVEF8;
   F8EM02 = SQLEM02;
   F8EM03 = SQLEM03;
   F8EM04 = SQLEM04;
-  F8RPID = SQLRPID;
   F8SUBJ = SQLSUBJ;
   F8ATTY = SQLATTY;
   F8MS01 = SQLMS01;
@@ -2816,8 +2816,14 @@ Dcl-Proc VALDF8;
   //   Exec SQL Select ACEMAIL Into :F8EM04 From ACCESSPF Where ACUPRF=:USER;
   // EndIf;
 
+  // *CURRENT (any case; *USER means the same) = the signed-on user's address
+  F8EM01=SpecialAddress(F8EM01);
+  F8EM02=SpecialAddress(F8EM02);
+  F8EM03=SpecialAddress(F8EM03);
+  F8EM04=SpecialAddress(F8EM04);
+
   // entry make sure the email address is valid
-  If F8EM01<>' ' and #$VEML(F8EM01);
+  If F8EM01<>' ' and F8EM01<>'*CURRENT' and #$VEML(F8EM01);
     *IN51 = *ON;
     *IN50 = *ON;
     ERM=#$Cntr('ERROR - INVALID OR MISSING +
@@ -2825,7 +2831,7 @@ Dcl-Proc VALDF8;
     Return;
   EndIf;
 
-  If F8EM02<>' ' and #$VEML(F8EM02);
+  If F8EM02<>' ' and F8EM02<>'*CURRENT' and #$VEML(F8EM02);
     *IN52 = *ON;
     *IN50 = *ON;
     ERM=#$Cntr('ERROR - INVALID OR MISSING +
@@ -2833,7 +2839,7 @@ Dcl-Proc VALDF8;
     Return;
   EndIf;
 
-  If F8EM03<>' ' and #$VEML(F8EM03);
+  If F8EM03<>' ' and F8EM03<>'*CURRENT' and #$VEML(F8EM03);
     *IN52 = *ON;
     *IN50 = *ON;
     ERM=#$Cntr('ERROR - INVALID OR MISSING +
@@ -2841,7 +2847,7 @@ Dcl-Proc VALDF8;
     Return;
   EndIf;
 
-  If F8EM04<>' ' and #$VEML(F8EM04);
+  If F8EM04<>' ' and F8EM04<>'*CURRENT' and #$VEML(F8EM04);
     *IN52 = *ON;
     *IN50 = *ON;
     ERM=#$Cntr('ERROR - INVALID OR MISSING +
@@ -2849,12 +2855,11 @@ Dcl-Proc VALDF8;
     Return;
   EndIf;
 
-  // make sure an email address or report dist id is entered
-  If F8EM01=' ' and F8RPID=' ';
+  // make sure an email address is entered
+  If F8EM01=' ';
     *IN51 = *ON;
     *IN50 = *ON;
-    ERM=#$Cntr('ERROR - YOU MUST ENTERE AN +
-    EMAIL or RPT DIST ID.':78);
+    ERM=#$Cntr('ERROR - YOU MUST ENTER AN EMAIL.':78);
     Return;
   EndIf;
 
@@ -2900,11 +2905,6 @@ Dcl-Proc UPDTF8;
   EndIf;
   If F8EM04<>' ';
     cmd+=' (' + %trim(F8EM04) + ')';
-  EndIf;
-  // add emails from a report distribtuion id if entered
-  If F8RPID<>' ';
-    GetEmailsFromRPT(F8RpId:Emails);
-    cmd+=' ' + %trim(Emails);
   EndIf;
 
   cmd+=' )';
@@ -3018,7 +3018,7 @@ Dcl-Proc UPDTF8PDF;
   SQLCMDB1(SQLSTMP:#$VARS:#$OUTQ:#$OQLB:#$COPY:#$HOLD:#$SAVE:#$USDT:#$FRLN:#$FRWD:#$INVR:#$INQY:
     #$TITLE1:#$TITLE2:#$TITLE3:#$TITLE4:#$TITLE5:#$PNAME);
 
-  // convert the output file to a pdf
+  // the name of the pdf: the file name entered, or one built
   psFile=F8File;
 
   // if the file name is blank build one
@@ -3027,44 +3027,36 @@ Dcl-Proc UPDTF8PDF;
       %trim(%char(%date():*ISO0))+%trim(%char(%time():*HMS0));
   EndIf;
 
-  objPath='/ACOM/EMAIL/TMP/'+%trim(psFile);
+  objPath=psFile;
 
   // add .pdf extension if not already on there
   If #$Upify(#$Last(objPath:4)) <>'.PDF';
     objPath=%trim(objPath)+'.PDF';
   EndIf;
 
-  // convert the spool file to a pdf
-  #$Cmd('CPYSPLF FILE(SQLCMDO1) TOFILE(*TOSTMF) SPLNBR(*LAST) TOSTMF(''' +
-  %trim(objPath) + ''') WSCST(*PDF)':2);
-
-  // delete the splf
-  #$Cmd('DLTSPLF FILE(SQLCMDO1) SPLNBR(*LAST)':2);
-
-  // build a command to email the query
-  cmd='GUMBOMAIL/GSENDMAIL TOSMTPNAME(';
+  // email the report as a pdf.  SNDEML makes the pdf (SPLTOPDF), sends it with
+  // the email service set up by SNDEMLCFG, then deletes the spooled file
+  cmd='SNDEML TOADDR(';
 
   If F8EM01<>' ';
-    cmd+=' (' + %trim(F8EM01) + ')';
+    cmd+=' ''' + %trim(#$DblQ(F8EM01)) + '''';
   EndIf;
   If F8EM02<>' ';
-    cmd+=' (' + %trim(F8EM02) + ')';
+    cmd+=' ''' + %trim(#$DblQ(F8EM02)) + '''';
   EndIf;
   If F8EM03<>' ';
-    cmd+=' (' + %trim(F8EM03) + ')';
+    cmd+=' ''' + %trim(#$DblQ(F8EM03)) + '''';
   EndIf;
   If F8EM04<>' ';
-    cmd+=' (' + %trim(F8EM04) + ')';
-  EndIf;
-  // add emails from a report distribtuion id if entered
-  If F8RPID<>' ';
-    GetEmailsFromRPT(f8RpId:Emails);
-    cmd+=' ' + %trim(Emails);
+    cmd+=' ''' + %trim(#$DblQ(F8EM04)) + '''';
   EndIf;
   cmd+=' )';
 
+  // SNDEML needs a subject: the pdf's name when none is entered
   If F8SUBJ<>' ';
-    cmd+=' SUBJECT(''' + #$DblQ(F8SUBJ) +''')';
+    cmd+=' SUBJECT(''' + %trim(#$DblQ(F8SUBJ)) +''')';
+  Else;
+    cmd+=' SUBJECT(''' + %trim(#$DblQ(objPath)) +''')';
   EndIf;
 
   message='';
@@ -3107,16 +3099,11 @@ Dcl-Proc UPDTF8PDF;
     EndFor;
   EndIf;
   If message<>' ';
-    cmd+=' MSG(''' + message + ''' *TEXTHTML)';
+    cmd+=' MSG(''' + message + ''') MSGTYPE(*HTML)';
   EndIf;
 
-  // append created pdf file
-  cmd+=' OBJ( (''' + %trim(objPath) + ''' *ATTACHPDF ) )';
-
-  // append from address if it is populate
-  // If ACEMAIL<>' ';
-  //   cmd+=' FROM(''' + %trim(ACEMAIL) + ''')';
-  // EndIf;
+  // the report, as a pdf
+  cmd+=' SPLF((SQLCMDO1 * *LAST *PDF ''' + %trim(#$DblQ(objPath)) + ''')) DLTSPLF(*YES)';
 
   #$Cmd(cmd:2);
 
@@ -4385,9 +4372,16 @@ Dcl-Proc ADDFILF12;
   Exec SQL Declare SQLCRSF12 Cursor For SQLF12;
   Exec SQL Open SQLCRSF12;
   Exec SQL Fetch Next From SQLCRSF12
-  Into :SF12FLD,:SF12BUF,:SF12LEN,:Sf12Len2,:SF12DEC,:SF12TXT,
-  :SF12TYP,:SF12USE;
+  Into :Row12Fld,:Row12Buf,:Row12Len,:Sf12Len2,:Row12Dec,:Row12Txt,
+  :Row12Typ,:Row12Use;
   DoW not #$SQLSTT();
+    SF12FLD=Row12Fld;
+    SF12BUF=Row12Buf;
+    SF12LEN=Row12Len;
+    SF12DEC=Row12Dec;
+    SF12TXT=Row12Txt;
+    SF12TYP=Row12Typ;
+    SF12USE=Row12Use;
     If SF12LEN2<>0;
       SF12LEN=Sf12Len2;
     EndIf;
@@ -4399,8 +4393,8 @@ Dcl-Proc ADDFILF12;
     RRNF12+=1;
     Write F12S;
     Exec SQL Fetch Next From SQLCRSF12
-      Into :SF12FLD,:SF12BUF,:SF12LEN,:Sf12Len2,:SF12DEC,:SF12TXT,
-    :SF12TYP,:SF12USE;
+      Into :Row12Fld,:Row12Buf,:Row12Len,:Sf12Len2,:Row12Dec,:Row12Txt,
+    :Row12Typ,:Row12Use;
   EndDo;
   Exec SQL Close SQLCRSF12;
 
@@ -5501,8 +5495,6 @@ Dcl-Proc MOVEF17;
   F17EM02 = SQLEM02;
   F17EM03 = SQLEM03;
   F17EM04 = SQLEM04;
-  F17RPID = SQLRPID;
-  F17RPID = SQLRPID;
   F17SUBJ = SQLSUBJ;
   F17INVR = SQLINVR;
   F17MSAS = SQLMSAS;
@@ -5522,6 +5514,11 @@ End-Proc;
 
 // Validate Screen F16
 Dcl-Proc VALDF17;
+
+  F17EM01=SpecialAddress(F17EM01);
+  F17EM02=SpecialAddress(F17EM02);
+  F17EM03=SpecialAddress(F17EM03);
+  F17EM04=SpecialAddress(F17EM04);
 
   // entry make sure the email address is valid
   If %trim(F17EM01)<>'*USER' and
@@ -5580,7 +5577,6 @@ Dcl-Proc UPDTF17;
   SQLEM02 = F17EM02;
   SQLEM03 = F17EM03;
   SQLEM04 = F17EM04;
-  SQLRPID = F17RPID;
   SQLSUBJ = F17SUBJ;
   SQLINVR = F17INVR;
   SQLMSAS = F17MSAS;
@@ -5983,11 +5979,14 @@ Dcl-Proc MOVEF20;
   Select ODLBNM, ODOBNM, ODOBTX
     From QTEMP/WORKFILE;
   Exec SQL Open SQLCRS3;
-  Exec SQL Fetch Next From SQLCRS3 Into :SF20LIB,:SF20OBJ,:SF20TEXT;
+  Exec SQL Fetch Next From SQLCRS3 Into :Row20Lib,:Row20Obj,:Row20Text;
   DoW not #$SQLSTT();
+    SF20LIB=Row20Lib;
+    SF20OBJ=Row20Obj;
+    SF20TEXT=Row20Text;
     RRNF20+=1;
     Write F20S;
-    Exec SQL Fetch Next From SQLCRS3 Into :SF20LIB,:SF20OBJ,:SF20TEXT;
+    Exec SQL Fetch Next From SQLCRS3 Into :Row20Lib,:Row20Obj,:Row20Text;
   EndDo;
   Exec SQL Close SQLCRS3;
 
@@ -6603,7 +6602,14 @@ Dcl-Proc PROCEMAIL;
     messageType= '*TEXTPLAIN';
   EndIf;
 
-  If psMess.message=' ' or psMess.message='*DFT';
+  // a saved query with no message lines sends no message (it was nine empty lines)
+  If psMess.message='*DFT' and %trim(SQLMS01 + SQLMS02 + SQLMS03 + SQLMS04 + SQLMS05 +
+      SQLMS06 + SQLMS07 + SQLMS08 + SQLMS09 + SQLMS10) = '';
+    psMess.message=' ';
+  EndIf;
+  If (psMess.message=' ' or psMess.message='*DFT') and
+     %trim(SQLMS01 + SQLMS02 + SQLMS03 + SQLMS04 + SQLMS05 +
+      SQLMS06 + SQLMS07 + SQLMS08 + SQLMS09 + SQLMS10) <> '';
     If messageType='*TEXTHTML';
       psMess.message=%trim(SQLMS01) + '<BR>' +
         %trim(SQLMS02) + '<BR>' +
@@ -6738,7 +6744,11 @@ Dcl-Proc PROCEMAIL;
     cmd+=' )';
   EndIf;
 
-  #$Cmd(cmd:2);
+  Monitor;
+    #$Cmd(cmd:2);
+  On-Error;
+    EmailFailed();
+  EndMon;
 
   *INLR = *ON;
   Return;
@@ -6748,6 +6758,8 @@ End-Proc;
 
 // process a direct email request with a pdf attachment
 Dcl-Proc PROCEMAILPDF;
+  Dcl-S bodyFile Varchar(128);
+  Dcl-S attach Varchar(16000);
 
   // replace any &cr's with the correct line breaks
   If messageType='*TEXTHTML';
@@ -6831,7 +6843,7 @@ Dcl-Proc PROCEMAILPDF;
   SQLCMDB1(SQLSTMP:#$VARS:#$OUTQ:#$OQLB:#$COPY:#$HOLD:#$SAVE:#$USDT:#$FRLN:#$FRWD:#$INVR:#$INQY:
   #$TITLE1:#$TITLE2:#$TITLE3:#$TITLE4:#$TITLE5:#$PNAME:queries);
 
-  // convert the output file to a pdf
+  // the name of the pdf: the file name passed, or one built
   If psFile=' ' or psFile='*DFT';
     psFile = sqlFile;
   EndIf;
@@ -6842,19 +6854,12 @@ Dcl-Proc PROCEMAILPDF;
     %trim(%char(%date():*ISO0))+%trim(%char(%time():*HMS0));
   EndIf;
 
-  objPath='/ACOM/EMAIL/TMP/'+%trim(psFile);
+  objPath=psFile;
 
   // add .pdf extension if not already on there
   If #$Upify(#$Last(objPath:4)) <>'.PDF';
     objPath=%trim(objPath)+'.PDF';
   EndIf;
-
-  // convert the spool file to a pdf
-  #$Cmd('CPYSPLF FILE(SQLCMDO1) TOFILE(*TOSTMF) SPLNBR(*LAST) TOSTMF(''' +
-  %trim(objPath) + ''') WSCST(*PDF)':2);
-
-  // delete the splf
-  #$Cmd('DLTSPLF FILE(SQLCMDO1) SPLNBR(*LAST)':2);
 
   // override default variables
   If psSubject=' ' or psSubject='*DFT';
@@ -6868,7 +6873,14 @@ Dcl-Proc PROCEMAILPDF;
     messageType= '*TEXTPLAIN';
   EndIf;
 
-  If psMess.message=' ' or psMess.message='*DFT';
+  // a saved query with no message lines sends no message (it was nine empty lines)
+  If psMess.message='*DFT' and %trim(SQLMS01 + SQLMS02 + SQLMS03 + SQLMS04 + SQLMS05 +
+      SQLMS06 + SQLMS07 + SQLMS08 + SQLMS09 + SQLMS10) = '';
+    psMess.message=' ';
+  EndIf;
+  If (psMess.message=' ' or psMess.message='*DFT') and
+     %trim(SQLMS01 + SQLMS02 + SQLMS03 + SQLMS04 + SQLMS05 +
+      SQLMS06 + SQLMS07 + SQLMS08 + SQLMS09 + SQLMS10) <> '';
     If messageType='*TEXTHTML';
       psMess.message=%trim(SQLMS01) + '<BR>' +
         %trim(SQLMS02) + '<BR>' +
@@ -6894,18 +6906,46 @@ Dcl-Proc PROCEMAILPDF;
     EndIf;
   EndIf;
 
-  // build a command to email the pdf file
-  cmd='GUMBOMAIL/GSENDMAIL TOSMTPNAME(';
+  // email the report as a pdf.  SNDEML makes the pdf (SPLTOPDF), sends it with
+  // the email service set up by SNDEMLCFG, then deletes the spooled file
+  // the objects passed: *TEXTPLAIN/*TEXTHTML/*NOTE is the message body (the
+  // first one; any more are attached), *NO is skipped, the rest are attached
+  // (the list arrives last entry first, so it is read backwards)
+  bodyFile='';
+  attach='';
+  For x=psObjects.count DownTo 1;
+    If objects(x).name=' ' or objects(x).type='*NO';
+      Iter;
+    EndIf;
+    If bodyFile='' and (objects(x).type='*TEXTPLAIN' or objects(x).type='*TEXTHTML' or
+                        objects(x).type='*NOTE');
+      bodyFile=%trim(objects(x).name);
+      If objects(x).type='*TEXTHTML';
+        messageType='*TEXTHTML';
+      Else;
+        messageType='*TEXTPLAIN';
+      EndIf;
+    Else;
+      attach+=' (''' + %trim(#$DBLQ(objects(x).name)) + ''')';
+    EndIf;
+  EndFor;
+
+  cmd='SNDEML TOADDR(';
 
   For i=1 To psEMLCNT;
-    If psEM(i)<>' ';
-      cmd+=' (' + %trim(psEM(i)) + ')';
+    If SpecialAddress(psEM(i))='*CURRENT';
+      cmd+=' *CURRENT';
+    ElseIf psEM(i)<>' ';
+      cmd+=' ''' + %trim(#$DBLQ(psEM(i))) + '''';
     EndIf;
   EndFor;
   cmd+=' )';
 
+  // SNDEML needs a subject: the pdf's name when none is passed
   If psSubject<>' ';
     cmd+=' SUBJECT(''' + %trim(#$DBLQ(psSubject))+''')';
+  Else;
+    cmd+=' SUBJECT(''' + %trim(#$DBLQ(objPath))+''')';
   EndIf;
 
   message='';
@@ -6926,31 +6966,26 @@ Dcl-Proc PROCEMAILPDF;
     EndFor;
   EndIf;
   If message<>'';
-    cmd+= ' MSG(''' + message +''' '+%trim(messageType)+')';
+    cmd+= ' MSG(''' + message +''')';
+  EndIf;
+  If bodyFile<>'';
+    cmd+= ' MSGSTMF(''' + #$DBLQ(bodyFile) + ''')';
+  EndIf;
+  If messageType='*TEXTHTML';
+    cmd+= ' MSGTYPE(*HTML)';
   EndIf;
 
-  // append created pdf file
-  cmd+=' OBJ( (''' + %trim(objPath) + ''' *ATTACHPDF )';
+  // the report as a pdf, then the objects to attach
+  cmd+=' SPLF((SQLCMDO1 * *LAST *PDF ''' + %trim(#$DBLQ(objPath)) + ''')) DLTSPLF(*YES)';
+  If attach<>'';
+    cmd+=' ATTACH(' + attach + ' )';
+  EndIf;
 
-  // append objects if passed
-  For x=1 To psObjects.count;
-    If %trim(objects(x).name)<>' ';
-      cmd+=' (''' + %trim(objects(x).name) + ''' ';
-      If objects(x).type<>' ';
-        cmd+=' ' + %trim(objects(x).type);
-      EndIf;
-      cmd+=' )';
-    EndIf;
-  EndFor;
-  // end objects
-  cmd+= ' )';
-
-  // append from address if it is populate
-  // If ACEMAIL<>' ';
-  //   cmd+=' FROM(''' + %trim(ACEMAIL) + ''')';
-  // EndIf;
-
-  #$Cmd(cmd:2);
+  Monitor;
+    #$Cmd(cmd:2);
+  On-Error;
+    EmailFailed();
+  EndMon;
 
   *INLR = *ON;
   Return;
@@ -7373,4 +7408,68 @@ Dcl-Proc PROCQRYDFN;
   Exec SQL Close qqmCursor2;
   Exec SQL Drop Alias QTEMP/temp;
 
+End-Proc;
+
+
+// The email could not be sent.  On a screen, show why.  In batch, end the SQL command
+// with that message as an escape to the program that called it (it was an RPG inquiry,
+// "The call to PROCEMAIL ended in error", which left the job waiting on a reply).
+Dcl-Proc EmailFailed;
+  // IBM's send program message API.  #$SNDMSG can't aim one entry above the control
+  // boundary (its *PRVPGM asks for two, which a batch job doesn't have: CPF24A3)
+  Dcl-Pr SendProgramMessage ExtPgm('QMHSNDPM');
+    messageId Char(7) Const;
+    messageFile Char(20) Const;
+    messageData Char(512) Const Options(*VarSize);
+    messageDataLength Int(10) Const;
+    messageType Char(10) Const;
+    stackEntry Char(10) Const;
+    stackCounter Int(10) Const;
+    messageKey Char(4);
+    errorCode Char(8);
+  End-Pr;
+  Dcl-S text Varchar(512);
+  Dcl-S key Char(4);
+  Dcl-S errorCode Char(8) Inz(*AllX'00');
+
+  If #$INTACT()='I';
+    #$DSPWIN(psdsExcDta);
+    Return;
+  EndIf;
+  text=%trim(psdsExcDta);
+  If text='';
+    text='SQL: the email was not sent; see the job log.';
+  EndIf;
+  // to the program that called SQLCMDD1 (one entry above its control boundary)
+  SendProgramMessage('CPF9898':'QCPFMSG   *LIBL':text:%len(text):'*ESCAPE':
+                     '*CTLBDY':1:key:errorCode);
+End-Proc;
+
+
+// Special values typed in an address field, in any case: *CURRENT or *USER (the signed-on
+// user's address, sent as SNDEML *CURRENT) comes back '*CURRENT'; *DFT and *PROMPT come back
+// upper case.  Anything else comes back as it was.  Ticket 4403.
+Dcl-Proc SpecialAddress;
+  Dcl-Pi *n Varchar(256);
+    address Varchar(256) Const;
+  End-Pi;
+  Dcl-S upper Varchar(256);
+
+  upper=%trim(#$UPIFY(address));
+  If upper='*CURRENT' or upper='*USER';
+    Return '*CURRENT';
+  ElseIf upper='*DFT' or upper='*PROMPT';
+    Return upper;
+  EndIf;
+  Return address;
+End-Proc;
+
+
+// YYYYMMDD -> MMDDYY, for a 6-digit screen field edited with EDTCDE(Y)
+Dcl-Proc MDY;
+  Dcl-Pi *n Zoned(6:0);
+    ymd Packed(8:0) Const;
+  End-Pi;
+
+  Return %rem(ymd:10000)*100 + %rem(%div(ymd:10000):100);
 End-Proc;

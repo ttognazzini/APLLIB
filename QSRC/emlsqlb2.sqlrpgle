@@ -1,7 +1,10 @@
 **free
-Ctl-Opt Option(*SrcStmt:*nounref) DftActGrp(*No) BndDir('APLLIB') Main(Main) ActGrp(*caller);
+Ctl-Opt Option(*SrcStmt:*nounref) DftActGrp(*No) BndDir('APLLIB/APLLIB') Main(Main) ActGrp(*caller);
 
 // Create a PC (Excel,CSV,XML) file from an SQL Statement
+//
+// 2026-12-17  QMHRCVPM named in QSYS and the binding directory as APLLIB/APLLIB, so SQL2XLS
+//             runs without APLLIB on the library list.
 
 // Uses command SQL2XLS, also called from the SQL command which should be the only one used going fo
 
@@ -32,7 +35,7 @@ Dcl-S title5 Char(80);
 /Copy QSRC,OUTFLEV1PR
 
 // Retreive message
-Dcl-Pr QMHRCVPM  EXTPGM('QMHRCVPM');
+Dcl-Pr QMHRCVPM  EXTPGM('QSYS/QMHRCVPM');
   MsgInfo        Char(8);
   MsgInfoLen     Int(10)    CONST;
   FormatName     Char(8)    CONST;
