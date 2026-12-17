@@ -24,6 +24,13 @@ well as a program master system and templating environment that makes writing
 interactive RPG programs a breeze. Documentation for this is in a separate 
 document.
 
+- **Email** - Commands that send email from the IBM i without RJS, SNDDST or
+KeyesMail. Programs send with SNDEML, which hands the email to the mail product
+the system uses (curl by default, through the SNDCURLEML module, which logs
+every email and can send it again). SPLTOPDF makes report PDFs that print at
+actual size. Each has its own document in
+[`APLLIB Documentation/`](APLLIB%20Documentation/), listed below.
+
 - **APLLIBGUI** - A browser-based front end for the APLLIB tools, starting
 with the dictionary system (segments, dictionaries, fields, enumerated
 values). It is a Vue single-page app served entirely by the IBM i: Apache
@@ -49,6 +56,64 @@ TODO
 ## Installing form Source
 
 TODO
+
+# Commands Must Run Without APLLIB on the Library List
+
+Every command in APLLIB must work when it is run as `APLLIB/<command>` from a job
+whose library list has no APLLIB. Job descriptions, job scheduler jobs and server
+jobs often don't have it: on WINCH400 none of the job descriptions do. A command
+that looks anything up through the library list fails in those jobs, sometimes
+quietly, and a test from an interactive or ODBC job that has APLLIB won't show it.
+
+**The command (CRTCMD)**
+- Name the program, help panel group, prompt override program and validity checker
+  with the library: `PGM(APLLIB/SNDEMLB1)`, `HLPPNLGRP(APLLIB/SNDEMLP1)`. Never `*LIBL`.
+- Name the message file `MSGF(QSYS/QCPFMSG)` unless the command has its own.
+- A value on the CMD statement in the source overrides CRTCMD (CPD079A), so a
+  `HLPPNLGRP` there must be qualified too.
+- Display files name their help the same way: `HLPPNLGRP(... APLLIB/xxxP1)`.
+
+**The program**
+- System APIs and programs from QSYS: `extpgm('QSYS/QUSRSPLA')`, `CALL QSYS/QCMDEXC`.
+- Message files with their library: `'QCPFMSG   QSYS'` for QMHSNDPM.
+- Its own programs, commands, files, data areas and binding directories with their
+  library. A program that may run from a copy in another library finds its own
+  library at run time (the program status data structure) and uses that, instead
+  of a hard-coded `APLLIB`. SNDCRLB1 and CRLLOGB1 point QTEMP aliases at the
+  tables in their own library.
+- Work objects in QTEMP. Never `ADDLIBLE APLLIB` to get around it.
+- Compile with a plain PDM option 14; anything the program needs goes in its
+  `Ctl-Opt` or `Exec SQL Set Option`, not on the compile command.
+
+**Prove it** with a batch job that has only QGPL and QTEMP:
+
+    SBMJOB CMD(APLLIB/MYCMD ...) JOB(NOLIBL) INLLIBL(QGPL QTEMP) CURLIB(*CRTDFT)
+           LOG(4 00 *SECLVL) LOGCLPGM(*YES)
+
+It must end normally. In the same setup an unqualified `CALL MYPGM1` must fail
+(CPD0170), which proves APLLIB really was missing. Then check that
+`DSPPGMREF PGM(APLLIB/MYPGM1)` shows no `*LIBL`, and that `QSYS2.COMMAND_INFO`
+shows APLLIB as the program's and help's library.
+
+Most of APLLIB's commands were changed to this in December 2026. The interactive
+screens (SQL, WRKFLE, CRLPRM, CRLLOG, the dictionary and program master screens)
+still find their programs through the library list; every interactive sign-on
+has APLLIB, and they are next.
+
+# Documentation
+
+The documents are Word files in [`APLLIB Documentation/`](APLLIB%20Documentation/),
+written from `Documentation Template.docx` to the rules in `Documentation Standards.docx`.
+
+| Document | What it covers |
+|---|---|
+| SNDCURLEML Email Module V1 | Sending email with curl: setting up a server, the settings (CRLPRM), the history with resend and forward (CRLLOG), the purge (CRLPURGE), troubleshooting |
+| SNDEML Send Email V1 | The command programs send email with, choosing the mail product (SNDEMLCFG), GETEML and VALEML |
+| SPLTOPDF Spooled File to PDF V1 | Report PDFs on real paper with margins |
+| MOVSPLF Move Spooled Files V1 | Moving spooled files between output queues (replaces TK/MOVESPLF) |
+| DUPSPLF Duplicate Spooled File V1 | Copying a spooled file (replaces TAATOOL/DUPSPLF) |
+| SQL Command Documentation | The SQL command |
+| APLLIB commands, Program Master System, User Role System and the others | The older tools |
 
 # Keeping the Repository Current
 
