@@ -8,6 +8,8 @@ Ctl-Opt ActGrp(*New);
 // https://www.ibm.com/support/pages/system/files/inline-files/i-db2-table-with-deleted-rows-pdf_2.pdf
 // I do not claim any credit for the logic, I just put it in an easy to use program
 // and made the results email as an ecel file.  -Tim Tognazzini
+//  2026-12-17 Emails with APLLIB/EMLSQL instead of the SQL command, so it no longer adds APLLIB to the
+//             library list
 // Dictionary Master List
 
 /Copy QSRC,BASFNCV1PR // prototypes for all #$ procedures
@@ -34,9 +36,6 @@ Dcl-Proc Main;
     fleNme char(10);
     fleMbr char(10);
   End-Ds;
-
-  // Add APLLIB to LIBL to use the SQL command, ignore errors
-  #$CMD('ADDLIBLE APLLIB *LAST':1);
 
   // * delete temp files in case they already exist
   Exec SQL Drop Index If Exists QTEMP.DSPFD_ATR_IX;
@@ -237,10 +236,9 @@ Dcl-Proc Main;
 
   // email the results as an excel file
   #$CMD('+
-  SQL FILE(''' + #$DBLQ(SQL1) +''') +
-      ACTION(*EMAIL) +
+  APLLIB/EMLSQL SQL(''' + #$DBLQ(SQL1) +''') +
       EMAIL(''' + %trim(EMAILTO) + ''') +
-      FILENAME(''Analyze Deleted Rows'') +
+      FILE(''Analyze Deleted Rows'') +
       TYPE(*XLS) +
       SHEET(''Directions'') +
       TITLE1(''Analyze Deleted Rows'') +

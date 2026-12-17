@@ -21,6 +21,7 @@
 // diagnostic message first).  In a CL program use MONMSG MSGID(CPF9898).
 //
 // 2026-12-11  New.  Ticket 4388.
+// 2026-12-17  QMHSNDPM and QCPFMSG named QSYS/: nothing is found through the library list.
 
 ctl-opt main(Main) dftactgrp(*no) actgrp(*new)
         option(*srcstmt : *nodebugio);
@@ -31,7 +32,7 @@ dcl-ds ApiError qualified;
   bytesAvailable int(10) inz(0);
 end-ds;
 
-dcl-pr SendProgramMessage extpgm('QMHSNDPM');
+dcl-pr SendProgramMessage extpgm('QSYS/QMHSNDPM');
   messageId char(7) const;
   messageFile char(20) const;
   messageData char(512) const;
@@ -281,6 +282,6 @@ dcl-proc SendMessage;
     messageId = 'CPF9898';
   endif;
   data = text;
-  SendProgramMessage(messageId : 'QCPFMSG   *LIBL' : data : %min(%len(text) : 512) :
+  SendProgramMessage(messageId : 'QCPFMSG   QSYS' : data : %min(%len(text) : 512) :
                      messageType : '*PGMBDY' : 1 : key : ApiError);
 end-proc;

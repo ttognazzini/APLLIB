@@ -2,6 +2,8 @@
 Ctl-Opt Option(*SrcStmt:*nounref) DftActGrp(*No) actgrp(*New) BndDir('APLLIB/APLLIB') Main(Main);
 
 // Build Tables of Objects and Libraries with Sizes
+//  2026-12-17 Emails with APLLIB/EMLSQL instead of the SQL command, so it no longer adds APLLIB to the
+//             library list; QSYS2.SYSSCHEMAS named with its library
 
 
 /Copy QSRC,BASFNCV1PR // prototypes for all #$ procedures
@@ -19,9 +21,6 @@ Dcl-Proc Main;
   End-Pi;
 
   Dcl-S sqlStm varchar(2000);
-
-  // Add APLLIB to LIBL to use the SQL command, ignore errors
-  #$CMD('ADDLIBLE APLLIB *LAST':1);
 
   // build table of all objects
   Exec SQL Drop Table APLLIB.LSTOBJOBJ;
@@ -50,17 +49,16 @@ Dcl-Proc Main;
       max("Last Used") "Last Used",
       date(creation_timestamp) "Created"
     From APLLIB/LSTOBJOBJ
-    Left Join sysSchemas on system_schema_name = "Library"
+    Left Join QSYS2.sysSchemas on system_schema_name = "Library"
     Group by "Library",coalesce(schema_text,''), creation_timestamp
     ) With Data;
 
 
   // Email the results as an Excel file
   #$cmd('+
-    SQL ''Select * From APLLIB/LSTOBJLIB Order by "Library"'' +
-        ACTION(*EMAIL) +
+    APLLIB/EMLSQL SQL(''Select * From APLLIB/LSTOBJLIB Order by "Library"'') +
         EMAIL(''' + %trim(emailTo) + ''') +
-        FILENAME(''Libraries and Objects With Sizes'') +
+        FILE(''Libraries and Objects With Sizes'') +
         TYPE(*XLS) +
         SHEET(Libraries) +
         TITLE1(''Libraries with Sizes'') +
