@@ -1,10 +1,11 @@
  /* CRTCMD CMD(APLLIB/EMLSQL)                                      +
-           PGM(*LIBL/EMLSQLB1)                                     +
+           PGM(APLLIB/EMLSQLB1)                                    +
            SRCFILE(APLLIB/QSRC)                                    +
            SRCMBR(EMLSQLM1)                                        +
            REPLACE(*YES)                                           */
+ /* 2026-12-17  Program and help named APLLIB/: runs without APLLIB on the library list */
              CMD        PROMPT('Email SQL as a File') TEXT(*CMDPMT) +
-                          HLPID(EMLSQL) HLPPNLGRP(EMLSQL)
+                          HLPID(EMLSQL) HLPPNLGRP(APLLIB/EMLSQLP1)
 
              PARM       KWD(SQL) TYPE(*CHAR) LEN(5000) MIN(1) +
                           PROMPT('SQL Statement')

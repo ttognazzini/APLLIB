@@ -1,5 +1,5 @@
 **Free
-Ctl-Opt Option(*SrcStmt:*nounref) DftActGrp(*No) BndDir('APLLIB') Main(Main);
+Ctl-Opt Option(*SrcStmt:*nounref) DftActGrp(*No) BndDir('APLLIB/APLLIB') Main(Main);
 
 // Create a JSON file from an SQL Statement
 // Called by EMLSQL (EMLSQLB1) and the SQL command for TYPE(*JSON)
@@ -13,6 +13,7 @@ Ctl-Opt Option(*SrcStmt:*nounref) DftActGrp(*No) BndDir('APLLIB') Main(Main);
 //               one query:   {"title_1": ..., "data": [{"COLUMN": value, ...}, ...]}
 //               more queries (ADDSQL): {"datasets": [ that object for each query ]}
 //             Ticket 4403.
+// 2026-12-17  Binding directory named APLLIB/APLLIB (APLLIB library-list work).
 
 Dcl-S rowAdded ind;
 Dcl-S multipleQueries ind;

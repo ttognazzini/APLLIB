@@ -30,6 +30,10 @@
    has been added to make it work for GumboMail or KeyesMail, but  +
    neither has been tested.                                        +
                                                                    +
+   2026-12-17  The call stack file is made with APLLIB/SQL2XLS. It was +
+   made with the SQL command, found through the library list, so  +
+   EMLERR now runs without APLLIB on the library list.            +
+                                                                   +
  *******************************************************************/
 Pgm (&emlTo1 &subject &message &psIncDmp &psEmlFrm &psEmlTo2 &psemlTo3)
 
@@ -95,10 +99,9 @@ Pgm (&emlTo1 &subject &message &psIncDmp &psEmlFrm &psEmlTo2 &psemlTo3)
          From Table (STACK_INFO(''' *cat &jobNbr *tcat '/' *cat &jobUsr +
                        *tcat '/' *cat &jobNme *tcat ''')) +
           Order by ORDINAL_POSITION')
-    SQL File(&sqlStm) +
-        ACTION(*IFSFILE) +
-        IFSFOLDER('/EMAIL/TMP') +
-        IFSFILE('Call_Stack.xlsx')
+    APLLIB/SQL2XLS SQL(&sqlStm) +
+                   FILE('/EMAIL/TMP/Call_Stack.xlsx') +
+                   TYPE(*XLS)
 
     /* Clean up some parameters */
     If (&emlTo2 *eq ' ' *and &emlTo3 *ne ' ') (do)

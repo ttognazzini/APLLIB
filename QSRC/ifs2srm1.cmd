@@ -5,7 +5,9 @@
 /*           SRCMBR(IFS2SRM1)                        */
 /*           REPLACE(*YES)                           */
 /*                                                   */
-CMD PROMPT('Copy Source Member from IFS') TEXT(*CMDPMT) HLPID(IFS2SRC) HLPPNLGRP(IFS2SRP1)
+/* 2026-12-17 Program and help named APLLIB/: runs without APLLIB on the library list */
+CMD PROMPT('Copy Source Member from IFS') TEXT(*CMDPMT) HLPID(IFS2SRC) +
+    HLPPNLGRP(APLLIB/IFS2SRP1)
 
 PARM IFSFILE TYPE(*CHAR) LEN(150) MIN(1) CHOICE('Full path to source file') +
              PROMPT('IFS file path') EXPR(*YES)

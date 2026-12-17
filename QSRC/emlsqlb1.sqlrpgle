@@ -1,5 +1,5 @@
 **free
-Ctl-Opt Option(*SrcStmt:*nounref) DftActGrp(*No) BndDir('APLLIB') actgrp(*new) Main(Main);
+Ctl-Opt Option(*SrcStmt:*nounref) DftActGrp(*No) BndDir('APLLIB/APLLIB') actgrp(*new) Main(Main);
 
 // Email the results of an sql table as an excel file
 
@@ -12,6 +12,8 @@ Ctl-Opt Option(*SrcStmt:*nounref) DftActGrp(*No) BndDir('APLLIB') actgrp(*new) M
 //             /ACOM/EMAIL/TMP), which is removed after the send.  RPTDSTID is gone:
 //             distribution lists are Microsoft 365 lists, sent to like any address.
 //             Ticket 4403.
+// 2026-12-17  Runs without APLLIB on the library list: EMLSQLB2, EMLSQLB3 and SNDEML are
+//             called from this program's own library.
 
 Dcl-Ds emailDs Template Qualified;
   Count int(5);
@@ -30,6 +32,38 @@ Dcl-S subjectOut Varchar(128);
 
 /Copy QSRC,BASFNCV1PR // prototypes for all #$ procedures
 /Copy QSRC,SQLCMDV1PR // Protypes and definitions for the SQL command
+
+// BuildPCFile and BuildJson in SQLCMDV1PR call EMLSQLB2/EMLSQLB3 through the library list;
+// these call them from this program's own library
+Dcl-S pcFileProgram Char(21);
+Dcl-S jsonProgram Char(21);
+Dcl-Pr BuildPCFileOwn ExtPgm(pcFileProgram);
+  SQLCmd Char(5000);
+  file Char(128);
+  fileType Char(5);
+  empty Char(4);
+  useText Char(4);
+  sheet Char(32);
+  title1 Char(80);
+  title2 Char(80);
+  title3 Char(80);
+  title4 Char(80);
+  title5 Char(80);
+  queries likeDs(queries) dim(300);
+End-Pr;
+Dcl-Pr BuildJsonOwn ExtPgm(jsonProgram);
+  SQLCmd Char(5000);
+  file Char(128);
+  empty Char(4);
+  readable Char(4);
+  useText Char(4);
+  title1 Char(80);
+  title2 Char(80);
+  title3 Char(80);
+  title4 Char(80);
+  title5 Char(80);
+  queries likeDs(queries) dim(300);
+End-Pr;
 
 Exec SQL Set Option Commit    = *none,
                     CloSQLCsr = *endactgrp,
@@ -119,11 +153,13 @@ Dcl-Proc Main;
   workDir=MakeWorkDir();
   file=workDir + '/' + %trim(fileName);
 
-  // Build file
+  // Build file, with EMLSQLB2/EMLSQLB3 from this program's own library
+  pcFileProgram=%trim(psdsPgmLib) + '/EMLSQLB2';
+  jsonProgram=%trim(psdsPgmLib) + '/EMLSQLB3';
   If fileType='*JSON';
-    BuildJson(SQLCmd:file:empty:readAble:useText:title1:title2:title3:title4:title5:queries);
+    BuildJsonOwn(SQLCmd:file:empty:readAble:useText:title1:title2:title3:title4:title5:queries);
   Else;
-    BuildPCFile(SQLCmd:file:fileType:empty:useText:
+    BuildPCFileOwn(SQLCmd:file:fileType:empty:useText:
                 tpSheet:title1:title2:title3:title4:title5:queries);
   EndIf;
 
@@ -146,8 +182,9 @@ Dcl-Proc Main;
   EndIf;
 
   // Build the email command.  SNDEML sends it with the email service set up by
-  // SNDEMLCFG, and ends with an escape message if it can't
-  cmd='SNDEML TOADDR(';
+  // SNDEMLCFG, and ends with an escape message if it can't.  SNDEML is the one in this
+  // program's own library.
+  cmd=%trim(psdsPgmLib) + '/SNDEML TOADDR(';
 
   // Add all passed email addresses, *CURRENT for the job user
   For i=1 To emails.count;

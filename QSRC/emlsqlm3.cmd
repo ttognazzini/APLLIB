@@ -1,10 +1,11 @@
  /* CRTCMD CMD(APLLIB/SQL2JSON)                                    +
-           PGM(*LIBL/EMLSQLB3)                                     +
+           PGM(APLLIB/EMLSQLB3)                                    +
            SRCFILE(APLLIB/QSRC)                                    +
            SRCMBR(EMLSQLM3)                                        +
            REPLACE(*YES)                                           */
+ /* 2026-12-17  Program and help named APLLIB/: runs without APLLIB on the library list */
              CMD        PROMPT('SQL to JSON') TEXT(*CMDPMT) +
-                          HLPID(SQL2JSON) HLPPNLGRP(EML2SQLP3)
+                          HLPID(SQL2JSON) HLPPNLGRP(APLLIB/EMLSQLP3)
 
              PARM       KWD(SQL) TYPE(*CHAR) LEN(5000) MIN(1) +
                           PROMPT('SQL Statement')

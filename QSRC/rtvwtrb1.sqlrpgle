@@ -1,7 +1,8 @@
 **FREE
-Ctl-Opt Option(*SrcStmt) DftActGrp(*No) ActGrp(*New) BndDir('APLLIB') Main(Main);
+Ctl-Opt Option(*SrcStmt) DftActGrp(*No) ActGrp(*New) BndDir('APLLIB/APLLIB') Main(Main);
 
 // Return the status of a wtr
+// 2026-12-17 QSYS/QSPRWTRI and BndDir APLLIB/APLLIB: runs without APLLIB on the library list
 
 // API error data structure:
 Dcl-Ds ERRC0100 qualified;
@@ -72,7 +73,7 @@ Dcl-Ds WTRI0100 qualified;
 End-Ds;
 
 // Retrieve writer information:
-Dcl-Pr RtvWtrInf extpgm( 'QSPRWTRI' );
+Dcl-Pr RtvWtrInf extpgm( 'QSYS/QSPRWTRI' );
   *n char(65535) options( *varsize ); // RcvVar
   *n int(10) const; // RcvVarLen
   *n char(8) const; // FmtNam

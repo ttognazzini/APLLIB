@@ -5,7 +5,9 @@
 /*        SRCMBR(RTVIFSM1)                                              +
 /*        REPLACE(*YES)                                                 */
 
-CMD PROMPT('Retrieve IFS File Attributes') TEXT(*CMDPMT) HLPID(RTVIFSA) HLPPNLGRP(RTVIFSP1) +
+/* 2026-12-17 Program and help named APLLIB/: runs without APLLIB on the library list */
+CMD PROMPT('Retrieve IFS File Attributes') TEXT(*CMDPMT) HLPID(RTVIFSA) +
+           HLPPNLGRP(APLLIB/RTVIFSP1) +
            ALLOW(*IPGM *BPGM *IREXX *BREXX)
     PARM IFSFILE  TYPE(*CHAR) LEN(100) MIN(1)        PROMPT('IFS File (Case SENSITIVE)') +
                   EXPR(*YES)  CASE(*MIXED)
@@ -27,4 +29,3 @@ CMD PROMPT('Retrieve IFS File Attributes') TEXT(*CMDPMT) HLPID(RTVIFSA) HLPPNLGR
     PARM OBJTYPE  TYPE(*CHAR) LEN(12)   RTNVAL(*YES) PROMPT('AS400 Object Type . . . . (12)')
     PARM CODEPAGE TYPE(*DEC)  LEN(10 0) RTNVAL(*YES) PROMPT('Data Code Page. . . . . (10 0)')
     PARM TEXT     TYPE(*CHAR) LEN(50)   RTNVAL(*YES) PROMPT('Text. . . . . . . . . . . (50)')
-
