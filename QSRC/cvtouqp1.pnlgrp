@@ -1,0 +1,55 @@
+:PNLGRP.
+.*---------------------------------------------------------------------
+.* CVTOUQP1 - Help for command CVTOUTQ (Convert Output Queue to File)
+.* 2026-12-17  First version.  Ticket 4477.
+.*---------------------------------------------------------------------
+:HELP   NAME=CVTOUTQ.Convert Output Queue to File - Help
+:P.The Convert Output Queue to File (CVTOUTQ) command writes one record
+for each spooled file on an output queue into a database file: its
+name, job, number, status, user data, form type, pages, copies, dates,
+page size and the other attributes WRKSPLFA shows.
+:P.The file has record format SPLREC, the same as model file CVTOUTQP
+in APLLIB (field names start with SP: SPFILE, SPJNAM, SPUSER, SPJNBR,
+SPFNB2, SPUDTA, SPDAT ...).  An existing file is cleared first.  A file
+that does not exist is created with the format of CVTOUTQP.
+:P.The command ends with completion message CPF9897, or escape message
+CPF9898 when the output queue is not found, the file cannot be made or
+written, or the queue has no spooled files (the file is then empty).
+In a CL program use MONMSG MSGID(CPF9898).
+:P.SPFNBR holds only the last 4 digits of the spooled file number; use
+SPFNB2 (6 digits).
+:P.This command replaces TAATOOL/CVTOUTQ from the TAA Productivity
+Tools.  The keywords are the same.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='CVTOUTQ/OUTQ'.Output queue (OUTQ) - Help
+:XH3.Output queue (OUTQ)
+:P.The output queue to convert.  Its library is *LIBL (the first
+library in the library list that has the queue), *CURLIB or a library
+name.
+:P.This is a required parameter.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='CVTOUTQ/OUTLIB'.Outfile library (OUTLIB) - Help
+:XH3.Outfile library (OUTLIB)
+:P.The library of the file the records are written to.
+:PARML.
+:PT.:PK def.QTEMP:EPK.
+:PD.The job's temporary library.
+:PT.:PV.library-name:EPV.
+:PD.This library.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='CVTOUTQ/OUTFILE'.Outfile (OUTFILE) - Help
+:XH3.Outfile (OUTFILE)
+:P.The file the records are written to.  If it exists it must have
+record format SPLREC with the fields of CVTOUTQP.
+:PARML.
+:PT.:PK def.OUTQP:EPK.
+:PD.File OUTQP.
+:PT.:PV.file-name:EPV.
+:PD.This file.
+:EPARML.
+:EHELP.
+:EPNLGRP.

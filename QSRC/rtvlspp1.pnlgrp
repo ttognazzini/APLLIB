@@ -1,0 +1,52 @@
+:PNLGRP.
+.*---------------------------------------------------------------------
+.* RTVLSPP1 - Help for command RTVLSTSPLF (Retrieve Last Spooled File)
+.* 2026-12-18  First version.  Ticket 4477.
+.*---------------------------------------------------------------------
+:HELP   NAME=RTVLSTSPLF.Retrieve Last Spooled File - Help
+:P.The Retrieve Last Spooled File (RTVLSTSPLF) command returns the
+identity of the spooled file that this job created last: the job that
+owns it, its number and its name.  It can be used only in a CL program.
+:P.It uses the IBM API QSPRILSP (Retrieve Identity of Last Spooled File
+Created).  It does not look for the highest spooled file number.
+:P.The job returned is the job that owns the spooled file.  A file
+printed with SPLFOWN(*CURUSRPRF), for example from a server job, is
+owned by the user's QPRTJOB, so use the JOB, USER and JOBNBR returned
+here with CHGSPLFA, DUPSPLF or HLDSPLF, not the current job's name.
+:P.When the job has not created a spooled file yet, escape message
+CPF333A is sent and the variables are not changed.  In a CL program use
+MONMSG MSGID(CPF333A).
+:P.This command replaces TAATOOL/RTVLSTSPLF from the TAA Productivity
+Tools.  The keywords are the same; FILE is new.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='RTVLSTSPLF/JOB'.CL var for JOB (JOB) - Help
+:XH3.CL var for JOB (JOB)
+:P.A CL variable, *CHAR 10, that receives the name of the job that owns
+the spooled file.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='RTVLSTSPLF/USER'.CL var for USER (USER) - Help
+:XH3.CL var for USER (USER)
+:P.A CL variable, *CHAR 10, that receives the user of the job that owns
+the spooled file.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='RTVLSTSPLF/JOBNBR'.CL var for JOBNBR (JOBNBR) - Help
+:XH3.CL var for JOBNBR (JOBNBR)
+:P.A CL variable, *CHAR 6, that receives the number of the job that owns
+the spooled file.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='RTVLSTSPLF/SPLFNBR'.CL var for SPLFNBR (SPLFNBR) - Help
+:XH3.CL var for SPLFNBR (SPLFNBR)
+:P.A CL variable, *CHAR 6, that receives the spooled file number with
+leading zeros, for example 000012.  It can be used as SPLNBR on
+CHGSPLFA and the other spooled file commands.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='RTVLSTSPLF/FILE'.CL var for FILE (FILE) - Help
+:XH3.CL var for FILE (FILE)
+:P.A CL variable, *CHAR 10, that receives the name of the spooled file.
+:EHELP.
+:EPNLGRP.

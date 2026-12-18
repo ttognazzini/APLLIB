@@ -17,6 +17,9 @@ Ctl-Opt Option(*SrcStmt) srtseq(*langidshr) DftActGrp(*No) BndDir('APLLIB') actg
 // 2026-12-11  The list's Entry Date column shows MM/DD/YY (it showed YY/MM/DD).
 // 2026-12-14  SQL fetches the field list (F12) and object list (F20) into work fields:
 //             WINCH400's SQL precompiler can't see those subfile fields.  Ticket 4403.
+// 2026-12-18  In batch, *PRINT, *EMAIL, *OUTFILE and *IFSFILE end quietly when done.  They used
+//             to fall through to the batch check and end every good run with "Error - this
+//             option cannot be run in batch" (CPF9897 in the caller's job log).
 
 Dcl-F SQLCMDF1 workstn sfile(F1S:RRNF1) sfile(F2S:RRNF2) sfile(F4S:RRNF4)
 sfile(F5S:RRNF5) sfile(F10S:RRNF10) sfile(F11S:RRNF11) sfile(F12S:RRNF12)
@@ -308,6 +311,13 @@ ElseIf psActn='*IFSFILE' and psIfsT='*PDF';
 
 ElseIf psActn='*IFSFILE' and psIfsT='*JSON';
   PROCIFSJSON();
+EndIf;
+
+// a batch option has run: in batch the command is finished
+If #$INTACT()<>'I' and (psActn='*PRINT' or psActn='*EMAIL' or
+                        psActn='*OUTFILE' or psActn='*IFSFILE');
+  *INLR = *ON;
+  Return;
 EndIf;
 
 // if this is a batch job send an error if a prompted option is

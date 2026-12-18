@@ -2,6 +2,10 @@
 Ctl-Opt indent('| ') debug Option(*SrcStmt:*NoDebugIO:*NoShowCpy:*nounref) nomain;
 
 // Create a PC file
+//
+// 2026-12-18  #$CloseOut no longer runs DUPAUT.  APLLIB never had a DUPAUT command: the only one
+//             found was TAATOOL's (library objects only), which failed on every IFS path
+//             ("AUTHORITIES NOT DUPLICATED" in the job log).  The parameter is still accepted.
 
 // To Create this serice program:
 //
@@ -798,18 +802,8 @@ End-Proc;
 //                Example: \CSS\Output.csv
 Dcl-Proc #$CloseOut export;
   Dcl-Pi #$CloseOut;
-    PsDupAut Char(1) const options(*nopass);
+    PsDupAut Char(1) const options(*nopass);  // accepted, not used (see 2026-12-18 above)
   End-Pi;
-  Dcl-S DupAut Char(1) Inz('Y');
-  Dcl-S Cmd Char(512);
-
-  If %parms>=1;
-    DupAut = PsDupAut;
-  EndIf;
-
-  If DupAut<>'N';
-    DupAut = 'Y';
-  EndIf;
 
   If (type='CSV');
     #$CloseCSV();
@@ -821,17 +815,6 @@ Dcl-Proc #$CloseOut export;
 
   If (type='XLS');
     #$XLSXClose();
-  EndIf;
-
-  // if the option to duplciate the parent folders permissions
-  // is selected, do that here
-  If DupAut='Y';
-    Cmd='DUPAUT ''' + %trim(#$OutFPath) + '''';
-    Monitor;
-      #$Cmd(Cmd:2);
-    On-Error;
-      #$SndMsg('AUTHORITIES NOT DUPLICATED');
-    EndMon;
   EndIf;
 
 End-Proc;
