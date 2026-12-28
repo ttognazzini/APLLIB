@@ -1,10 +1,7 @@
      A* CVTOUTQP - Model outfile for command APLLIB/CVTOUTQ.
      A*            One record per spooled file on the output queue.
-     A* Same record format (SPLREC, same fields) as the file TAATOOL/CVTOUTQ
-     A* wrote before 2014, so MRPS38S/OUTQP, FINVSPLDTA and FPOREPRINT keep
-     A* their format.  The program makes a missing OUTFILE from this file
-     A* (CPYF CRTFILE(*YES)), so it must stay empty, SIZE(*NOMAX), *PUBLIC *USE.
-     A* 2026-12-17  First version.  Ticket 4477.
+     A* The program makes a missing OUTFILE from this file (CPYF
+     A* CRTFILE(*YES)), so it must stay empty, SIZE(*NOMAX), *PUBLIC *USE.
      A          R SPLREC                    TEXT('Spooled file entry - CVTOUTQ')
      A            SPSYS          8A         TEXT('System that created outfile')
      A                                      COLHDG('System that' 'created' +

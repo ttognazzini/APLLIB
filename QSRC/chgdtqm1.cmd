@@ -2,16 +2,17 @@
 /*                                                                   */
 /*  Compile options:                                                 */
 /*                                                                   */
-/*    CRTCMD CMD(APLLIB/CHGDTAQ)                                     */
-/*           PGM(APLLIB/CHGDTQB1)                                    */
-/*           SRCFILE(APLLIB/QSRC)                                    */
-/*           SRCMBR(CHGDTQM1)                                        */
-/*           REPLACE(*YES)                                           */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/CHGDTAQ) PGM(APLLIB/CHGDTQB1)                  */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(CHGDTQM1)                      */
+/*          VLDCKR(APLLIB/CHGDTQB3) PMTOVRPGM(APLLIB/CHGDTQB2)         */
+/*          HLPPNLGRP(APLLIB/CHGDTQP1) HLPID(CHGDTAQ)                  */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
 /*                                                                   */
 /*-------------------------------------------------------------------*/
              CMD        PROMPT('Change Data Queue') TEXT(*CMDPMT) +
-                          VLDCKR(CHGMSDB3) PMTOVRPGM(CHGMSDB2) +
-                          HLPID(*CMD) HLPPNLGRP(CHGMSDP1)
+                          VLDCKR(APLLIB/CHGDTQB3) PMTOVRPGM(APLLIB/CHGDTQB2) +
+                          HLPID(*CMD) HLPPNLGRP(APLLIB/CHGDTQP1)
 
 
              Parm       DTAQ        Q0001                  +
@@ -46,4 +47,3 @@ Q0001:       Qual                   *Name        10        +
                         SpcVal(( *LIBL ) ( *CURLIB ))      +
                         Expr( *YES )                       +
                         Prompt( 'Library' )
-

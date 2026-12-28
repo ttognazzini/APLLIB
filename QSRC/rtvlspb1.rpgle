@@ -18,15 +18,10 @@
 // Any other API error is sent the same way.  In a CL program
 // MONMSG MSGID(CPF333A), or CPF0000.
 //
-// Replaces TAATOOL/RTVLSTSPLF (TAA Productivity Tools), which called
-// QSPRILSP too.  The keywords the callers use are the same.
-//
 // Runs without APLLIB in the library list when called as
 // APLLIB/RTVLSTSPLF: the command names APLLIB/RTVLSPB1 and APLLIB/RTVLSPP1,
 // and every system program and the message file are named with QSYS/.
 // Keep it that way: nothing found through the library list.
-//
-// 2026-12-18  First version.  Ticket 4477.
 
 ctl-opt main(Main) dftactgrp(*no) actgrp(*new)
         option(*srcstmt : *nodebugio);

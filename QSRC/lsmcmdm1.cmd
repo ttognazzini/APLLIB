@@ -1,8 +1,7 @@
-/*  CRTCMD CMD(APLLIB/LSM)                                      */
-/*         PGM(*LIBL/LSMCMDC1)                                  */
-/*         SRCFILE(APLLIB/QSRC)                                 */
-/*         SRCMBR(LSMCMDM1)                                     */
-/*         REPLACE(*YES)                                        */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/LSM) PGM(APLLIB/LSMCMDC1) SRCFILE(APLLIB/QSRC) */
+/*          SRCMBR(LSMCMDM1) HLPPNLGRP(APLLIB/LSMCMDP1) HLPID(LSM)     */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
              CMD        PROMPT('Write Levels on a Source Mbr') TEXT(*CMDPMT) +
                           HLPID(LSM) HLPPNLGRP(APLLIB/LSMCMDP1)
              PARM       KWD(SRCMBR) TYPE(*NAME) LEN(10) MIN(1) +

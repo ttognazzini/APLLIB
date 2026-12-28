@@ -3,11 +3,11 @@
 /* FUNCTION: ANALYSE SOURCE FILES                                    */
 /*           CPP = ANLSRCC1                                          */
 /*           VCP = ANLSRCC5                                          */
-/* CREATE  : CRTCMD CMD(APLLIB/ANLSRCF)                              */
-/*                  PGM(APLLIB/ANLSRCC1)                             */
-/*                  SRCFILE(APLLIB/QSRC)                             */
-/*                  SRCMBR(ANLSRCM1)                                 */
-/*                  REPLACE(*YES)                                    */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/ANLSRCF) PGM(APLLIB/ANLSRCC1)                  */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(ANLSRCM1)                      */
+/*          VLDCKR(APLLIB/ANLSRCC5) HLPPNLGRP(APLLIB/ANLSRCP1)         */
+/*          HLPID(ANLSRCF) MSGF(QSYS/QCPFMSG) REPLACE(*YES)            */
 /* Author  : Werner Noll                                             */
 /* Remarks : This is free software.                                  */
 /*           You can redistribute it and/or modify it.               */

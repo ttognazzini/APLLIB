@@ -1,8 +1,8 @@
-   /*   CRTCMD CMD(APLLIB/GETDTE)                        +
-               PGM(APLLIB/GETDTEC1)                      +
-               SRCFILE(APLLIB/QSRC)                      +
-               SRCMBR(GETDTEM1)                          +
-               REPLACE(*YES)                             */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/GETDTE) PGM(APLLIB/GETDTEC1)                   */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(GETDTEM1)                      */
+/*          HLPPNLGRP(APLLIB/GETDTEP1) HLPID(GETDATE)                  */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
  /* 2026-12-17  Program and help named APLLIB/: runs without APLLIB on the library list */
              CMD        PROMPT('Get Current Date (YYYYMMDD)') +
                           MAXPOS(1) ALLOW(*IPGM *BPGM *IREXX +

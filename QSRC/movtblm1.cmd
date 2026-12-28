@@ -1,8 +1,8 @@
-/*  CRTCMD CMD(APLLIB/MOVTBL)                     */
-/*         PGM(APLLIB/MOVTBLC1)                   */
-/*         SRCFILE(APLLIB/QSRC)                   */
-/*         SRCMBR(MOVTBLM1)                       */
-/*         REPLACE(*YES)                          */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/MOVTBL) PGM(APLLIB/MOVTBLC1)                   */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(MOVTBLM1)                      */
+/*          HLPPNLGRP(APLLIB/MOVTBLP1) HLPID(MOVTBL)                   */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
 /*                                                */
              CMD        PROMPT('Move File to Tableau Database') +
                           TEXT(*CMDPMT) MAXPOS(2) HLPID(*CMD) +
@@ -18,4 +18,3 @@
              PARM       KWD(NEWTBLNME) TYPE(*CHAR) LEN(128) +
                           CHOICE('Name, *TABLE') PROMPT('New Table Name') +
                           DFT(*TABLE)
-

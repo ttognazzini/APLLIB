@@ -3,22 +3,17 @@
 //             The program behind command APLLIB/CVTOUTQ.
 //
 // Writes one record per spooled file on the output queue into OUTFILE in
-// OUTLIB, record format SPLREC of the model file CVTOUTQP (the format
-// TAATOOL/CVTOUTQ wrote before 2014, which MRPS38S/OUTQP, FINVSPLDTA and
-// FPOREPRINT still have).  When OUTFILE doesn't exist it is created from
-// CVTOUTQP in this program's own library (CPYF CRTFILE(*YES)); when it
-// does, it is cleared first.
+// OUTLIB, record format SPLREC of the model file CVTOUTQP.  When OUTFILE
+// doesn't exist it is created from CVTOUTQP in this program's own
+// library (CPYF CRTFILE(*YES)); when it does, it is cleared first.
 //
 // Lists the queue with QUSLSPL (format SPLF0100) and reads each spooled
 // file's attributes with QUSRSPLA (format SPLA0200).  A spooled file that
 // is deleted between the two is skipped.
 //
-// Replaces TAATOOL/CVTOUTQ (TAA Productivity Tools, a paid product we no
-// longer want to depend on).  The keywords the callers use are the same.
-//
 // Ends with completion message CPF9897, or escape message CPF9898 when the
 // output queue is not found, the outfile can't be made or written, or the
-// queue has no spooled files (as TAA did; the outfile is then empty).
+// queue has no spooled files (the outfile is then empty).
 // In a CL program use MONMSG MSGID(CPF9898).
 //
 // Runs without APLLIB in the library list when called as APLLIB/CVTOUTQ:
@@ -26,8 +21,6 @@
 // program and the message file are named with QSYS/, the model file is
 // taken from this program's own library, and the user space is in QTEMP.
 // Keep it that way: nothing found through the library list.
-//
-// 2026-12-17  First version.  Ticket 4477.
 
 ctl-opt main(Main) dftactgrp(*no) actgrp(*new)
         option(*srcstmt : *nodebugio);

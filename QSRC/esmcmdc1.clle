@@ -6,7 +6,7 @@ Pgm Parm(&srcMbr &srcFle &srcLib)
   DCL &SRCLIB   *CHAR LEN(10)
 
   /* If a library or file is not passed try to find them */
-  Call FSMCMDC1 (&SRCMBR &SRCFLE &SRCLIB)
+  Call APLLIB/FSMCMDC1 (&SRCMBR &SRCFLE &SRCLIB)
 
   RmvMsg Clear(*ALL)
   MonMsg CPF0000

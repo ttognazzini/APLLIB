@@ -1,6 +1,7 @@
-   /*   CRTCMD   CMD(APLLIB/MSM)                       +
-                 PGM(APLLIB/MSMCMDC1)                  +
-                 REPLACE(*YES)                         */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/MSM) PGM(APLLIB/MSMCMDC1) SRCFILE(APLLIB/QSRC) */
+/*          SRCMBR(MSMCMDM1) HLPPNLGRP(APLLIB/MSMCMDP1) HLPID(MSM)     */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
              CMD        PROMPT('Move Source Member') TEXT(*CMDPMT) +
                           HLPID(MSM) HLPPNLGRP(APLLIB/MSMCMDP1)
              PARM       KWD(SRCMBR) TYPE(*NAME) LEN(10) MIN(1) +

@@ -1,8 +1,8 @@
-   /*   CRTCMD   CMD(APLLIB/GETEML)                          +
-                 PGM(APLLIB/GETEMLB1)                        +
-                 SRCFILE(APLLIB/QSRC)                        +
-                 SRCMBR(GETEMLM1) MSGF(QSYS/QCPFMSG)         +
-                 REPLACE(*YES)                               */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/GETEML) PGM(APLLIB/GETEMLB1)                   */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(GETEMLM1)                      */
+/*          HLPPNLGRP(APLLIB/GETEMLP1) HLPID(GETEML)                   */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
    /*   12/16/2026 Program and help named in APLLIB: runs with   */
    /*   APLLIB off the library list. Search index GETEML taken   */
    /*   out: there is no such object.                            */

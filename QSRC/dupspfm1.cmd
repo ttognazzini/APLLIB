@@ -6,19 +6,14 @@
 /* name, output queue, form type, number of copies or user data.  The     */
 /* copy belongs to the job that runs the command.                         */
 /*                                                                        */
-/* Replaces TAATOOL/DUPSPLF (TAA Productivity Tools).  The keywords the   */
-/* callers use are the same, so a caller changes only the command name.   */
-/*                                                                        */
 /* CRTPNLGRP PNLGRP(APLLIB/DUPSPFP1) SRCFILE(APLLIB/QSRC) SRCMBR(DUPSPFP1)*/
-/* CRTCMD CMD(APLLIB/DUPSPLF) PGM(APLLIB/DUPSPFB1)                        */
-/*        SRCFILE(APLLIB/QSRC) SRCMBR(DUPSPFM1)                           */
-/*        HLPPNLGRP(APLLIB/DUPSPFP1) HLPID(DUPSPLF)                       */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/DUPSPLF) PGM(APLLIB/DUPSPFB1)                  */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(DUPSPFM1)                      */
+/*          HLPPNLGRP(APLLIB/DUPSPFP1) HLPID(DUPSPLF)                  */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
 /* The program and help are named with their library, so the command      */
 /* works in jobs without APLLIB in the library list, such as Robot jobs.  */
-/*                                                                        */
-/* 2026-02-12  First version (output queue and user data only).           */
-/* 2026-12-15  Rewritten: NEWSPLF, FORMTYPE, COPIES; errors are reported. */
-/*             Ticket 4477.                                               */
 
              CMD        PROMPT('Duplicate Spooled File')
 

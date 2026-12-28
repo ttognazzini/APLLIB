@@ -1,11 +1,11 @@
  /*===============================================================*/
  /* TO COMPILE:                                                   */
  /*                                                               */
- /*           CRTCMD CMD(APLLIB/SYNCTEXT)                         */
- /*                  PGM(APLLIB/SYNTLBB1)                         */
- /*                  SRCFILE(APLLIB/QSRC)                         */
- /*                  SRCMBR(SYNTLBM1)                             */
- /*                  REPLACE(*YES)                                */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/SYNCTEST) PGM(APLLIB/SYNTLBB1)                 */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(SYNTLBM1)                      */
+/*          HLPPNLGRP(APLLIB/SYNTLBP1) HLPID(SYNCTEST)                 */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
  /*                                                               */
  /*===============================================================*/
              CMD        PROMPT('Sync Test Library') TEXT(*CMDPMT) +
@@ -25,4 +25,3 @@
              PARM       KWD(EMAILTO) TYPE(*CHAR) LEN(50) +
                           MIN(1) CHOICE('Email Address') +
                           PROMPT('Email To')
-

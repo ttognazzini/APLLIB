@@ -1,9 +1,9 @@
 /* TO CREATE COMMAND USE THE FOLLOWING COMMAND:                           +
-/* CRTCMD CMD(APLLIB/RTVIFSA)                                           +
-/*        PGM(APLLIB/RTVIFSC1)                                          +
-/*        SRCFILE(APLLIB/QSRC)                                          +
-/*        SRCMBR(RTVIFSM1)                                              +
-/*        REPLACE(*YES)                                                 */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/RTVIFSA) PGM(APLLIB/RTVIFSC1)                  */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(RTVIFSM1)                      */
+/*          HLPPNLGRP(APLLIB/RTVIFSP1) HLPID(RTVIFSA)                  */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
 
 /* 2026-12-17 Program and help named APLLIB/: runs without APLLIB on the library list */
 CMD PROMPT('Retrieve IFS File Attributes') TEXT(*CMDPMT) HLPID(RTVIFSA) +

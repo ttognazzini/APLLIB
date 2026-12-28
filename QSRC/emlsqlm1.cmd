@@ -1,8 +1,8 @@
- /* CRTCMD CMD(APLLIB/EMLSQL)                                      +
-           PGM(APLLIB/EMLSQLB1)                                    +
-           SRCFILE(APLLIB/QSRC)                                    +
-           SRCMBR(EMLSQLM1)                                        +
-           REPLACE(*YES)                                           */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/EMLSQL) PGM(APLLIB/EMLSQLB1)                   */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(EMLSQLM1)                      */
+/*          HLPPNLGRP(APLLIB/EMLSQLP1) HLPID(EMLSQL)                   */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
  /* 2026-12-17  Program and help named APLLIB/: runs without APLLIB on the library list */
              CMD        PROMPT('Email SQL as a File') TEXT(*CMDPMT) +
                           HLPID(EMLSQL) HLPPNLGRP(APLLIB/EMLSQLP1)

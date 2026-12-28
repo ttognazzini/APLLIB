@@ -1,8 +1,7 @@
-/*   CRTCMD CMD(APLLIB/OTODFT)    +
-            PGM(APLLIB/OTODFTB1)  +
-            SRCFILE(APLLIB/QSRC)  +
-            SRCMBR(OTODFTM1)      +
-            REPLACE(*YES)         */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/OTODFT) PGM(APLLIB/OTODFTB1)                   */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(OTODFTM1) MSGF(QSYS/QCPFMSG)   */
+/*          REPLACE(*YES)                                              */
 CMD  PROMPT('Get Default Output Options') ALLOW(*IPGM *BPGM)
 
 PARM OTO     *CHAR 4096              PROMPT('VAR FOR OUTPUT STRING') RTNVAL(*YES)

@@ -1,11 +1,10 @@
  /*===============================================================*/
  /* TO COMPILE:                                                   */
  /*                                                               */
- /*   CRTCMD CMD(APLLIB/DSPDTAQ)                                  */
- /*          PGM(APLLIB/DSPDTQD1)                                 */
- /*          SRCFILE(APLLIB/QSRC)                                 */
- /*          SRCMBR(DSPDTQM1)                                     */
- /*          REPLACE(*YES)                                        */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/DSPDTAQ) PGM(APLLIB/DSPDTQD1)                  */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(DSPDTQM1) MSGF(QSYS/QCPFMSG)   */
+/*          REPLACE(*YES)                                              */
  /*                                                               */
  /*===============================================================*/
  DSPDTAQ:    CMD        PROMPT('Display Data Queue')

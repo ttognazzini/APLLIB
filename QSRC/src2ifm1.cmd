@@ -1,9 +1,9 @@
 /*                                               */
-/*  CRTCMD CMD(APLLIB/SRC2IFS)                   */
-/*         PGM(APLLIB/SRC2IFC1)                  */
-/*         SRCFILE(APLLIB/QSRC)                  */
-/*         SRCMBR(SRC2IFM1)                      */
-/*         REPLACE(*YES)                         */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/SRC2IFS) PGM(APLLIB/SRC2IFC1)                  */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(SRC2IFM1)                      */
+/*          HLPPNLGRP(APLLIB/SRC2IFP1) HLPID(SRC2IFS)                  */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
 /*                                                 */
 /* 2026-12-17 Program and help named APLLIB/: runs without APLLIB on the library list */
 CMD PROMPT('Source Member to IFS File') TEXT(*CMDPMT) HLPID(SRC2IFS) +

@@ -1,7 +1,6 @@
 :PNLGRP.
 .*---------------------------------------------------------------------
 .* RTVLSPP1 - Help for command RTVLSTSPLF (Retrieve Last Spooled File)
-.* 2026-12-18  First version.  Ticket 4477.
 .*---------------------------------------------------------------------
 :HELP   NAME=RTVLSTSPLF.Retrieve Last Spooled File - Help
 :P.The Retrieve Last Spooled File (RTVLSTSPLF) command returns the
@@ -16,8 +15,6 @@ here with CHGSPLFA, DUPSPLF or HLDSPLF, not the current job's name.
 :P.When the job has not created a spooled file yet, escape message
 CPF333A is sent and the variables are not changed.  In a CL program use
 MONMSG MSGID(CPF333A).
-:P.This command replaces TAATOOL/RTVLSTSPLF from the TAA Productivity
-Tools.  The keywords are the same; FILE is new.
 :EHELP.
 .*---------------------------------------------------------------------
 :HELP NAME='RTVLSTSPLF/JOB'.CL var for JOB (JOB) - Help

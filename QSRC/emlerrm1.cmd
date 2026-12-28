@@ -1,8 +1,8 @@
-   /*   CRTCMD CMD(APLLIB/EMLERR)                    +
-               PGM(APLLIB/EMLERRC1)                  +
-               SRCFILE(APLLIB/QSRC)                  +
-               SRCMBR(EMLERRM1)                      +
-               REPLACE(*YES)                         */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/EMLERR) PGM(APLLIB/EMLERRC1)                   */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(EMLERRM1)                      */
+/*          HLPPNLGRP(APLLIB/EMLERRP1) HLPID(EMLERR)                   */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
              CMD        PROMPT('Email Error W/JobLog') TEXT(*CMDPMT) +
                           HLPID(EMLERR) HLPPNLGRP(APLLIB/EMLERRP1)
              PARM       KWD(EMLTO) TYPE(*CHAR) LEN(50) MIN(1) +

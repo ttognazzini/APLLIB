@@ -14,7 +14,7 @@ PGM        PARM(&SRCMBR &SRCFLE &SRCLIB &OPTION)
   Dcl &type     *CHAR  len(10)
 
   /* If a library or file is not passed try to find them */
-  Call FSMCMDC1 (&srcMbr &srcFle &srcLib)
+  Call APLLIB/FSMCMDC1 (&srcMbr &srcFle &srcLib)
 
   /* If source member is not found give error and leave */
   ChkObj obj(&srclib/&srcfle) objType(*FILE) mbr(&SRCMBR)
@@ -48,7 +48,7 @@ PGM        PARM(&SRCMBR &SRCFLE &SRCLIB &OPTION)
   MonMsg CPF0000
 
   OvrDbf file(QRPGSRC) toFile(&srcLib/&srcFle) mbr(&srcMbr)
-  Call   LSMCMDB1 (&option)
+  Call   APLLIB/LSMCMDB1 (&option)
   DltOvr file(*ALL)
 
 EndPgm

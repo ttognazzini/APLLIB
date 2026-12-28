@@ -1,5 +1,6 @@
-/* CRTCMD CMD(APLLIB/ESM) PGM(*LIBL/ESMCCMC1)                    */
-/*        SRCFILE(APLLIB/QSRC) SRCMBR(ESMCCMM1) REPLACE(*YES)    */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/ESM) PGM(APLLIB/ESMCMDC1) SRCFILE(APLLIB/QSRC) */
+/*          SRCMBR(ESMCMDM1) MSGF(QSYS/QCPFMSG) REPLACE(*YES)          */
              CMD        PROMPT('Edit Source Member')
 
              PARM       KWD(SRCMBR) TYPE(*NAME) LEN(10) MIN(1) +

@@ -12,9 +12,11 @@
 /* command name.                                                          */
 /*                                                                        */
 /* CRTPNLGRP PNLGRP(APLLIB/MOVSPLP1) SRCFILE(APLLIB/QSRC) SRCMBR(MOVSPLP1)*/
-/* CRTCMD CMD(APLLIB/MOVSPLF) PGM(APLLIB/MOVSPLB1)                        */
-/*        SRCFILE(APLLIB/QSRC) SRCMBR(MOVSPLM1)                           */
-/*        HLPPNLGRP(APLLIB/MOVSPLP1) HLPID(MOVSPLF)                       */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/MOVSPLF) PGM(APLLIB/MOVSPLB1)                  */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(MOVSPLM1)                      */
+/*          HLPPNLGRP(APLLIB/MOVSPLP1) HLPID(MOVSPLF)                  */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
 /* The program and help are named with their library (as DUPSPLF does),  */
 /* so the command works in jobs without APLLIB in the library list, such  */
 /* as Robot jobs.                                                         */

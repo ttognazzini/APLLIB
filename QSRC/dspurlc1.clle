@@ -4,7 +4,7 @@
              DCL        VAR(&ISSUEMSG) TYPE(*CHAR) LEN(1) VALUE('N')
 
              /* Clean URL, Escape & with ^&, and append start command */
-             CALL DSPURLB1 &URL
+             CALL APLLIB/DSPURLB1 &URL
 
              STRPCO     PCTA(*NO)
              MONMSG     MSGID(IWS4032) EXEC(CALLSUBR SUBR(CHK4MSG))
