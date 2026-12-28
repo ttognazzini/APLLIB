@@ -1,8 +1,8 @@
- /* CRTCMD CMD(APLLIB/SQL2JSON)                                    +
-           PGM(APLLIB/EMLSQLB3)                                    +
-           SRCFILE(APLLIB/QSRC)                                    +
-           SRCMBR(EMLSQLM3)                                        +
-           REPLACE(*YES)                                           */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/SQL2JSON) PGM(APLLIB/EMLSQLB3)                 */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(EMLSQLM3)                      */
+/*          HLPPNLGRP(APLLIB/EMLSQLP3) HLPID(SQL2JSON)                 */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
  /* 2026-12-17  Program and help named APLLIB/: runs without APLLIB on the library list */
              CMD        PROMPT('SQL to JSON') TEXT(*CMDPMT) +
                           HLPID(SQL2JSON) HLPPNLGRP(APLLIB/EMLSQLP3)

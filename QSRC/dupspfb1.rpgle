@@ -11,27 +11,14 @@
 // that runs the command (in a host server job, such as ODBC, the system
 // puts it in the user's QPRTJOB).
 //
-// Replaces TAATOOL/DUPSPLF (TAA Productivity Tools, a paid product we no
-// longer want to depend on).  The keywords the callers use are the same.
-//
 // Ends with completion message CPF9897, or escape message CPF9898 when
-// the original or the output queue isn't found or the copy fails.  The
-// earlier version of this program ignored every API error.  In a CL
-// program use MONMSG MSGID(CPF9898).
-//
-// SPLA0200 offsets used here were checked on WINCHTST 2026-12-15 against
-// a spooled file with known values (see C:\Web Dev\DUPSPLF\README.md).
+// the original or the output queue isn't found or the copy fails.  In a
+// CL program use MONMSG MSGID(CPF9898).
 //
 // Runs without APLLIB in the library list when called as APLLIB/DUPSPLF:
 // the command names APLLIB/DUPSPFB1 and APLLIB/DUPSPFP1, every system
 // program and the message file are named with QSYS/, and the user space is
 // in QTEMP.  Keep it that way: nothing found through the library list.
-//
-// 2026-02-12  First version (output queue and user data only).
-// 2026-12-15  Rewritten: NEWSPLF, FORMTYPE, COPIES; errors are reported.
-//             Ticket 4477.
-// 2026-12-16  System programs and QCPFMSG named with QSYS/ (no library
-//             list needed).  Ticket 4477.
 
 ctl-opt main(Main) dftactgrp(*no) actgrp(*new)
         option(*srcstmt : *nodebugio);

@@ -11,9 +11,11 @@
 /* parameter but FILE has a default.                                      */
 /*                                                                        */
 /* CRTPNLGRP PNLGRP(APLLIB/SPLPDFP1) SRCFILE(APLLIB/QSRC) SRCMBR(SPLPDFP1)*/
-/* CRTCMD CMD(APLLIB/SPLTOPDF) PGM(APLLIB/SPLPDFB1)                       */
-/*        SRCFILE(APLLIB/QSRC) SRCMBR(SPLPDFM1) MSGF(QSYS/QCPFMSG)        */
-/*        HLPPNLGRP(APLLIB/SPLPDFP1) HLPID(SPLTOPDF)                      */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/SPLTOPDF) PGM(APLLIB/SPLPDFB1)                 */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(SPLPDFM1)                      */
+/*          HLPPNLGRP(APLLIB/SPLPDFP1) HLPID(SPLTOPDF)                 */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
 /*                                                                        */
 /* 2026-12-09  New.  Ticket 4403.                                         */
 /* 2026-12-09  Any width to 378 columns; *LEDGER and *A3; MARGIN 0.25.   */

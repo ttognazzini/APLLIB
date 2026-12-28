@@ -1,0 +1,141 @@
+/* SQLCMDC2 - SQL command: put APLLIB on the library list, run SQLCMDD1 */
+/*                                                                    */
+/* The SQL command (source SQLCMDM1) runs this program instead of     */
+/* SQLCMDD1, so SQL works from a job that does not have APLLIB on     */
+/* its library list.  SQLCMDD1 and the programs it calls find their   */
+/* files, programs and binding directory through *LIBL, so this       */
+/* program:                                                           */
+/*   1. adds APLLIB to the end of the library list when it is not     */
+/*      on it already,                                                */
+/*   2. calls APLLIB/SQLCMDD1 with the command's 33 parameters,       */
+/*      passed straight through,                                      */
+/*   3. takes APLLIB off the library list again if step 1 added it,   */
+/*      whether SQLCMDD1 worked or failed,                            */
+/*   4. passes SQLCMDD1's messages on to the program that ran SQL:    */
+/*      diagnostic, informational and completion messages are moved,  */
+/*      and the escape message it ended with (if any) is sent again   */
+/*      as an escape, with the same message ID and data.              */
+/*                                                                    */
+/* The parameters are received and passed by reference: only their    */
+/* addresses are used, so each is declared as 1 byte.  The count must */
+/* stay the same as the PARM statements in SQLCMDM1 and the entry     */
+/* parameters of SQLCMDD1 (33).                                       */
+/*                                                                    */
+/* To build (PDM option 14; BLDAPLC1 runs the same command):          */
+/*   CRTBNDCL PGM(APLLIB/SQLCMDC2) SRCFILE(APLLIB/QSRC)               */
+/*            SRCMBR(SQLCMDC2) REPLACE(*YES)                          */
+/*                                                                    */
+/* 2026-12-18 New: the SQL command runs without APLLIB on the library */
+/*            list (step 6 of the APLLIB library list cleanup).       */
+PGM        PARM(&P01 &P02 &P03 &P04 &P05 &P06 &P07 &P08 &P09 &P10 +
+                &P11 &P12 &P13 &P14 &P15 &P16 &P17 &P18 &P19 &P20 +
+                &P21 &P22 &P23 &P24 &P25 &P26 &P27 &P28 &P29 &P30 +
+                &P31 &P32 &P33)
+
+  DCL        VAR(&P01) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P02) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P03) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P04) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P05) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P06) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P07) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P08) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P09) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P10) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P11) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P12) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P13) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P14) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P15) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P16) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P17) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P18) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P19) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P20) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P21) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P22) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P23) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P24) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P25) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P26) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P27) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P28) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P29) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P30) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P31) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P32) TYPE(*CHAR) LEN(1)
+  DCL        VAR(&P33) TYPE(*CHAR) LEN(1)
+
+  /* '1' = this program put APLLIB on the library list              */
+  DCL        VAR(&ADDED) TYPE(*LGL) VALUE('0')
+  /* '1' = SQLCMDD1 ended with an escape message                    */
+  DCL        VAR(&FAILED) TYPE(*LGL) VALUE('0')
+  /* API error code with bytes provided 0: an API error is an escape */
+  DCL        VAR(&ERRCODE) TYPE(*CHAR) LEN(8) VALUE(X'0000000000000000')
+  /* The escape message SQLCMDD1 ended with                          */
+  DCL        VAR(&MSGID) TYPE(*CHAR) LEN(7)
+  DCL        VAR(&MSGF) TYPE(*CHAR) LEN(10)
+  DCL        VAR(&MSGFLIB) TYPE(*CHAR) LEN(10)
+  DCL        VAR(&MSGDTA) TYPE(*CHAR) LEN(3000)
+  DCL        VAR(&DTALEN) TYPE(*DEC) LEN(5 0)
+  DCL        VAR(&MSGTXT) TYPE(*CHAR) LEN(512)
+
+  /* 1. APLLIB on the end of the library list, unless it is there   */
+  /*    already (CPF2103), as the current library or anywhere else  */
+  ADDLIBLE   LIB(APLLIB) POSITION(*LAST)
+  MONMSG     MSGID(CPF2103) EXEC(GOTO CMDLBL(RUN))
+  MONMSG     MSGID(CPF0000) EXEC(GOTO CMDLBL(RUN))
+  CHGVAR     VAR(&ADDED) VALUE('1')
+  /* Its "Library APLLIB added" message is not for the caller        */
+  RMVMSG     CLEAR(*ALL)
+
+  /* 2. Run the SQL command's program                               */
+RUN:
+  CALL       PGM(APLLIB/SQLCMDD1) PARM(&P01 &P02 &P03 &P04 &P05 &P06 +
+               &P07 &P08 &P09 &P10 &P11 &P12 &P13 &P14 &P15 &P16 +
+               &P17 &P18 &P19 &P20 &P21 &P22 &P23 &P24 &P25 &P26 +
+               &P27 &P28 &P29 &P30 &P31 &P32 &P33)
+  MONMSG     MSGID(CPF0000 CEE0000 MCH0000 RNX0000 SQL0000) EXEC(DO)
+    CHGVAR     VAR(&FAILED) VALUE('1')
+    RCVMSG     MSGTYPE(*EXCP) RMV(*NO) MSG(&MSGTXT) MSGDTA(&MSGDTA) +
+                 MSGDTALEN(&DTALEN) MSGID(&MSGID) MSGF(&MSGF) +
+                 SNDMSGFLIB(&MSGFLIB)
+    MONMSG     MSGID(CPF0000)
+  ENDDO
+
+  /* 3. Take APLLIB off again if this program added it              */
+  IF         COND(&ADDED) THEN(DO)
+    RMVLIBLE   LIB(APLLIB)
+    MONMSG     MSGID(CPF0000) EXEC(GOTO CMDLBL(MOVE))
+    /* nor is its "Library APLLIB removed" message                   */
+    RCVMSG     MSGTYPE(*LAST) RMV(*YES)
+    MONMSG     MSGID(CPF0000)
+  ENDDO
+
+MOVE:
+
+  /* 4. SQLCMDD1's messages go on to the program that ran SQL.  The  */
+  /*    target is *PGMBDY: an ILE program has its own entry          */
+  /*    procedure on the call stack, so '*' would stop inside this   */
+  /*    program.                                                     */
+  CALL       PGM(QSYS/QMHMOVPM) PARM('    ' +
+               '*DIAG     *INFO     *COMP     ' X'00000003' +
+               '*PGMBDY   ' X'00000001' &ERRCODE)
+  MONMSG     MSGID(CPF0000)
+  /* The escape is sent on with its own message ID and data, so a    */
+  /* program that runs SQL can still monitor for it                  */
+  IF         COND(&FAILED) THEN(DO)
+    IF         COND(&MSGID *EQ ' ') THEN(DO)
+      IF         COND(&MSGTXT *EQ ' ') THEN(CHGVAR VAR(&MSGTXT) +
+                   VALUE('SQL ended in error; see the job log.'))
+      SNDPGMMSG  MSGID(CPF9898) MSGF(QSYS/QCPFMSG) MSGDTA(&MSGTXT) +
+                   MSGTYPE(*ESCAPE)
+    ENDDO
+    IF         COND(&DTALEN *EQ 0) THEN(DO)
+      SNDPGMMSG  MSGID(&MSGID) MSGF(&MSGFLIB/&MSGF) MSGTYPE(*ESCAPE)
+    ENDDO
+    SNDPGMMSG  MSGID(&MSGID) MSGF(&MSGFLIB/&MSGF) +
+                 MSGDTA(%SST(&MSGDTA 1 &DTALEN)) MSGTYPE(*ESCAPE)
+  ENDDO /* IF &FAILED */
+
+ENDPGM

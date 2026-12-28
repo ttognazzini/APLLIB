@@ -1,8 +1,8 @@
- /* CRTCMD CMD(APLLIB/SQL2XLS)                                     +
-           PGM(APLLIB/EMLSQLB2)                                    +
-           SRCFILE(APLLIB/QSRC)                                    +
-           SRCMBR(EMLSQLM2)                                        +
-           REPLACE(*YES)                                           */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/SQL2XLS) PGM(APLLIB/EMLSQLB2)                  */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(EMLSQLM2)                      */
+/*          HLPPNLGRP(APLLIB/EMLSQLP2) HLPID(SQL2XLS)                  */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
  /* 2026-12-17  Program and help named APLLIB/: runs without APLLIB on the library list */
              CMD        PROMPT('SQL to Excel') TEXT(*CMDPMT) +
                           HLPID(SQL2XLS) HLPPNLGRP(APLLIB/EMLSQLP2)

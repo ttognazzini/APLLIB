@@ -15,9 +15,11 @@
 /* source: see SNDCRLB1 and the help text (F1), which lists every limit.  */
 /*                                                                        */
 /* CRTPNLGRP PNLGRP(APLLIB/SNDCRLP1) SRCFILE(APLLIB/QSRC) SRCMBR(SNDCRLP1)*/
-/* CRTCMD CMD(APLLIB/SNDCURLEML) PGM(APLLIB/SNDCRLB1)                     */
-/*        SRCFILE(APLLIB/QSRC) SRCMBR(SNDCRLM1) MSGF(QSYS/QCPFMSG)        */
-/*        HLPPNLGRP(APLLIB/SNDCRLP1) HLPID(SNDCURLEML)                    */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/SNDCURLEML) PGM(APLLIB/SNDCRLB1)               */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(SNDCRLM1)                      */
+/*          HLPPNLGRP(APLLIB/SNDCRLP1) HLPID(SNDCURLEML)               */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
 /*                                                                        */
 /* 2026-12-07  New.  Written for BACKUPS/RSTBKUB1's help desk ticket.     */
 /* 2026-12-08  MSGSTMF, for a message over 5000 characters; help text;    */

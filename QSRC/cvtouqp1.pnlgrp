@@ -1,7 +1,6 @@
 :PNLGRP.
 .*---------------------------------------------------------------------
 .* CVTOUQP1 - Help for command CVTOUTQ (Convert Output Queue to File)
-.* 2026-12-17  First version.  Ticket 4477.
 .*---------------------------------------------------------------------
 :HELP   NAME=CVTOUTQ.Convert Output Queue to File - Help
 :P.The Convert Output Queue to File (CVTOUTQ) command writes one record
@@ -18,8 +17,6 @@ written, or the queue has no spooled files (the file is then empty).
 In a CL program use MONMSG MSGID(CPF9898).
 :P.SPFNBR holds only the last 4 digits of the spooled file number; use
 SPFNB2 (6 digits).
-:P.This command replaces TAATOOL/CVTOUTQ from the TAA Productivity
-Tools.  The keywords are the same.
 :EHELP.
 .*---------------------------------------------------------------------
 :HELP NAME='CVTOUTQ/OUTQ'.Output queue (OUTQ) - Help

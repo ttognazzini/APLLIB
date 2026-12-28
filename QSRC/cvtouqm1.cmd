@@ -2,12 +2,9 @@
 /*           Program CVTOUQB1, help CVTOUQP1, model outfile CVTOUTQP.     */
 /*                                                                        */
 /* Writes one record per spooled file on the output queue into OUTFILE    */
-/* in OUTLIB (record format SPLREC, the format TAATOOL/CVTOUTQ wrote      */
-/* before 2014).  An existing OUTFILE is cleared first; a missing one is  */
-/* created from CVTOUTQP (CPYF CRTFILE(*YES)).                            */
-/*                                                                        */
-/* Replaces TAATOOL/CVTOUTQ (TAA Productivity Tools).  The keywords the   */
-/* callers use are the same, so a caller changes only the command name.   */
+/* in OUTLIB (record format SPLREC of model file CVTOUTQP).  An existing  */
+/* OUTFILE is cleared first; a missing one is created from CVTOUTQP       */
+/* (CPYF CRTFILE(*YES)).                                                  */
 /*                                                                        */
 /* CRTPF FILE(APLLIB/CVTOUTQP) SRCFILE(APLLIB/QSRC) SRCMBR(CVTOUTQP)      */
 /*       SIZE(*NOMAX)                                                     */
@@ -19,8 +16,6 @@
 /* The program and help are named with their library, so the command      */
 /* works in jobs without APLLIB in the library list, such as Robot jobs.  */
 /* The program finds CVTOUTQP in its own library.                         */
-/*                                                                        */
-/* 2026-12-17  First version.  Ticket 4477.                               */
 
              CMD        PROMPT('Convert Output Queue to File')
 

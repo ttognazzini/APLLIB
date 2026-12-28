@@ -1,0 +1,272 @@
+:PNLGRP.
+.*---------------------------------------------------------------------
+:HELP   NAME=RMTOTQD1.Remote Output Queues - List
+:p.The output queues that send their spooled files to another system:
+the queues that have a remote system. Each line shows the queue, its
+status, the remote system, the writer that sends the spooled files and
+the writer's status, and the number of spooled files on the queue.
+:p.A line is red when nothing is sending the queue: it has no writer, or
+the queue is held.
+:p.The options work with the queue and start, hold, release and end its
+writer. Start, hold, release and end show the command prompt first;
+press Enter to run it, or F12 to go back without running it.
+:p.F21 prints the list. It can also be emailed or archived as a PDF,
+CSV or Excel file.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='ENVIRONMNT'.Environment
+:XH3.Environment
+:p.This field shows what environment the program is being run in. It may
+show the company name for the production environment or something like Test
+for a test environment.
+:P.Screen: RMTOTQF1 Field: ENVIRONMNT
+Type: CHAR(40)
+Location: (1,21)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='PGMNME'.Program Name
+:XH3.Program Name
+:p.This is the name of the program being run. It is helpful to reference
+when contacting I/T.
+:P.Screen: RMTOTQF1 Field: PGMNME
+Type: CHAR(10)
+Location: (1,70)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='MDE'.Program Mode
+:XH3.Program Mode
+:p.Many programs can be called in different modes. This field shows what
+mode the program is running in. The following are some common modes.
+:ul.
+:li.View/Inquiry - The information on the screen is display only, it cannot
+be updated.
+:li.Update/Revise - The data on the screen can be changed.
+:li.Add - A new record can be added.
+:li.Deactivate - The entry will be deactivated when the Enter key is pressed.
+:li.Reinstate/Reactivate - The entry will be reinstated when the Enter key
+is pressed.
+:eul.
+:P.Screen: RMTOTQF1 Field: MDE
+Type: CHAR(10)
+Location: (2,2)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='SCHVAL'.Search
+:XH3.Search
+:p.The search field is used on most list screens. It allows for a generic
+search over all columns in the list.
+:p.For example, on a vendor list screen, entering TX and Comp in the search
+field will show any vendor that has TX in either the name or address, or any
+other field for that matter. And also, has the letters comp in any of the
+columns. This allows for a quick filter by state and name. However, since it
+searches all fields, it will find entries with TX in the name as well. This
+does not happen much with TX, but if searching for California, CA, you will
+get a lot of entries that CA in the name, not just in the address.
+:p.The search also handle quoted strings using double quotes. Entering a value
+in double quotes will ensure that the value is found exactly as entered. For
+example, if the search string is AMERICAN CAST, the list will include vendors
+AMERICAN CASTING and AMERICAN SPINCAST, because both have both words in the
+search term. If you only wanted to find AMERICAN CASTING, a search term of
+"AMERICAN CAST" can be entered. This will only find vendors with the two words
+next to each other, including the space. With this search term AMERICAN
+CASTINGS would show up, but AMERICAN SPINCAST would not.
+:P.Screen: RMTOTQF1 Field: SCHVAL
+Type: CHAR(40)
+Location: (4,9)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME=OPTIONS.Program Options
+:XH3.Program Options
+:P.Program options are entered in front of any entry in the list or on the
+entry line at the top of the list.
+:P.This program includes the following options.
+:UL.
+:LI.:HP2.5=View:EHP2.
+:p.Shows the output queue's description (WRKOUTQD): the remote system,
+the remote printer queue and the other settings.
+:LI.:HP2.6=Work With Outq:EHP2.
+:p.Shows the spooled files on the queue (WRKOUTQ).
+:LI.:HP2.7=Work With Writer:EHP2.
+:p.Shows the queue's writer (WRKWTR), with its messages.
+:LI.:HP2.9=Start Writer:EHP2.
+:p.Prompts the Start Remote Writer command (STRRMTWTR) for the queue.
+Press Enter to start the writer, or F12 to go back without starting it.
+:LI.:HP2.10=Hold Writer:EHP2.
+:p.Prompts the Hold Writer command (HLDWTR). A held writer stops sending
+spooled files until it is released with option 14.
+:LI.:HP2.12=End Writer:EHP2.
+:p.Prompts the End Writer command (ENDWTR). The queue keeps its spooled
+files; none are sent until a writer is started again with option 9.
+:LI.:HP2.14=Release Writer:EHP2.
+:p.Prompts the Release Writer command (RLSWTR), so a held writer sends
+spooled files again.
+:EUL.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='OTQLIB1'.Library
+:XH3.Library
+:p.The library the output queue is in.
+:p.Type a value on the line above the list and press Enter to
+position the list to it.
+:P.Screen: RMTOTQF1 Field: OTQLIB1
+Type: CHAR(10)
+Location: (8,5)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='OTQNME1'.Queue
+:XH3.Queue
+:p.The output queue.
+:p.Type a value on the line above the list and press Enter to
+position the list to it.
+:P.Screen: RMTOTQF1 Field: OTQNME1
+Type: CHAR(10)
+Location: (8,16)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='OTQSTS1'.Error name not found (OTQSTS1)
+:XH3.Error name not found (OTQSTS1)
+:P.Help text not entered.
+:P.Screen: RMTOTQF1 Field: OTQSTS1
+Type: CHAR(3)
+Location: (8,27)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='RMTSYS1'.Remote System
+:XH3.Remote System
+:p.The system the spooled files are sent to: a host name or an IP
+address. Option 5 shows the remote printer queue and the other
+settings.
+:p.Type a value on the line above the list and press Enter to
+position the list to it.
+:P.Screen: RMTOTQF1 Field: RMTSYS1
+Type: CHAR(20)
+Location: (8,31)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='WTRNME1'.Writer
+:XH3.Writer
+:p.The writer that sends the spooled files. Blank means no writer is
+started: start one with option 9.
+:p.Type a value on the line above the list and press Enter to
+position the list to it.
+:P.Screen: RMTOTQF1 Field: WTRNME1
+Type: CHAR(10)
+Location: (8,52)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='WTRSTS1'.Error name not found (WTRSTS1)
+:XH3.Error name not found (WTRSTS1)
+:P.Help text not entered.
+:P.Screen: RMTOTQF1 Field: WTRSTS1
+Type: CHAR(4)
+Location: (8,63)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='NBRFLE1'.Error name not found (NBRFLE1)
+:XH3.Error name not found (NBRFLE1)
+:P.Help text not entered.
+:P.Screen: RMTOTQF1 Field: NBRFLE1
+Type: CHAR(6)
+Location: (8,68)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='OTQLIB'.Library
+:XH3.Library
+:p.The library the output queue is in.
+:p.Type a value on the line above the list and press Enter to
+position the list to it.
+:P.Screen: RMTOTQF1 Field: OTQLIB
+Type: CHAR(10)
+Location: (9,5)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='OTQNME'.Queue
+:XH3.Queue
+:p.The output queue.
+:p.Type a value on the line above the list and press Enter to
+position the list to it.
+:P.Screen: RMTOTQF1 Field: OTQNME
+Type: CHAR(10)
+Location: (9,16)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='OTQSTS'.Status
+:XH3.Status
+:p.The output queue's status.
+:p.RLS means released: the writer sends its spooled files.
+:p.HLD means held: no spooled file leaves the queue until it is
+released (RLSOUTQ, or option 6 then the queue options).
+:P.Screen: RMTOTQF1 Field: OTQSTS
+Type: CHAR(3)
+Location: (9,27)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='RMTSYS'.Remote System
+:XH3.Remote System
+:p.The system the spooled files are sent to: a host name or an IP
+address. Option 5 shows the remote printer queue and the other
+settings.
+:p.Type a value on the line above the list and press Enter to
+position the list to it.
+:P.Screen: RMTOTQF1 Field: RMTSYS
+Type: CHAR(20)
+Location: (9,31)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='WTRNME'.Writer
+:XH3.Writer
+:p.The writer that sends the spooled files. Blank means no writer is
+started: start one with option 9.
+:p.Type a value on the line above the list and press Enter to
+position the list to it.
+:P.Screen: RMTOTQF1 Field: WTRNME
+Type: CHAR(10)
+Location: (9,52)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='WTRSTS'.Writer Status
+:XH3.Writer Status
+:p.The writer's status.
+:p.STR means started. HLD means held: start it sending again with
+option 14. MSGW means it is waiting for an answer to a message: option
+7, then the writer options, shows it. JOBQ means it is waiting on a job
+queue to start. END means it is ending.
+:P.Screen: RMTOTQF1 Field: WTRSTS
+Type: CHAR(4)
+Location: (9,63)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='NBRFLE'.Files
+:XH3.Files
+:p.The number of spooled files on the queue. A number that keeps
+growing usually means the writer is not sending them.
+:P.Screen: RMTOTQF1 Field: NBRFLE
+Type: CHAR(6)
+Location: (9,68)
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME=FNCKEYS.Function Keys
+:XH3.Function Keys
+:P.This screen has the following function keys
+:UL.
+:LI.:HP2.F1=Help:EHP2.
+F1 displays this help text. If used on a field, it includes the help text
+for that field. Otherwise, it shows the help text for the entire screen.
+:LI.:HP2.F3=Exit:EHP2.
+F3 exits a program. Any changes made on the screen will
+not be saved, unless the enter key is pressed first.
+:LI.:HP2.F5=Refresh:EHP2.
+F5 refreshes the screen. It will load the screen back to the state is would be
+in if it was just entered. This can be useful if a value is changed on
+another screen, or to just clear any changes made on the screen.
+:LI.:HP2.F12=Cancel:EHP2.
+F12 cancels out of the current screen. Any changes made on the screen will
+not be saved, unless the enter key is pressed first.
+:LI.:HP2.F21=Print:EHP2.
+:p.Prints the list. A prompt for the sort, title and queues comes first,
+then the output options, where the list can also be emailed or
+archived as a PDF, CSV or Excel file.
+:EUL.
+:EHELP.
+.*---------------------------------------------------------------------
+:EPNLGRP.

@@ -1,0 +1,101 @@
+/* RMTOTQC1 - WRKRMTOUTQ command: put APLLIB on the library list,     */
+/*            run the remote output queue list RMTOTQD1                */
+/*                                                                    */
+/* The WRKRMTOUTQ command (source RMTOTQM1) runs this program.        */
+/* RMTOTQD1 and the APLLIB programs it uses (screens, output options, */
+/* help) find their files and programs through *LIBL, so this program*/
+/*   1. adds APLLIB to the end of the library list when it is not     */
+/*      on it already,                                                */
+/*   2. calls APLLIB/RMTOTQD1 with the command's output queue and     */
+/*      output.  RMTOTQD1 shows the list, or prints it when OUTPUT is */
+/*      *PRINT or the job is a batch job,                             */
+/*   3. takes APLLIB off the library list again if step 1 added it,   */
+/*      whether RMTOTQD1 worked or failed,                            */
+/*   4. passes RMTOTQD1's messages on to the caller, and resends the  */
+/*      escape message it ended with (if any) with the same message   */
+/*      ID and data.                                                  */
+/*                                                                    */
+/* To build (PDM option 14; BLDAPLC1 runs the same command):          */
+/*   CRTBNDCL PGM(APLLIB/RMTOTQC1) SRCFILE(APLLIB/QSRC)               */
+/*            SRCMBR(RMTOTQC1) REPLACE(*YES)                          */
+PGM        PARM(&OUTQ &OUTPUT)
+
+  /* The command's parameters: output queue name, then its library   */
+  DCL        VAR(&OUTQ) TYPE(*CHAR) LEN(20)
+  DCL        VAR(&OUTPUT) TYPE(*CHAR) LEN(6)
+
+  /* RMTOTQD1's template parameters, passed blank to reach its own    */
+  DCL        VAR(&OPTION) TYPE(*CHAR) LEN(2)
+  DCL        VAR(&KEYPRESSED) TYPE(*CHAR) LEN(10)
+  DCL        VAR(&SCHVAL) TYPE(*CHAR) LEN(40)
+
+  /* '1' = this program put APLLIB on the library list              */
+  DCL        VAR(&ADDED) TYPE(*LGL) VALUE('0')
+  /* '1' = RMTOTQD1 ended with an escape message                    */
+  DCL        VAR(&FAILED) TYPE(*LGL) VALUE('0')
+  /* API error code with bytes provided 0: an API error is an escape */
+  DCL        VAR(&ERRCODE) TYPE(*CHAR) LEN(8) VALUE(X'0000000000000000')
+  /* The escape message RMTOTQD1 ended with                          */
+  DCL        VAR(&MSGID) TYPE(*CHAR) LEN(7)
+  DCL        VAR(&MSGF) TYPE(*CHAR) LEN(10)
+  DCL        VAR(&MSGFLIB) TYPE(*CHAR) LEN(10)
+  DCL        VAR(&MSGDTA) TYPE(*CHAR) LEN(3000)
+  DCL        VAR(&DTALEN) TYPE(*DEC) LEN(5 0)
+  DCL        VAR(&MSGTXT) TYPE(*CHAR) LEN(512)
+
+  /* 1. APLLIB on the end of the library list, unless it is there   */
+  /*    already (CPF2103), as the current library or anywhere else  */
+  ADDLIBLE   LIB(APLLIB) POSITION(*LAST)
+  MONMSG     MSGID(CPF2103) EXEC(GOTO CMDLBL(RUN))
+  MONMSG     MSGID(CPF0000) EXEC(GOTO CMDLBL(RUN))
+  CHGVAR     VAR(&ADDED) VALUE('1')
+  /* Its "Library APLLIB added" message is not for the caller        */
+  RMVMSG     CLEAR(*ALL)
+
+  /* 2. Show or print the list                                      */
+RUN:
+  CALL       PGM(APLLIB/RMTOTQD1) PARM(&OPTION &KEYPRESSED &SCHVAL +
+               &OUTQ &OUTPUT)
+  MONMSG     MSGID(CPF0000 CEE0000 MCH0000 RNX0000 SQL0000) EXEC(DO)
+    CHGVAR     VAR(&FAILED) VALUE('1')
+    RCVMSG     MSGTYPE(*EXCP) RMV(*NO) MSG(&MSGTXT) MSGDTA(&MSGDTA) +
+                 MSGDTALEN(&DTALEN) MSGID(&MSGID) MSGF(&MSGF) +
+                 SNDMSGFLIB(&MSGFLIB)
+    MONMSG     MSGID(CPF0000)
+  ENDDO /* MONMSG */
+
+  /* 3. Take APLLIB off again if this program added it              */
+  IF         COND(&ADDED) THEN(DO)
+    RMVLIBLE   LIB(APLLIB)
+    MONMSG     MSGID(CPF0000) EXEC(GOTO CMDLBL(MOVE))
+    /* nor is its "Library APLLIB removed" message                   */
+    RCVMSG     MSGTYPE(*LAST) RMV(*YES)
+    MONMSG     MSGID(CPF0000)
+  ENDDO /* IF &ADDED */
+
+MOVE:
+
+  /* 4. RMTOTQD1's messages go on to the caller.  The target is      */
+  /*    *PGMBDY: an ILE program has its own entry procedure on the   */
+  /*    call stack, so '*' would stop inside this program.           */
+  CALL       PGM(QSYS/QMHMOVPM) PARM('    ' +
+               '*DIAG     *INFO     *COMP     ' X'00000003' +
+               '*PGMBDY   ' X'00000001' &ERRCODE)
+  MONMSG     MSGID(CPF0000)
+  /* The escape is sent on with its own message ID and data, so a    */
+  /* program that runs WRKRMTOUTQ can monitor for it                 */
+  IF         COND(&FAILED) THEN(DO)
+    IF         COND(&MSGID *EQ ' ') THEN(DO)
+      IF         COND(&MSGTXT *EQ ' ') THEN(CHGVAR VAR(&MSGTXT) +
+                   VALUE('WRKRMTOUTQ ended in error; see the job log.'))
+      SNDPGMMSG  MSGID(CPF9898) MSGF(QSYS/QCPFMSG) MSGDTA(&MSGTXT) +
+                   MSGTYPE(*ESCAPE)
+    ENDDO /* IF &MSGID blank */
+    IF         COND(&DTALEN *EQ 0) THEN(DO)
+      SNDPGMMSG  MSGID(&MSGID) MSGF(&MSGFLIB/&MSGF) MSGTYPE(*ESCAPE)
+    ENDDO /* IF &DTALEN */
+    SNDPGMMSG  MSGID(&MSGID) MSGF(&MSGFLIB/&MSGF) +
+                 MSGDTA(%SST(&MSGDTA 1 &DTALEN)) MSGTYPE(*ESCAPE)
+  ENDDO /* IF &FAILED */
+
+ENDPGM

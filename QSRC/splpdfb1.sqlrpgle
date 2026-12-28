@@ -42,15 +42,6 @@
 // Ends with completion message CPF9897 naming the PDF, or escape message
 // CPF9898 saying what went wrong.  Uses nothing from APLLIB's service
 // programs.
-//
-// 2026-12-09  New.  Ticket 4403.
-// 2026-12-09  Writes the PDF itself instead of reprinting as *AFPDS, so any
-//             width up to 378 fits; paper *LEDGER and *A3; margin 1/4 inch.
-// 2026-12-09  By device type: *AFPDS straight to IBM's converter, *IPDS
-//             warns that barcodes are left out, *USERASCII refused.
-// 2026-12-11  The job log text is cast to CCSID 37, so the real error shows in a job
-//             with CCSID 65535 (a green screen).  Ticket 4403.
-// 2026-12-16  Runs with APLLIB off the library list: the APIs and QCPFMSG are named in QSYS.
 
 ctl-opt main(Main) dftactgrp(*no) actgrp(*new) bnddir('QSYS/QC2LE')
         option(*srcstmt : *nodebugio);
@@ -575,6 +566,7 @@ dcl-proc WritePdf;
   dow sqlcode = 0 and WriteFailed = '';
     if control = '1' and started;
       EndPage(use);
+      StartPage(use);
       position = 0;
     endif;
     if not started;

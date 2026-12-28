@@ -1,0 +1,47 @@
+     A* Remote Output Queues - Report
+     A          R #PAGEHDR
+     A            #DATE          8  0      1EDTWRD('    /  / 0')
+     A                                      SKIPB(1)
+     A            #TIME          6  0     12EDTWRD('  :  : 0')
+     A            ENVIRONMNT    50A  O    42
+     A            PGMNME        10A      123
+     A***
+     A            PRTUSER       10A        1
+     A                                      SPACEB(1)
+     A            PRTTITLE      50A  O    42HIGHLIGHT
+     A                                   123'PAGE'
+     A                                   128PAGNBR
+     A                                      EDTCDE(Z)
+     A***
+     A                                     1'Library'
+     A                                      SPACEB(2)
+     A                                      HIGHLIGHT
+     A                                    12'Queue'
+     A                                      HIGHLIGHT
+     A                                    23'Sts'
+     A                                      HIGHLIGHT
+     A                                    27'Remote System'
+     A                                      HIGHLIGHT
+     A                                    58'Writer'
+     A                                      HIGHLIGHT
+     A                                    69'WSts'
+     A                                      HIGHLIGHT
+     A                                    75'Files'
+     A                                      HIGHLIGHT
+     A                                    83'Text'
+     A                                      HIGHLIGHT
+     A***
+     A          R #DETAIL                   SPACEB(1)
+     A            OTQLIB        10A        1
+     A            OTQNME        10A       12
+     A            OTQSTS         3A       23
+     A            RMTSYS        30A       27
+     A            WTRNME        10A       58
+     A            WTRSTS         4A       69
+     A            NBRFLE         7S 0     74EDTCDE(Z)
+     A            TXT           50A       83
+     A***
+     A          R #TOT
+     A                                     1'* * * End of Report * * *'
+     A                                      SPACEB(2)
+     A                                      HIGHLIGHT

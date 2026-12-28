@@ -1,7 +1,6 @@
 :PNLGRP.
 .*---------------------------------------------------------------------
 .* DUPSPFP1 - Help for command DUPSPLF (Duplicate Spooled File)
-.* 2026-12-15  Rewritten with the command.  Ticket 4477.
 .*---------------------------------------------------------------------
 :HELP   NAME=DUPSPLF.Duplicate Spooled File - Help
 :P.The Duplicate Spooled File (DUPSPLF) command makes a copy of a
@@ -14,8 +13,6 @@ gives a held copy; release it with RLSSPLF.
 :P.The command ends with completion message CPF9897, or escape message
 CPF9898 when the original or the output queue is not found or the copy
 fails.  In a CL program use MONMSG MSGID(CPF9898).
-:P.This command replaces TAATOOL/DUPSPLF from the TAA Productivity
-Tools.  The keywords are the same.
 :EHELP.
 .*---------------------------------------------------------------------
 :HELP NAME='DUPSPLF/FILE'.Spooled file (FILE) - Help

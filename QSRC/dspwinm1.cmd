@@ -1,8 +1,8 @@
-/*  CRTCMD CMD(APLLIB/DSPWIN)                      */
-/*         PGM(APLLIB/DSPWINB1)                    */
-/*         SRCFILE(APLLIB/QSRC)                    */
-/*         SRCMBR(DSPWINM1)                        */
-/*         REPLACE(*YES)                           */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/DSPWIN) PGM(APLLIB/DSPWINB1)                   */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(DSPWINM1)                      */
+/*          HLPPNLGRP(APLLIB/DSPWINP1) HLPID(DSPWIN)                   */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
 
              CMD        PROMPT('Display Text in a Window') +
                           TEXT(*CMDPMT) HLPID(DSPWIN) +

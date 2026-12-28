@@ -1,11 +1,12 @@
 **Free
-Ctl-Opt Option(*SrcStmt:*nounref) DftActGrp(*No) ActGrp(*New) BndDir('APLLIB') main(Main);
+Ctl-Opt Option(*SrcStmt:*nounref) DftActGrp(*No) ActGrp(*New) BndDir('APLLIB/APLLIB') main(Main);
 
 // START DEBUG FOR BATCH JOBS
 // compile as QSECOFR and USRPRF(*OWNER)
+// Table DBGBCH is read from this program's own library, never the library list.
 
-/Copy QSRC,BASFNCV1PR // prototypes for all #$ procedures
-/Copy QSRC,APLSRVV1PR // prototypes for $ procedures used for template programs
+/Copy APLLIB/QSRC,BASFNCV1PR // prototypes for all #$ procedures
+/Copy APLLIB/QSRC,APLSRVV1PR // prototypes for $ procedures used for template programs
 
 Exec SQL Set Option Commit = *none, UsrPrf = *owner, datfmt = *ISO, DynUsrPrf = *owner, CloSQLCsr = *endmod;
 
@@ -21,23 +22,39 @@ Dcl-Proc Main;
   Dcl-S dbgJbNm   char(10);
   Dcl-S dbgJbUs   char(10);
   Dcl-S dbgJbNo   char(6);
+  Dcl-S statement varchar(300);
+  Dcl-S readState char(5);
+  Dcl-S readCode  packed(4);
 
   // If user is *CURRENT replace with the current user
   If usrPrf = '*CURRENT';
     usrPrf = user;
   EndIf;
 
-  // Get the data for the user
-  Exec SQL
-    Select dbgPgm, dbgPgmLib, dbgDqNm, dbgDqLb, dbgJbNm, dbgJbUs, dbgJbNo
-    Into  :dbgPgm,:dbgPgmLib,:dbgDqNm,:dbgDqLb,:dbgJbNm,:dbgJbUs,:dbgJbNo
-    From DBGBCH
-    Where dbgUser = :usrPrf;
-  If sqlState = '02000';
+  // Get the data for the user from DBGBCH in this program's library
+  statement = 'Select dbgPgm, dbgPgmLib, dbgDqNm, dbgDqLb, dbgJbNm, dbgJbUs, dbgJbNo +
+               From ' + %trim(psdsPgmLib) + '/DBGBCH +
+               Where dbgUser = ?';
+  Exec SQL Declare DbgCsr Cursor For DbgStmt;
+  Exec SQL Prepare DbgStmt From :statement;
+  If sqlState < '02000';
+    Exec SQL Open DbgCsr Using :usrPrf;
+  EndIf;
+  If sqlState < '02000';
+    Exec SQL Fetch DbgCsr
+      Into :dbgPgm,:dbgPgmLib,:dbgDqNm,:dbgDqLb,:dbgJbNm,:dbgJbUs,:dbgJbNo;
+    readState = sqlState;
+    readCode = sqlCode;
+    Exec SQL Close DbgCsr;
+  Else;
+    readState = sqlState;
+    readCode = sqlCode;
+  EndIf;
+  If readState = '02000';
     #$SNDMSG('Debug information not found for user':'*INFO');
     Return;
-  ElseIf sqlState > '02000';
-    #$SNDMSG('Error in SQL, text = ' + #$SQLMessage(sqlCode):'*INFO');
+  ElseIf readState > '02000';
+    #$SNDMSG('Error in SQL, text = ' + #$SQLMessage(readCode):'*INFO');
     Return;
   EndIf;
 

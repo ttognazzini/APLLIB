@@ -6,9 +6,6 @@
 /* printed with SPLFOWN(*CURUSRPRF) comes back as the user's QPRTJOB.     */
 /* Escape CPF333A when the job has created no spooled file yet.           */
 /*                                                                        */
-/* Replaces TAATOOL/RTVLSTSPLF (TAA Productivity Tools).  The keywords    */
-/* the callers use are the same, so a caller changes only the library.    */
-/*                                                                        */
 /* CRTPNLGRP PNLGRP(APLLIB/RTVLSPP1) SRCFILE(APLLIB/QSRC) SRCMBR(RTVLSPP1)*/
 /* CRTBNDRPG PGM(APLLIB/RTVLSPB1) SRCFILE(APLLIB/QSRC) SRCMBR(RTVLSPB1)   */
 /* CRTCMD CMD(APLLIB/RTVLSTSPLF) PGM(APLLIB/RTVLSPB1)                     */
@@ -17,8 +14,6 @@
 /*        ALLOW(*IPGM *BPGM *IMOD *BMOD *IREXX *BREXX)                    */
 /* The program and help are named with their library, so the command      */
 /* works in jobs without APLLIB in the library list, such as Robot jobs.  */
-/*                                                                        */
-/* 2026-12-18  First version.  Ticket 4477.                               */
 
              CMD        PROMPT('Retrieve Last Spooled File')
 

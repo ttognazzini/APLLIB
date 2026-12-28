@@ -1,8 +1,8 @@
-/*  CRTCMD CMD(APLLIB/PRGJRNRCV)                     */
-/*         PGM(APLLIB/PRGJRNB1)                      */
-/*         SRCFILE(APLLIB/QSRC)                      */
-/*         SRCMBR(PRGJRNM1)                          */
-/*         REPLACE(*YES)                             */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/PRGJRNRCV) PGM(APLLIB/PRGJRNB1)                */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(PRGJRNM1)                      */
+/*          HLPPNLGRP(APLLIB/PRGJRNP1) HLPID(PRGJRNRCV)                */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
 /*                                                   */
              CMD        PROMPT('Purge Journal Receivers') +
                           HLPID(PRGJRNRCV) HLPPNLGRP(APLLIB/PRGJRNP1)
@@ -39,4 +39,3 @@
                           DFT(*PURGED) SPCVAL((*PURGED *PURGED) +
                           (*SAVED *SAVED) (*ALL *ALL) (*NOLIST *NOLIST)) MIN(0) +
                           PROMPT('Print Option')
-

@@ -1,11 +1,11 @@
-/*   CRTCMD CMD(APLLIB/LSTQRY)                     */
-/*          PGM(APLLIB/LSTQRYB1)                   */
-/*          SRCFILE(APLLIB/QSRC)                   */
-/*          SRCMBR(LSTQRYM1)                       */
-/*          REPLACE(*YES)                          */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/LSTQRY) PGM(APLLIB/LSTQRYB1)                   */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(LSTQRYM1)                      */
+/*          HLPPNLGRP(APLLIB/LSTQRYP1) HLPID(LSTQRY)                   */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
 
              CMD        PROMPT('List Query Details') TEXT(*CMDPMT) +
-                          HLPID(LSTQRY) HLPPNLGRP(LSTQRYP1)
+                          HLPID(LSTQRY) HLPPNLGRP(APLLIB/LSTQRYP1)
 
              PARM       KWD(QRY) TYPE(QUAL) MIN(1) PROMPT('Query')
  QUAL:       QUAL       TYPE(*GENERIC) SPCVAL((*ALL) (*ALL)) MIN(1) +

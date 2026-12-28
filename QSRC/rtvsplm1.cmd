@@ -1,12 +1,11 @@
 /*******************************************************************/
 /* RETRIEVE SPOOLED FILE ATTRIBUTES - RTVSPLFA                     */
 /*                                                                 */
-/* CRTCMD CMD(APLLIB/RTVSPLFA)                                     */
-/*        PGM(APLLIB/RTVSPLB1)                                     */
-/*        SRCFILE(APLLIB/QSRC)                                     */
-/*        SRCMBR(RTVSPLM1)                                         */
-/*        ALLOW(*IPGM *BPGM *IREXX *BREXX)                         */
-/*        REPLACE(*YES)                                            */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/RTVSPLFA) PGM(APLLIB/RTVSPLB1)                 */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(RTVSPLM1)                      */
+/*          HLPPNLGRP(APLLIB/RTVSPLP1) HLPID(RTVSPLFA)                 */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
 /*                                                                 */
 /*  THE RTVSPLFA COMMAND RETRIEVES THE SPOOLED FILE INFORMATION    */
 /*  ONE OR MORE ATTRIBUTES MAY BE RETURNED                         */

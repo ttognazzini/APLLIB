@@ -12,9 +12,11 @@
 /* list of lists can hold (CPD000A "List displacement too large").       */
 /*                                                                        */
 /* CRTPNLGRP PNLGRP(APLLIB/SNDEMLP1) SRCFILE(APLLIB/QSRC) SRCMBR(SNDEMLP1)*/
-/* CRTCMD CMD(APLLIB/SNDEML) PGM(APLLIB/SNDEMLB1)                         */
-/*        SRCFILE(APLLIB/QSRC) SRCMBR(SNDEMLM1) MSGF(QSYS/QCPFMSG)        */
-/*        HLPPNLGRP(APLLIB/SNDEMLP1) HLPID(SNDEML)                        */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/SNDEML) PGM(APLLIB/SNDEMLB1)                   */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(SNDEMLM1)                      */
+/*          HLPPNLGRP(APLLIB/SNDEMLP1) HLPID(SNDEML)                   */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
 /*                                                                        */
 /* 2026-12-10  New.  Ticket 4403.                                         */
 /* 2026-12-16  PGM, HLPPNLGRP and MSGF named with their library, so it    */

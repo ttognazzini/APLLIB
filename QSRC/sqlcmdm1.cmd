@@ -1,11 +1,14 @@
  /*===============================================================*/
  /* TO COMPILE:                                                   */
  /*                                                               */
- /*           CRTCMD     CMD(APLLIB/SQL) PGM(SQLCMDD1)            */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/SQL) PGM(APLLIB/SQLCMDC2) SRCFILE(APLLIB/QSRC) */
+/*          SRCMBR(SQLCMDM1) HLPPNLGRP(APLLIB/SQLCMDP1) HLPID(SQL)     */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
  /*                                                               */
  /*===============================================================*/
              CMD        PROMPT('SQL Query Manager') TEXT(*CMDPMT) +
-                          HLPID(SQL) HLPPNLGRP(SQL)
+                          HLPID(SQL) HLPPNLGRP(APLLIB/SQLCMDP1)
 
              PARM       KWD(FILE) TYPE(*CHAR) LEN(5000) MIN(0) +
                           PROMPT('File, Query, SQL stm, *QRYDFN.')

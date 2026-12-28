@@ -1,0 +1,57 @@
+:PNLGRP.
+.*---------------------------------------------------------------------
+.* RMTOTQPM - Help for command WRKRMTOUTQ (Work with Remote Output Queues)
+.*---------------------------------------------------------------------
+:HELP   NAME=WRKRMTOUTQ.Work with Remote Output Queues - Help
+:P.The Work with Remote Output Queues (WRKRMTOUTQ) command lists the
+output queues that send their spooled files to another system: the
+queues that have a remote system.  For each one it shows the queue's
+status, the remote system, the writer and its status, and the number of
+spooled files on the queue.
+:P.From the list you can view the queue, work with the queue or its
+writer, and start, hold, release or end the writer.  F21 prints the list
+and can email or archive it as a PDF, CSV or Excel file.
+:P.Run in a batch job, or with OUTPUT(*PRINT), the command prints the
+list instead of showing it.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='WRKRMTOUTQ/OUTQ'.Output queue (OUTQ) - Help
+:XH3.Output queue (OUTQ)
+:P.Which remote output queues to list.  Queues without a remote system
+are never listed.
+:P.The possible values for the output queue are:
+:PARML.
+:PT.:PK def.*ALL:EPK.
+:PD.Every remote output queue in the libraries given.
+:PT.:PV.generic*-name:EPV.
+:PD.The remote output queues whose names start with these characters,
+for example PRT*.
+:PT.:PV.name:EPV.
+:PD.The remote output queue with this name.
+:EPARML.
+:P.The possible values for the library are:
+:PARML.
+:PT.:PK def.*ALL:EPK.
+:PD.Every library.
+:PT.*LIBL
+:PD.The libraries in the job's library list.
+:PT.*CURLIB
+:PD.The job's current library.
+:PT.:PV.name:EPV.
+:PD.This library.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='WRKRMTOUTQ/OUTPUT'.Output (OUTPUT) - Help
+:XH3.Output (OUTPUT)
+:P.Whether the list is shown or printed.
+:PARML.
+:PT.:PK def.*:EPK.
+:PD.An interactive job shows the list.  A batch job prints it.
+:PT.*PRINT
+:PD.The list is printed.  In an interactive job the report prompt and
+the output options are shown first, so the list can also be emailed or
+archived.  A batch job prints it with the default output options.
+:EPARML.
+:EHELP.
+:EPNLGRP.

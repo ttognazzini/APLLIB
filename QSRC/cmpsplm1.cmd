@@ -1,11 +1,15 @@
 /********************************************************************/
 /* COMPARE SPOOL FILE                                               */
 /********************************************************************/
-/* CRTCMD CMD(APLLIB/CMPSPLF)                                       */
-/*        PGM(APLLIB/CMPSPLC1)                                      */
-/*        SRCFILE(APLLIB/QSRC)                                      */
-/*        SRCMBR(CMPSPLM1)                                          */
-/*        REPLACE(*YES)                                             */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/CMPSPL) PGM(APLLIB/CMPSPLC1)                   */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(CMPSPLM1)                      */
+/*          HLPPNLGRP(APLLIB/CMPSPLP1) HLPID(CMPSPL)                   */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
+/*    CRTCMD CMD(APLLIB/CMPSPLF) PGM(APLLIB/CMPSPLC1)                  */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(CMPSPLM1)                      */
+/*          HLPPNLGRP(APLLIB/CMPSPLP1) HLPID(CMPSPLF)                  */
+/*          MSGF(QSYS/QCPFMSG) REPLACE(*YES)                           */
 /********************************************************************/
 /* 2026-12-17 Program and help named APLLIB/: runs without APLLIB on the library list */
              CMD        PROMPT('Compare Spool Files') HLPID(*CMD) +

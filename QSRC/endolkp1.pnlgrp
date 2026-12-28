@@ -1,0 +1,112 @@
+:PNLGRP.
+.*---------------------------------------------------------------------
+.* ENDOLKP1 - Help for command ENDOBJLCK (End Jobs Holding Object Lock)
+.*---------------------------------------------------------------------
+:HELP   NAME=ENDOBJLCK.End Jobs Holding Object Lock - Help
+:P.The End Jobs Holding Object Lock (ENDOBJLCK) command ends the jobs
+that hold or wait for a lock on an object, so that the object can be
+saved, cleared or changed.  For a file, locks on its members count too.
+Each job is ended with ENDJOB OPTION(*IMMED).
+:P.These jobs are never ended:
+:UL.
+:LI.the job that runs the command;
+:LI.system jobs, subsystem monitors and the start-up job (SCPF);
+:LI.jobs of a type not named on JOBTYPE (by default only interactive
+jobs are ended);
+:LI.jobs whose user is a member of a group named on EXCLGRP.
+:EUL.
+:P.One message for each job that was ended, spared by EXCLGRP or could
+not be ended goes to the job log.  The command ends with a completion
+message giving the counts.  If a job could not be ended, for example
+because the user is not authorized to it, escape message CPF9898 is
+sent after the other jobs have been handled.
+:P.:HP2.Authority:EHP2.  The command does not adopt authority.  To end
+another user's job, the user, or the program that runs the command
+through adopted authority, needs job control (*JOBCTL) special
+authority.
+:P.Use PREVIEW(*YES) to see which jobs would be ended without ending
+them.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='ENDOBJLCK/OBJ'.Object (OBJ) - Help
+:XH3.Object (OBJ)
+:P.The object whose locks are looked for, and its library.  For a
+library (OBJTYPE(*LIB)) the library is always QSYS, for example
+OBJ(QSYS/APPDATA) or just OBJ(APPDATA).
+:PARML.
+:PT.*LIBL
+:PD.The library list is searched for the object.
+:PT.*CURLIB
+:PD.The current library is searched.
+:PT.name
+:PD.The library that contains the object.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='ENDOBJLCK/OBJTYPE'.Object type (OBJTYPE) - Help
+:XH3.Object type (OBJTYPE)
+:P.The type of the object, for example *FILE, *LIB, *DTAARA or *PGM.
+The default is *FILE.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='ENDOBJLCK/JOBTYPE'.Job types to end (JOBTYPE) - Help
+:XH3.Job types to end (JOBTYPE)
+:P.Which kinds of job are ended.  Up to five values can be given.
+System jobs, subsystem monitors and the job running the command are
+never ended.
+:PARML.
+:PT.*INTER
+:PD.Interactive jobs (signed-on sessions).  This is the default.
+:PT.*BATCH
+:PD.Batch jobs, including batch immediate jobs.  Prestart jobs are not
+included.
+:PT.*PRESTART
+:PD.Prestart jobs, such as the database server jobs QZDASOINIT that
+ODBC and JDBC connections use.
+:PT.*AUTOSTART
+:PD.Autostart jobs.
+:PT.*WRITER
+:PD.Spooled writer and reader jobs.
+:PT.*ALL
+:PD.Every kind of job above.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='ENDOBJLCK/EXCLGRP'.Skip members of group (EXCLGRP) - Help
+:XH3.Skip members of group (EXCLGRP)
+:P.Jobs whose user is a member of one of these group profiles are not
+ended.  Both the user's group profile and its supplemental groups count.
+Up to ten groups can be given.
+:PARML.
+:PT.*NONE
+:PD.No job is spared because of its user's group.
+:PT.name
+:PD.A group profile, for example QPGMR.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='ENDOBJLCK/LOGLMT'.Job log maximum entries (LOGLMT) - Help
+:XH3.Job log maximum entries (LOGLMT)
+:P.The most messages written to the job log of each job that is ended,
+as on the ENDJOB command.
+:PARML.
+:PT.*SAME
+:PD.The job's own limit is used.
+:PT.*NOMAX
+:PD.There is no limit.
+:PT.0-999999
+:PD.The most messages to write.  0 means no job log.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP NAME='ENDOBJLCK/PREVIEW'.Only list the jobs (PREVIEW) - Help
+:XH3.Only list the jobs (PREVIEW)
+:PARML.
+:PT.*NO
+:PD.The jobs are ended.
+:PT.*YES
+:PD.No job is ended.  A message for each job that would be ended goes to
+the job log.
+:EPARML.
+:EHELP.
+:EPNLGRP.

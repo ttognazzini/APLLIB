@@ -1,9 +1,9 @@
 /**************************************************************************/
-/*  CRTCMD CMD(APLLIB/CVTOSPEC)                                           */
-/*         PGM(APLLIB/CVTOSPB1)                                           */
-/*         SRCFILE(APLLIB/QSRC)                                           */
-/*         SRCMBR(CVTOSPM1)                                               */
-/*         REPLACE(*YES)                                                  */
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/CVTOSPEC) PGM(APLLIB/CVTOSPB1)                 */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(CVTOSPM1)                      */
+/*          VLDCKR(APLLIB/CVTOSPB2) HLPPNLGRP(APLLIB/CVTOSPP1)         */
+/*          HLPID(CVTOSPEC) MSGF(QSYS/QCPFMSG) REPLACE(*YES)           */
 /**************************************************************************/
              CMD        PROMPT('Convert O Specs to PRTF') +
                           VLDCKR(APLLIB/CVTOSPB2) HLPID(CVTOSPEC) +

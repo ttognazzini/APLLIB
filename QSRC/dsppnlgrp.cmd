@@ -1,3 +1,7 @@
+/* To build (BLDAPLC1 runs the same command):                          */
+/*    CRTCMD CMD(APLLIB/DSPPNLGRP) PGM(APLLIB/DSPPNLB1)                */
+/*          SRCFILE(APLLIB/QSRC) SRCMBR(DSPPNLGRP) MSGF(QSYS/QCPFMSG)  */
+/*          REPLACE(*YES)                                              */
              CMD        PROMPT('Display Panel Group')
              PARM       KWD(HELP) TYPE(E1) MIN(1) MAX(25) PROMPT('Help Identifiers')
  E1:         ELEM       TYPE(Q1) MIN(1) PROMPT('Pannel group')
