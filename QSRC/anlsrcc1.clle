@@ -41,12 +41,12 @@
 /*------------------------------------------------------------------*/
              IF         COND(&SBMJOB *EQ 'Y') THEN(DO)
 /* Submit analysis program                                          */
-             SBMJOB     CMD(CALL PGM(ANLSRCC2) PARM(&SRCFLIB &STR01 +
+             SBMJOB     CMD(CALL PGM(APLLIB/ANLSRCC2) PARM(&SRCFLIB &STR01 +
                           &STR02 &STR03 &STR04 &STR05 &STR06 &STR07 +
                           &STR08 &STR09 &STR10 &CMATCH)) JOB(ANLSRCF)
              ENDDO
              ELSE       CMD(DO)
-             CALL       PGM(ANLSRCC2) PARM(&SRCFLIB &STR01 &STR02 +
+             CALL       PGM(APLLIB/ANLSRCC2) PARM(&SRCFLIB &STR01 &STR02 +
                           &STR03 &STR04 &STR05 &STR06 &STR07 &STR08 +
                           &STR09 &STR10 &CMATCH)
              ENDDO

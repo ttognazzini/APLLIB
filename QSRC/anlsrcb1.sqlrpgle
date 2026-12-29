@@ -15,8 +15,9 @@
       *****************************************************************
       * Overridden source file
      FSRCMBR    IF   F  122        Disk    usropn
-      * Printerfile
+      * Printerfile, opened from this program's own library
      FANLSRCO1  O    E             Printer oflind(*in98) usropn
+     F                                     extfile(#prtfile)
       *****************************************************************
       * Timestamp
      D #tmstmp         s               z
@@ -35,10 +36,12 @@
      D #psds          sds
      D  #psds_sts        *status
      D  #psds_pgm        *proc
+     D  #psds_lib             81     90A
      D  #psds_job            244    253A
      D  #psds_usr            254    263A
      D  #psds_jnr            264    269A
       *
+     D #prtfile        s             21a   inz(*blanks)
      D #char008        s              8a   inz(*blanks)
      D #char010        s             10a   inz(*blanks)
      D LetUC           C                   Const('ABCDEFGHIJKLMNOPQRSTUVWXYZ')
@@ -67,8 +70,8 @@
      I                                 13  122  SRCDTA
 
        // default SQL options, rarely do any of these change
-       Exec SQL Set Option Commit = *none, UsrPrf = *owner, datfmt = *ISO,
-                           DynUsrPrf = *owner, CloSQLCsr = *endmod;
+       Exec SQL Set Option Commit = *none, UsrPrf = *user, datfmt = *ISO,
+                           DynUsrPrf = *user, CloSQLCsr = *endmod;
 
       *****************************************************************
       * Main Routine
@@ -194,6 +197,7 @@
      C                                     %TrimR(p$stg09)+'  '+
      C                                     %TrimR(p$stg10)
       *
+     C                   eval      #prtfile=%trimr(#psds_lib)+'/ANLSRCO1'
      C                   open      ANLSRCO1
      C                   write     ANLSRC01
      C                   write     ANLSRC05

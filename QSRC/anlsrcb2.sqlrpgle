@@ -61,7 +61,7 @@
       *-------------------------------------------------------------------------
       * Prototypes
       *-------------------------------------------------------------------------
-     D QDBRTVFD        PR                  ExtPgm('QDBRTVFD')
+     D QDBRTVFD        PR                  ExtPgm('QSYS/QDBRTVFD')
      Db                                    like(VRcVar)
      D                               10i 0 Const
      D                               20
@@ -75,8 +75,8 @@
       *
 
        // default SQL options, rarely do any of these change
-       Exec SQL Set Option Commit = *none, UsrPrf = *owner, datfmt = *ISO,
-                           DynUsrPrf = *owner, CloSQLCsr = *endmod;
+       Exec SQL Set Option Commit = *none, UsrPrf = *user, datfmt = *ISO,
+                           DynUsrPrf = *user, CloSQLCsr = *endmod;
 
       ****************************************************************
      C     *entry        plist
