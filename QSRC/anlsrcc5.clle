@@ -66,7 +66,7 @@
              CHGVAR     VAR(&#XLATE) VALUE('0')
              CHGVAR     VAR(&#TRIM) VALUE('1')
              CHGVAR     VAR(&#WILD) VALUE(' ')
-             CALL       PGM(QCLSCAN) PARM(&#STRING &#STRLEN &#STRPOS +
+             CALL       PGM(QSYS/QCLSCAN) PARM(&#STRING &#STRLEN &#STRPOS +
                           &#PATTERN &#PATLEN &#XLATE &#TRIM &#WILD +
                           &#RESULT)
              IF         COND(&#RESULT *NE 0) THEN(DO)
@@ -88,7 +88,7 @@
              GOTO       CMDLBL(ERROR)
              ENDDO
 /* Check if SRCF  */
-             CALL       PGM(ANLSRCB2) PARM(&SRCF &SRCLIB &RCVVAR)
+             CALL       PGM(APLLIB/ANLSRCB2) PARM(&SRCF &SRCLIB &RCVVAR)
              IF         COND(%SST(&RCVVAR 13 3) *NE 'SRC') THEN(DO)
              CHGVAR     VAR(&MSG) VALUE('File' *BCAT &SRCF *BCAT 'in +
                           library' *BCAT &SRCLIB *BCAT 'is not a +

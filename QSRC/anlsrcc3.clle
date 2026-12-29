@@ -65,18 +65,18 @@
              IF         COND(%SST(&SRCFLIB 1 1) *EQ '*') THEN(DO)
 
 /* Ceate UsrSpc  */
-        CALL       PGM(QUSCRTUS) PARM(&USRSPC &EXTATTR &USSIZE +
+        CALL       PGM(QSYS/QUSCRTUS) PARM(&USRSPC &EXTATTR &USSIZE +
                      &USINIT &USAUTH &USTEXT &USREPL &ERROR)
 
 /* Fill UsrSpc */
              CHGVAR     VAR(&FORMAT) VALUE('OBJL0100')
              CHGVAR     VAR(&OBJ)    VALUE('*ALL      ' *CAT &SRCLIB)
              CHGVAR     VAR(&OBJTYP) VALUE('*FILE')
-             CALL       PGM(QUSLOBJ) PARM(&USRSPC &FORMAT &OBJ +
+             CALL       PGM(QSYS/QUSLOBJ) PARM(&USRSPC &FORMAT &OBJ +
                           &OBJTYP &ERROR)
 
 /* Read head */
-             CALL       PGM(QUSRTVUS) PARM(&USRSPC &STRPOS &LEN +
+             CALL       PGM(QSYS/QUSRTVUS) PARM(&USRSPC &STRPOS &LEN +
                           &RCVV1 &ERROR)
 
 /* Retrieve start position */
@@ -91,7 +91,7 @@
 
  LOOP:       IF         COND(&COUNT *LT 1) THEN(GOTO CMDLBL(ENDE))
 /* Read positions */
-             CALL       PGM(QUSRTVUS) PARM(&USRSPC &STRPOS &LEN +
+             CALL       PGM(QSYS/QUSRTVUS) PARM(&USRSPC &STRPOS &LEN +
                           &RCVV2 &ERROR)
              CHGVAR     VAR(&SRCF) VALUE(%SST(&RCVV2 1 10))
 /* Check if PF    */
@@ -102,9 +102,9 @@
              IF         COND(&OBJATR *EQ 'PF' *OR &OBJATR *EQ +
                           'PF38') THEN(DO)
 /* Check if SRCF  */
-             CALL       PGM(ANLSRCB2) PARM(&SRCF &SRCLIB &RCVVAR)
+             CALL       PGM(APLLIB/ANLSRCB2) PARM(&SRCF &SRCLIB &RCVVAR)
              IF         COND(%SST(&RCVVAR 13 3) *EQ 'SRC') THEN(DO)
-             CALL       PGM(ANLSRCC4) PARM(&SRCFLIB &STR01 &STR02 +
+             CALL       PGM(APLLIB/ANLSRCC4) PARM(&SRCFLIB &STR01 &STR02 +
                           &STR03 &STR04 &STR05 &STR06 &STR07 &STR08 +
                           &STR09 &STR10 &CMATCH &SRCF &SRCLIB)
              ENDDO
@@ -117,13 +117,13 @@
              GOTO       CMDLBL(LOOP)
 
 /* Delete UsrSpc  */
- ENDE:       CALL       PGM(QUSDLTUS) PARM(&USRSPC &ERROR)
+ ENDE:       CALL       PGM(QSYS/QUSDLTUS) PARM(&USRSPC &ERROR)
              GOTO       CMDLBL(EOP)
              ENDDO
 
 /* If SRCF is a real file name                           */
              ELSE       CMD(DO)
-             CALL       PGM(ANLSRCC4) PARM(&SRCFLIB &STR01 &STR02 +
+             CALL       PGM(APLLIB/ANLSRCC4) PARM(&SRCFLIB &STR01 &STR02 +
                           &STR03 &STR04 &STR05 &STR06 &STR07 &STR08 +
                           &STR09 &STR10 &CMATCH &SRCF &SRCLIB)
              GOTO       CMDLBL(EOP)
