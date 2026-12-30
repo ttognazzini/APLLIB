@@ -2,10 +2,9 @@
 .*---------------------------------------------------------------------
 :HELP   NAME=SRJ.Submit Restore Journal
 :P.This command was created to allow quick restoring of journals in a
-batch program. It requires that EXPJRNE exists in library TK. EXPJRNE
-is an open source project you can google it needed.
-:P.This command just submits a call the EXPJRNE command to restore journal
-entries to a specified file.
+batch program. It submits the EXPJRN command to export journal entries
+to a specified file. Use the EXPJRN command if an ending date or any
+other option is needed.
 :P.To use, enter the command followed by the file name you want the journals
 for an press enter. Including the file first allows the program to populate
 a lot of the other parameters.
@@ -15,7 +14,7 @@ to it. The file willbe created in a librarty that is the same as the user
 profiel running the command. All the defaults are overridable when the
 command is prompted.
 :H2.Example:
-:P.RJS FLPOHDR <f4>
+:P.SRJ FLPOHDR <f4>
 :P.This opens the command prompt with the defaults filled in to
 restore the journals for file FLPOHDR for the last 5 days to file
 FLPOHDRRJ in a library the same as the user prompting the command.
@@ -31,7 +30,7 @@ is qualified the a file and library name can be entered.
 :XH3.OBJTYPE - Object Type
 :P.This parameter allows the object type to be entered. It defaults
 to *FILE since the intent of this program is to restore journals for a
-file. It can be changed to any object type the EXPJRNE command supports.
+file. It can be changed to any object type the EXPJRN command supports.
 :EHELP.
 .*---------------------------------------------------------------------
 :HELP   NAME='SRJ/FROMDATE'.FROMDATE - From Date

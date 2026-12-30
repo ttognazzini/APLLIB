@@ -21,7 +21,6 @@ Dcl-Proc Main;
   Dcl-S objLib char(10);
   Dcl-S outFNme char(10);
   Dcl-S outFLib char(10);
-  Dcl-S toDte Char(10);
 
   objNme = %subst(obj:1:10);
   objLib = %subst(obj:11:10);
@@ -47,23 +46,11 @@ Dcl-Proc Main;
     jobNme = 'SRJ_' + %subst(objNme:1:6);
   EndIf;
 
-  // get from date, if less than 6 chars, assume it is a number of dayts from today
-  If %len(%trim(frmDte)) < 6;
-    frmDte = %char(%date() - %days(%dec(frmDte:5:0)):*mdy0);
-  EndIf;
-  toDte = %char(%date():*mdy0);
-
-  // Try to add TK to the end of the library list, ignore errors
-  #$CMD('ADDLIBLE TK *LAST':1);
-
-  // Set global variables for parameters passed
+  // Submit the export.  EXPJRN takes the from date as a number of days back or as a date.
   #$CMD('SBMJOB CMD(+
-            EXPJRNE OBJ(' + %trim(objLib) + '/' + %trim(objNme) + ') +
+            APLLIB/EXPJRN OBJ(' + %trim(objLib) + '/' + %trim(objNme) + ') +
                     OBJTYPE(' + %trim(objTyp) + ') +
-                    FROMDATE(' + %trim(frmDte) + ') +
-                    FROMTIME(000000) +
-                    TODATE(' + %trim(toDte) + ') +
-                    TOTIME(235959) +
+                    FROMDATE(''' + %trim(frmDte) + ''') +
                     OUTFILE(' + %trim(outFLib) + '/' + %trim(outFNme) + ')+
             ) +
             JOB(' + %trim(jobNme) + ')');

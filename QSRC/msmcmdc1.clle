@@ -1,10 +1,22 @@
 /* Move source member with search capabilities */
-Pgm Parm(&srcMbr &srcFle &srcLib &server)
+
+/* The FTP user ID and password come from the command. When the command says     */
+/* *DTAARA they come from data area APLLIB/MSMCMDC1: positions 1-10 hold the     */
+/* user ID and 11-138 the password. MSMCMDC3 creates the data area.              */
+/* LOG(*NO) keeps the password out of the job log.                               */
+Pgm Parm(&srcMbr &srcFle &srcLib &server &user &password)
+  DclPrcOpt Log(*NO)
+
   /* Input parameters */
   Dcl &srcmbr   *Char Len(10)
   Dcl &srcFle   *Char Len(10)
   Dcl &srcLib   *Char Len(10)
   Dcl &server   *Char Len(50)
+  Dcl &user     *Char Len(10)
+  Dcl &password *Char Len(128)
+
+  /* Work variables */
+  Dcl &login    *Char Len(138)
   Dcl &srcTyp   *Char Len(10)
   Dcl &srcTxt   *Char Len(50)
 
@@ -23,6 +35,41 @@ Pgm Parm(&srcMbr &srcFle &srcLib &server)
     Return
   EndDo
 
+  /* A user ID on the command needs its own password, and the other way around */
+  If ((&user *eq '*DTAARA' *and &password *ne '*DTAARA') *or +
+      (&user *ne '*DTAARA' *and &password *eq '*DTAARA')) (Do)
+    SndPgmMsg  MsgId(CPF9898) MsgF(QSYS/QCPFMSG) MsgType(*ESCAPE) +
+                 MsgDta('Enter both USER and PASSWORD, or neither. +
+                         Source code not moved')
+  EndDo
+
+  /* Get the user ID and password from the data area */
+  If (&user *eq '*DTAARA') (Do)
+    RtvDtaAra  DtaAra(APLLIB/MSMCMDC1 (1 138)) RtnVar(&login)
+    MonMsg CPF0000 Exec(Do)
+      SndPgmMsg  MsgId(CPF9898) MsgF(QSYS/QCPFMSG) MsgType(*ESCAPE) +
+                   MsgDta('Data area APLLIB/MSMCMDC1 was not found or +
+                           you are not authorized to it. See the help +
+                           for MSM. Source code not moved')
+    EndDo
+    ChgVar &user     %sst(&login 1 10)
+    ChgVar &password %sst(&login 11 128)
+  EndDo
+
+  If (&user *eq ' ' *or &password *eq ' ') (Do)
+    SndPgmMsg  MsgId(CPF9898) MsgF(QSYS/QCPFMSG) MsgType(*ESCAPE) +
+                 MsgDta('Data area APLLIB/MSMCMDC1 needs both a user ID +
+                         and a password. See the help for MSM. Source +
+                         code not moved')
+  EndDo
+
+  /* The FTP script puts quotes around both values */
+  If (%scan('''' &user) *ne 0 *or %scan('''' &password) *ne 0) (Do)
+    SndPgmMsg  MsgId(CPF9898) MsgF(QSYS/QCPFMSG) MsgType(*ESCAPE) +
+                 MsgDta('The user ID and password cannot contain an +
+                         apostrophe. Source code not moved')
+  EndDo
+
   /* get the source type and text */
   RTVMBRD FILE(&SRCLIB/&SRCFLE) MBR(&SRCMBR) SRCTYPE(&SRCTYP) TEXT(&SRCTXT)
 
@@ -32,7 +79,7 @@ Pgm Parm(&srcMbr &srcFle &srcLib &server)
   RUNSQL 'Create Table QTEMP/MSMCMDC1IN ( script char(200) )' +
           COMMIT(*NONE)
   RUNSQL ('Insert into QTEMP/MSMCMDC1IN (SCRIPT) +
-            values(''''''ROOT400'''' ''''green2012''''''), +
+            values(''''''' *cat &user *tcat ''''' ''''' *cat &password *tcat '''''''), +
                   (''lcd ' *cat &srcLib *tcat '''), +
                   (''cd ' *cat &srcLib *tcat '''), +
                   (''put ' *cat &srcFle *tcat '.' *cat &srcMbr *tcat '''), +
@@ -54,5 +101,9 @@ Pgm Parm(&srcMbr &srcFle &srcLib &server)
   FTP &server
   DltOvr INPUT
   DltOvr OUTPUT
+
+  /* The script holds the password, do not leave it in QTEMP */
+  DltF QTEMP/MSMCMDC1IN
+  MonMsg CPF0000
 
 EndPgm
