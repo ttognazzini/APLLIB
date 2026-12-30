@@ -1,0 +1,182 @@
+:PNLGRP.
+.*---------------------------------------------------------------------
+:HELP   NAME=EXPJRN.Export Journal Entries (EXPJRN)
+:P.This command writes the journal entries of an object to an output
+file. For a database file, each entry is split back into the columns of
+the original file. The output file can be queried over and over again,
+the same way as the original file.
+:P.Each record in the output file starts with columns that describe the
+entry, like the entry type, date, time, job, user and program. The
+columns of the original file follow, with the values the record had at
+that time.
+:P.:HP2.Entry types (JOENTT) for a file:EHP2.
+:UL COMPACT.
+:LI.PT, PX - Record added
+:LI.UB - Record before it was changed
+:LI.UP - Record after it was changed
+:LI.DL - Record deleted
+:LI.BR, UR, DR - Record changed back by a rollback
+:LI.CR - Member cleared
+:LI.DM - Member deleted
+:EUL.
+:P.CR, DM and DR entries hold no record, so the file columns are null.
+UB entries are only there if the file is journaled with both images.
+:P.:HP2.Example 1:EHP2. Export the entries of today for file FLPOHDR to
+file FLPOHDRRJ in a library with the same name as your user profile.
+:XMP.
+EXPJRN FLPOHDR
+:EXMP.
+:P.:HP2.Example 2:EHP2. Export the last 5 days.
+:XMP.
+EXPJRN FLPOHDR FROMDATE(5)
+:EXMP.
+:P.:HP2.Example 3:EHP2. Export one hour to a file in QTEMP.
+:XMP.
+EXPJRN FLPOHDR FROMDATE(120126) FROMTIME(080000) TODATE(120126)
+       TOTIME(090000) OUTFILE(QTEMP/FLPOHDRRJ)
+:EXMP.
+:P.This command can run for a long time. Use the SRJ command to submit
+it to batch.
+:P.:HP2.What can not be exported:EHP2.
+:UL COMPACT.
+:LI.Files with large object columns, like CLOB or BLOB.
+:LI.Minimized entries, from a journal with MINENTDTA(*FILE).
+:EUL.
+:P.The command ends with an error message in these cases.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EXPJRN/OBJ'.Object - Help
+:XH3.OBJ - Object
+:P.The name and library of the object to export the journal entries of.
+:P.This is a required parameter.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EXPJRN/OBJTYPE'.Object type - Help
+:XH3.OBJTYPE - Object type
+:PARML.
+:PT.:PK DEF.*FILE:EPK.
+:PD.A physical file or table.
+:PT.:PK.*DTAARA:EPK.
+:PD.A data area. The entry is exported in column JOESD, and the value starts
+in position 29.
+:PT.:PK.*DTAQ:EPK.
+:PD.A data queue. The first 2100 characters of the entry are exported in
+column JOESD. The message starts after some binary data.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EXPJRN/MBR'.Member - Help
+:XH3.MBR - Member
+:P.The member of the file to export. This is only used for files.
+:PARML.
+:PT.:PK DEF.*FIRST:EPK.
+:PD.The first member.
+:PT.:PK.*ALL:EPK.
+:PD.All the members. Column JOMBR has the member name.
+:PT.:PK.member-name:EPK.
+:PD.The name of the member.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EXPJRN/FROMDATE'.Starting date - Help
+:XH3.FROMDATE - Starting date
+:PARML.
+:PT.:PK DEF.*CURRENT:EPK.
+:PD.Today.
+:PT.:PK.days-back:EPK.
+:PD.A number of up to 5 digits is the number of days before today. For
+example, 5 starts 5 days ago.
+:PT.:PK.date:EPK.
+:PD.A date in the format of the job, like 120126 or '12/01/26'. The year
+can have 4 digits. A date like '2026-12-01' can be used in any job.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EXPJRN/FROMTIME'.Starting time - Help
+:XH3.FROMTIME - Starting time
+:P.The time on the starting date to start from, as hhmmss. The default is
+the start of the day.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EXPJRN/TODATE'.Ending date - Help
+:XH3.TODATE - Ending date
+:P.The last date to export. The values are the same as for the starting
+date. The default is *CURRENT, which is today.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EXPJRN/TOTIME'.Ending time - Help
+:XH3.TOTIME - Ending time
+:P.The time on the ending date to stop at, as hhmmss. The default is the
+end of the day.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EXPJRN/OUTFILE'.Output file - Help
+:XH3.OUTFILE - Output file
+:P.The file the entries are written to. If the file exists, it must be a
+file that was created by this command.
+:PARML.
+:PT.:PK DEF.*DFT:EPK.
+:PD.The object name followed by RJ. If the name ends in PF, the RJ
+replaces it. Only the first 8 characters of a longer name are used.
+:PT.:PK.file-name:EPK.
+:PD.The name of the file.
+:EPARML.
+:P.The possible libraries are:
+:PARML.
+:PT.:PK DEF.*USER:EPK.
+:PD.The library with the same name as your user profile.
+:PT.:PK.library-name:EPK.
+:PD.The name of the library.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EXPJRN/MBROPT'.Replace or add records - Help
+:XH3.MBROPT - Replace or add records
+:PARML.
+:PT.:PK DEF.*REPLACE:EPK.
+:PD.The output file is deleted and created again.
+:PT.:PK.*ADD:EPK.
+:PD.The entries are added to the output file. The file must have the same
+columns, so it can only be used for entries of the same file.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EXPJRN/TPLFILE'.Template file - Help
+:XH3.TPLFILE - Template file
+:P.The file that has the columns to split the entries into.
+:PARML.
+:PT.:PK DEF.*OBJ:EPK.
+:PD.The file the entries are exported for.
+:PT.:PK.file-name:EPK.
+:PD.Use a copy of the file with the old columns if the columns were
+changed after the entries were made. The entries do not say which
+columns they were made with, so they are wrong if the columns do not
+match.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EXPJRN/JRN'.Journal - Help
+:XH3.JRN - Journal
+:PARML.
+:PT.:PK DEF.*OBJ:EPK.
+:PD.The journal the object is journaled to now.
+:PT.:PK.journal-name:EPK.
+:PD.The journal to read. Use this if the object was journaled to a
+different journal before.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='EXPJRN/RCVRNG'.Range of journal receivers - Help
+:XH3.RCVRNG - Range of journal receivers
+:PARML.
+:PT.:PK DEF.*CURCHAIN:EPK.
+:PD.All the receivers in the current chain.
+:PT.:PK.*CURRENT:EPK.
+:PD.Only the receiver that is attached now.
+:PT.:PK.starting and ending receiver:EPK.
+:PD.The first and last receiver to read. *CURRENT can be used as the
+ending receiver.
+:EPARML.
+:EHELP.
+.*---------------------------------------------------------------------
+:EPNLGRP.

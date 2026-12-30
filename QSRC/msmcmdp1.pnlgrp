@@ -16,6 +16,27 @@ MSM NVC023
 :XMP.
 MSM NVC023 SERVER(WINCH400)
 :EXMP.
+:P.:HP2.FTP user ID and password:EHP2.
+:P.MSM uses FTP, which needs a user ID and password for the server the
+source is moved to. They are kept in data area APLLIB/MSMCMDC1, so they
+do not have to be entered each time. MSM sends an error message if the
+data area is not found, or if the user ID or the password is blank.
+:P.The data area is 138 characters long:
+:UL COMPACT.
+:LI.Positions 1 to 10 are the user ID.
+:LI.Positions 11 to 138 are the password. It is case sensitive.
+:EUL.
+:P.To create the data area, copy source member MSMCMDC3 from APLLIB/QSRC
+to your own library, put your user ID and password in it, compile it and
+call it once. Then delete the copy.
+:P.To change the user ID or the password later:
+:XMP.
+CHGDTAARA DTAARA(APLLIB/MSMCMDC1 (1 10)) VALUE('user')
+CHGDTAARA DTAARA(APLLIB/MSMCMDC1 (11 128)) VALUE('password')
+:EXMP.
+:P.Everyone who uses MSM needs *USE authority to the data area. Anyone
+with that authority can also read the password, so do not give it to
+*PUBLIC, and use a user ID that has no more authority than MSM needs.
 :EHELP.
 .*---------------------------------------------------------------------
 :HELP   NAME='MSM/SRCMBR'.Source Member - Help
@@ -62,5 +83,21 @@ move the source back to the production server you can call the command
 from the development server and change the server option to WINCH400.
 :p.The command can be used to move source code to any server recahable on
 the network. Just use the host name or I/P address of the server.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='MSM/USER'.FTP user ID - Help
+:XH3.USER - FTP user ID
+:P.The user ID to sign on to the server with.
+:P.The default of *DTAARA uses the user ID and password in data area
+APLLIB/MSMCMDC1. If you enter a user ID you must also enter its password.
+:EHELP.
+.*---------------------------------------------------------------------
+:HELP   NAME='MSM/PASSWORD'.FTP password - Help
+:XH3.PASSWORD - FTP password
+:P.The password for the user ID. It is case sensitive, so put it in
+apostrophes. It cannot contain an apostrophe. The password is not shown
+on the screen or in the job log.
+:P.The default of *DTAARA uses the user ID and password in data area
+APLLIB/MSMCMDC1.
 :EHELP.
 :EPNLGRP.

@@ -15,3 +15,12 @@
                           PROMPT('*SEARCH, Source Library')
              PARM       KWD(SERVER) TYPE(*CHAR) LEN(50) +
                           DFT(WINCHTST) PROMPT('Server ID, IP or Host name')
+             PARM       KWD(USER) TYPE(*NAME) LEN(10) DFT(*DTAARA) +
+                          SPCVAL((*DTAARA *DTAARA)) +
+                          CHOICE('*DTAARA, User ID') +
+                          PROMPT('FTP user ID')
+             PARM       KWD(PASSWORD) TYPE(*CHAR) LEN(128) +
+                          DFT(*DTAARA) SPCVAL((*DTAARA *DTAARA)) +
+                          CASE(*MIXED) DSPINPUT(*NO) +
+                          CHOICE('*DTAARA, Password') +
+                          PROMPT('FTP password')

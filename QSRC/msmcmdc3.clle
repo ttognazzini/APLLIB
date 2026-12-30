@@ -1,0 +1,41 @@
+/* Create data area APLLIB/MSMCMDC1, the FTP user ID and password for MSM */
+
+/* Put your own user ID and password in the two values below, compile this      */
+/* program and call it once. Use the user ID and password of the server that    */
+/* MSM sends source to. The password is case sensitive.                         */
+
+/* Do this in a copy of the member in your own library, so the password is not  */
+/* saved in APLLIB/QSRC. Delete the copy and its program when you are done.     */
+
+/* Data area layout: positions 1-10 user ID, 11-138 password.                   */
+
+/* Only the owner is authorized to the data area. For each user of MSM:         */
+/*   GRTOBJAUT OBJ(APLLIB/MSMCMDC1) OBJTYPE(*DTAARA) USER(name) AUT(*USE)        */
+Pgm
+  DclPrcOpt Log(*NO)
+
+  Dcl &user     *Char Len(10)  Value('YOURUSER')
+  Dcl &password *Char Len(128) Value('YOURPASSWORD')
+
+  Dcl &login    *Char Len(138)
+
+  If (&user *eq 'YOURUSER' *or &password *eq 'YOURPASSWORD') (Do)
+    SndPgmMsg  MsgId(CPF9898) MsgF(QSYS/QCPFMSG) MsgType(*ESCAPE) +
+                 MsgDta('Put your own user ID and password in the source +
+                         of MSMCMDC3 first. Nothing was changed')
+  EndDo
+
+  ChgVar &login (&user *cat &password)
+
+  /* Keep an existing data area and its authorities, only change the value */
+  ChkObj Obj(APLLIB/MSMCMDC1) ObjType(*DTAARA)
+  MonMsg CPF9801 Exec( +
+    CrtDtaAra DtaAra(APLLIB/MSMCMDC1) Type(*CHAR) Len(138) +
+              Text('MSM - FTP user ID and password') Aut(*EXCLUDE))
+
+  ChgDtaAra DtaAra(APLLIB/MSMCMDC1 *ALL) Value(&login)
+
+  SndPgmMsg  Msg('Data area APLLIB/MSMCMDC1 now holds the user ID and +
+                  password for MSM.')
+
+EndPgm
