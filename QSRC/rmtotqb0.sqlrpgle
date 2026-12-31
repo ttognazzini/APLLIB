@@ -15,6 +15,7 @@ Ctl-Opt debug option(*srcstmt:*nodebugio:*nounref) DftActGrp(*No) ActGrp(*Caller
 
 /Copy APLLIB/QSRC,BASFNCV1PR   // Prototypes for all #$ procedures
 /Copy APLLIB/QSRC,APLSRVV1PR   // prototypes for $ procedures used for template programs
+/Copy QSRC,RMTOTQAP            // Retrieve Output Queue Information API
 
 Dcl-Pr QCMDEXC ExtPgm('QSYS/QCMDEXC');
   command Char(512) Const;
@@ -44,13 +45,11 @@ Dcl-Proc Main;
   queue = %trim(otqLib) + '/' + %trim(otqNme);
 
   // the writer the queue has now
-  Clear wtrNme;
-  Exec SQL
-    Select coalesce(substr(Writer_Job_Name, locate_in_string(Writer_Job_Name, '/', -1) + 1), '')
-      Into :wtrNme
-      From QSYS2.Output_Queue_Info
-      Where (Output_Queue_Library_Name, Output_Queue_Name) = (:otqLib, :otqNme);
-  If sqlState >= '02';
+  Reset apiErrorDs;
+  Clear outq0100;
+  QSPROUTQ(outq0100:%size(outq0100):'OUTQ0100':otqNme + otqLib:apiErrorDs);
+  wtrNme = outq0100.writer;
+  If apiErrorDs.bytesAvail > 0;
     pmrMessage = 'Output queue ' + queue + ' was not found.';
     Return;
   EndIf;

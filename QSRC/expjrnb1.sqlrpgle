@@ -14,6 +14,10 @@ Ctl-Opt Option(*SrcStmt) DftActGrp(*No) ActGrp(*new) BndDir('APLLIB/APLLIB') Mai
 //   4. CPYF FMTOPT(*NOCHK) lays the record images over the columns.  This is a straight copy of
 //      the bytes, so invalid numbers in the original file stay the way they are.
 //   5. Columns that were null in the entry are set to null.
+// The record image does not hold the values of large object and XML columns, only a pointer.  For a file
+// with those columns, steps 4 and 5 are done in a work file and then
+//   6. DISPLAY_JOURNAL reads the same entries again, it returns the values after the record image.
+//   7. The work file and the values are put together in the output file.
 
 /Copy APLLIB/QSRC,BASFNCV1PR // prototypes for all #$ procedures
 
@@ -23,10 +27,11 @@ Dcl-C WORK 'QTEMP/EXPJRNW2';
 Dcl-C ADDED 'QTEMP/EXPJRNW3';
 Dcl-C DDS 'QTEMP/EXPJRNW4';
 Dcl-C FIELDS 'QTEMP/EXPJRNW5';
+Dcl-C SPLIT 'QTEMP/EXPJRNW6';
+Dcl-C LOBS 'QTEMP/EXPJRNW7';
 
 // Entry types to export for each object type
 Dcl-C FILE_ENTRIES 'JRNCDE(*ALL) ENTTYP(BR DL DR PT PX UB UP UR CR DM)';
-Dcl-C NO_IMAGE '(''CR'',''DM'',''DR'')'; // file entries that do not hold a record
 Dcl-C DTAARA_ENTRIES 'JRNCDE(E) ENTTYP(EE EA EB)';
 Dcl-C DTAQ_ENTRIES 'JRNCDE(Q) ENTTYP(QS QR QK QL QJ QC)';
 
@@ -51,9 +56,13 @@ Dcl-S frmDte date;
 Dcl-S toDte date;
 Dcl-S imgLen int(10); // length of the record image
 Dcl-S colCnt int(10); // number of columns in the template file
+Dcl-S lobCnt int(10); // number of large object and XML columns in the template file
 Dcl-S sqlFile ind; // the output file is created from SQL and not from DDS
 Dcl-S target varchar(21); // file the entries are built in
 Dcl-S tgtSql varchar(25); // same file, as used in an SQL statement
+Dcl-S cpySql varchar(25); // file the record images are copied to, as used in an SQL statement
+Dcl-S noImgLen int(10); // length of an entry that does not hold a record
+Dcl-S noImage varchar(50); // SQL condition for these entries
 Dcl-S entCnt int(20);
 Dcl-S noImgCnt int(20); // number of entries that do not hold a record
 Dcl-S errMsg varchar(500); // an error was found if this is not blank
@@ -121,6 +130,12 @@ Dcl-Proc Main;
   EndIf;
   If errMsg = '';
     SetNulls();
+  EndIf;
+  If errMsg = '' and lobCnt > 0 and entCnt > noImgCnt;
+    ReadLobs();
+  EndIf;
+  If errMsg = '' and lobCnt > 0 and entCnt > noImgCnt;
+    AddLobs();
   EndIf;
   If errMsg = '' and mbrOpt = '*ADD' and target = ADDED;
     AddToOutput();
@@ -247,12 +262,22 @@ Dcl-Proc FindObject;
     jrnLib = objJrnLib;
   EndIf;
 
+  // Some entries do not hold a record, like a clear, or a delete if only after-images are journaled.  The
+  // length of these is 555 for the header fields, and 1 for the null indicator of every column.
+  If objTyp = '*FILE';
+    Exec SQL
+      Select 555 + column_count into :noImgLen
+        from QSYS2.SYSTABLES
+        where system_table_schema = :objLib and system_table_name = :objNme;
+    noImage = 'JOENTL <= ' + %char(noImgLen);
+  EndIf;
+
 End-Proc;
 
 
 // Find the template file, and get the length and the number of columns of its records
 Dcl-Proc FindTemplate;
-  Dcl-S lobCnt int(10);
+  Dcl-S lnkCnt int(10);
   Dcl-S tblTyp char(1);
 
   // Data areas and data queues have no columns, the entry is exported as text
@@ -284,14 +309,15 @@ Dcl-Proc FindTemplate;
   EndIf;
   sqlFile = (tblTyp = 'T');
 
-  // The data of a large object is not in the record image
+  // The values of these columns are not in the record image
   Exec SQL
-    Select count(*) into :lobCnt
+    Select count(case when data_type <> 'DATALINK' then 1 end), count(case when data_type = 'DATALINK' then 1 end)
+      into :lobCnt, :lnkCnt
       from QSYS2.SYSCOLUMNS
       where system_table_schema = :tplLib and system_table_name = :tplNme
         and data_type in ('CLOB','BLOB','DBCLOB','XML','DATALINK');
-  If lobCnt > 0;
-    errMsg = 'File ' + Qual(tplLib:tplNme) + ' has large object columns, which can not be exported.';
+  If lnkCnt > 0;
+    errMsg = 'File ' + Qual(tplLib:tplNme) + ' has DATALINK columns, which can not be exported.';
   EndIf;
 
 End-Proc;
@@ -471,10 +497,10 @@ Dcl-Proc BuildWork;
 
     // Give entries without a record the image of another entry, because blanks are not valid in every
     // type of column.  The columns are set to null after the copy.
-    Exec SQL Select count(*) into :noImgCnt from QTEMP.EXPJRNW2 where JOENTT in ('CR','DM','DR');
+    Exec SQL Select count(*) into :noImgCnt from QTEMP.EXPJRNW2 where JOENTL <= :noImgLen;
     If noImgCnt > 0 and noImgCnt < entCnt;
-      RunSql('Update ' + WORK + ' set JOESD = (Select JOESD from ' + WORK + ' where JOENTT not in ' + NO_IMAGE +
-             ' fetch first row only) where JOENTT in ' + NO_IMAGE);
+      RunSql('Update ' + WORK + ' set JOESD = (Select JOESD from ' + WORK + ' where not ' + noImage +
+             ' fetch first row only) where ' + noImage);
     EndIf;
   EndIf;
 
@@ -497,6 +523,7 @@ End-Proc;
 Dcl-Proc BuildOutput;
   Dcl-S tgtLib char(10);
   Dcl-S tgtNme char(10);
+  Dcl-S cpyFile varchar(21);
 
   tgtLib = %subst(target:1:%scan('/':target)-1);
   tgtNme = %subst(target:%scan('/':target)+1);
@@ -535,10 +562,20 @@ Dcl-Proc BuildOutput;
       Select ' + HEADER + ' from ' + WORK + ' as w order by rrn(w)');
     Return;
   EndIf;
+  cpySql = tgtSql;
+  cpyFile = target;
+  If lobCnt > 0;
+    CreateSplit();
+    cpySql = SPLIT;
+    cpyFile = SPLIT;
+    If errMsg <> '';
+      Return;
+    EndIf;
+  EndIf;
   Monitor;
-    #$CMD('CPYF FROMFILE(' + WORK + ') TOFILE(' + target + ') MBROPT(*ADD) FMTOPT(*NOCHK)':2);
+    #$CMD('CPYF FROMFILE(' + WORK + ') TOFILE(' + cpyFile + ') MBROPT(*ADD) FMTOPT(*NOCHK)':2);
   On-Error;
-    errMsg = 'The journal entries could not be copied to ' + target + '. See the job log.';
+    errMsg = 'The journal entries could not be copied to ' + cpyFile + '. See the job log.';
   EndMon;
 
 End-Proc;
@@ -634,7 +671,7 @@ Dcl-Proc SetNulls;
              within group (order by ordinal_position) into :setLst
         from QSYS2.SYSCOLUMNS
         where system_table_schema = :tplLib and system_table_name = :tplNme;
-    RunSql('Update ' + tgtSql + ' set ' + setLst + ' where JOENTT in ' + NO_IMAGE);
+    RunSql('Update ' + cpySql + ' set ' + setLst + ' where ' + noImage);
   EndIf;
 
   // Set the null columns, one column at a time.  The records of both files are in the same order.
@@ -647,11 +684,191 @@ Dcl-Proc SetNulls;
   Exec SQL Open nullCols;
   Exec SQL Fetch next from nullCols into :colNme, :colPos;
   DoW %subst(sqlState:1:2) < '02' and errMsg = '';
-    RunSql('Update ' + tgtSql + ' as o set "' + colNme + '" = null where rrn(o) in (+
+    RunSql('Update ' + cpySql + ' as o set "' + colNme + '" = null where rrn(o) in (+
              Select rrn(w) from ' + WORK + ' as w where substr(w.JONVI,' + %char(colPos) + ',1) = ''1'')');
     Exec SQL Fetch next from nullCols into :colNme, :colPos;
   EndDo;
   Exec SQL Close nullCols;
+
+End-Proc;
+
+
+// Create the work file for a file with large object or XML columns.  It is the output file with the space
+// for the pointer in place of the value, so the record image fits.
+Dcl-Proc CreateSplit;
+  Dcl-S colNme varchar(128);
+  Dcl-S isLob char(1);
+  Dcl-S colLen int(10);
+  Dcl-S colLst varchar(30000);
+
+  Monitor;
+    #$CMD('DSPFFD FILE(' + Qual(tplLib:tplNme) + ') OUTPUT(*OUTFILE) OUTFILE(' + FIELDS + ')':2);
+  On-Error;
+    errMsg = 'The columns of ' + Qual(tplLib:tplNme) + ' could not be read. See the job log.';
+    Return;
+  EndMon;
+
+  Exec SQL Declare splitCols cursor for
+    Select c.system_column_name, case when c.data_type in ('CLOB','BLOB','DBCLOB','XML') then 'Y' else 'N' end,
+           f.whfldb
+      from QSYS2.SYSCOLUMNS as c
+      join (Select whfldb, row_number() over(order by whfobo) as colPos from QTEMP.EXPJRNW5) as f
+        on f.colPos = c.ordinal_position
+      where c.system_table_schema = :tplLib and c.system_table_name = :tplNme
+      order by c.ordinal_position;
+  Exec SQL Open splitCols;
+  Exec SQL Fetch next from splitCols into :colNme, :isLob, :colLen;
+  DoW %subst(sqlState:1:2) < '02';
+    If isLob = 'Y';
+      colLst += ', cast(null as char(' + %char(colLen) + ') for bit data) as "' + colNme + '"';
+    Else;
+      colLst += ', t."' + colNme + '"';
+    EndIf;
+    Exec SQL Fetch next from splitCols into :colNme, :isLob, :colLen;
+  EndDo;
+  Exec SQL Close splitCols;
+
+  RunSql('Create Table ' + SPLIT + ' as (+
+    Select ' + HEADER + colLst + ' +
+      from ' + WORK + ' as w left join ' + Quoted(tplLib:tplNme) + ' as t on 1 = 0) with no data');
+
+End-Proc;
+
+
+// Read the values of the large object and XML columns from the journal.  They follow the record image, in the
+// order of the columns, and there are 16 characters in front of every value.  The length of a value is in
+// the space for its pointer, 28 bytes before the end of it.
+Dcl-Proc ReadLobs;
+  Dcl-S colTyp varchar(8);
+  Dcl-S lenPos int(10);
+  Dcl-S colNbr int(10);
+  Dcl-S crtLst varchar(10000);
+  Dcl-S lenLst varchar(20000);
+  Dcl-S sumLst varchar(10000);
+  Dcl-S rcv char(10);
+  Dcl-S rcvLib char(10);
+  Dcl-S frmSeq varchar(21);
+  Dcl-S toSeq varchar(21);
+  Dcl-S badCnt int(20);
+
+  Exec SQL Declare lenCols cursor for
+    Select c.data_type, f.endPos - 27
+      from QSYS2.SYSCOLUMNS as c
+      join (Select whfobo + whfldb - 1 as endPos, row_number() over(order by whfobo) as colPos
+              from QTEMP.EXPJRNW5) as f
+        on f.colPos = c.ordinal_position
+      where c.system_table_schema = :tplLib and c.system_table_name = :tplNme
+        and c.data_type in ('CLOB','BLOB','DBCLOB','XML')
+      order by c.ordinal_position;
+  Exec SQL Open lenCols;
+  Exec SQL Fetch next from lenCols into :colTyp, :lenPos;
+  DoW %subst(sqlState:1:2) < '02';
+    colNbr += 1;
+    crtLst += ', LOBLEN' + %char(colNbr) + ' bigint';
+    lenLst += ', bigint(interpret(substr(ENTRY_DATA,' + %char(lenPos) + ',4) as int))';
+    If colTyp = 'DBCLOB'; // the length is in characters of 2 bytes
+      lenLst += ' * 2';
+    EndIf;
+    sumLst += ' + 16 + LOBLEN' + %char(colNbr);
+    Exec SQL Fetch next from lenCols into :colTyp, :lenPos;
+  EndDo;
+  Exec SQL Close lenCols;
+
+  RunSql('Create Table ' + LOBS + ' (LOBRCV varchar(10), LOBSEQ decimal(21,0), LOBDTA blob(2G)' + crtLst + ')');
+
+  // Only read the part of the journal that holds the entries.  This is done for one receiver at a time,
+  // because the sequence numbers can start over in a new receiver.
+  Exec SQL Declare receivers cursor for
+    Select jorcv, jorcvlib, char(min(dec(joseqn,20,0))), char(max(dec(joseqn,20,0)))
+      from QTEMP.EXPJRNW1
+      where joentl > :noImgLen
+      group by jorcv, jorcvlib;
+  Exec SQL Open receivers;
+  Exec SQL Fetch next from receivers into :rcv, :rcvLib, :frmSeq, :toSeq;
+  DoW %subst(sqlState:1:2) < '02' and errMsg = '';
+    RunSql('Insert into ' + LOBS + ' +
+      Select RECEIVER_NAME, SEQUENCE_NUMBER, ENTRY_DATA' + lenLst + ' +
+        from Table(QSYS2.DISPLAY_JOURNAL(+
+               JOURNAL_LIBRARY => ''' + %trim(jrnLib) + ''', JOURNAL_NAME => ''' + %trim(jrnNme) + ''', +
+               STARTING_RECEIVER_LIBRARY => ''' + %trim(rcvLib) + ''', +
+               STARTING_RECEIVER_NAME => ''' + %trim(rcv) + ''', STARTING_SEQUENCE => ' + %trim(frmSeq) + ', +
+               ENDING_RECEIVER_LIBRARY => ''' + %trim(rcvLib) + ''', +
+               ENDING_RECEIVER_NAME => ''' + %trim(rcv) + ''', ENDING_SEQUENCE => ' + %trim(toSeq) + ', +
+               OBJECT_LIBRARY => ''' + %trim(objLib) + ''', OBJECT_NAME => ''' + %trim(objNme) + ''', +
+               OBJECT_OBJTYPE => ''*FILE'', OBJECT_MEMBER => ''' + %trim(mbr) + ''', +
+               JOURNAL_CODES => ''R'')) as j +
+        where length(ENTRY_DATA) >= ' + %char(imgLen));
+    Exec SQL Fetch next from receivers into :rcv, :rcvLib, :frmSeq, :toSeq;
+  EndDo;
+  Exec SQL Close receivers;
+
+  // Make sure the lengths account for all of the data, so a wrong value is never exported
+  RunSql('Delete from ' + LOBS + ' where length(LOBDTA) <> ' + %char(imgLen) + sumLst);
+  If errMsg = '';
+    Exec SQL
+      Select count(*) into :badCnt
+        from QTEMP.EXPJRNW2 as w
+        where joentl > :noImgLen
+          and not exists (Select 1 from QTEMP.EXPJRNW7 where lobrcv = w.jorcv and lobseq = w.joseqn);
+    If sqlState <> '00000' or badCnt > 0;
+      errMsg = 'The large object columns of ' + %char(badCnt) + ' entries could not be read from the journal.';
+    EndIf;
+  EndIf;
+
+End-Proc;
+
+
+// Write the output file from the work file and the large object and XML values
+Dcl-Proc AddLobs;
+  Dcl-S colNme varchar(128);
+  Dcl-S colTyp varchar(8);
+  Dcl-S colCcsid int(10);
+  Dcl-S lenPos int(10);
+  Dcl-S colNbr int(10);
+  Dcl-S dtaPos varchar(10000); // position of the next value
+  Dcl-S value varchar(12000);
+  Dcl-S colLst varchar(30000);
+
+  dtaPos = %char(imgLen + 17);
+  Exec SQL Declare lobCols cursor for
+    Select c.system_column_name, c.data_type, coalesce(c.ccsid,0), f.endPos - 27
+      from QSYS2.SYSCOLUMNS as c
+      join (Select whfobo + whfldb - 1 as endPos, row_number() over(order by whfobo) as colPos
+              from QTEMP.EXPJRNW5) as f
+        on f.colPos = c.ordinal_position
+      where c.system_table_schema = :tplLib and c.system_table_name = :tplNme
+      order by c.ordinal_position;
+  Exec SQL Open lobCols;
+  Exec SQL Fetch next from lobCols into :colNme, :colTyp, :colCcsid, :lenPos;
+  DoW %subst(sqlState:1:2) < '02';
+    If colTyp in %list('CLOB':'BLOB':'DBCLOB':'XML');
+      colNbr += 1;
+      value = 'substr(d.LOBDTA,' + dtaPos + ',d.LOBLEN' + %char(colNbr) + ')';
+      dtaPos += '+16+d.LOBLEN' + %char(colNbr);
+      // The length and the bytes together are a value of that type, in the CCSID of the column
+      Select;
+        When colTyp = 'CLOB';
+          value = 'interpret(substr(d.LOBDTA,' + %char(lenPos) + ',4) concat ' + value +
+                  ' as clob(2G) ccsid ' + %char(colCcsid) + ')';
+        When colTyp = 'DBCLOB';
+          value = 'interpret(substr(d.LOBDTA,' + %char(lenPos) + ',4) concat ' + value +
+                  ' as dbclob(1G) ccsid ' + %char(colCcsid) + ')';
+        When colTyp = 'XML';
+          value = 'xmlparse(document ' + value + ' preserve whitespace)';
+      EndSl;
+      colLst += ', case when w."' + colNme + '" is not null then ' + value + ' end';
+    Else;
+      colLst += ', w."' + colNme + '"';
+    EndIf;
+    Exec SQL Fetch next from lobCols into :colNme, :colTyp, :colCcsid, :lenPos;
+  EndDo;
+  Exec SQL Close lobCols;
+
+  RunSql('Insert into ' + tgtSql + ' +
+    Select ' + HEADER + colLst + ' +
+      from ' + SPLIT + ' as w +
+      left join ' + LOBS + ' as d on d.LOBRCV = w.JORCV and d.LOBSEQ = w.JOSEQN +
+      order by rrn(w)');
 
 End-Proc;
 
@@ -696,6 +913,8 @@ Dcl-Proc CleanUp;
   Exec SQL Drop Table if exists QTEMP.EXPJRNW3;
   Exec SQL Drop Table if exists QTEMP.EXPJRNW4;
   Exec SQL Drop Table if exists QTEMP.EXPJRNW5;
+  Exec SQL Drop Table if exists QTEMP.EXPJRNW6;
+  Exec SQL Drop Table if exists QTEMP.EXPJRNW7;
 
 End-Proc;
 
