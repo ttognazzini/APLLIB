@@ -10,11 +10,13 @@ Ctl-Opt Option(*SrcStmt:*nounref) DftActGrp(*No) actgrp(*Caller) BndDir('APLLIB/
 /COPY APLLIB/QSRC,OTOSRVV1PR // Output Options DS and prototypes
 /Copy APLLIB/QSRC,OUTFLEV1PR // creates output files in the IFS in Excel, csv, or xml format
 /COPY QSRC,RMTOTQBRPR // Remote Output Queues - Report Driver
+/Copy QSRC,RMTOTQB2PR // Remote Output Queues - Load
 
 Dcl-F RMTOTQO1 printer usropn OFLIND(overflow) ;
 Dcl-S overflow ind;
 
 Dcl-S sqlStm varchar(2000);
+Dcl-S rows packed(9);
 
 // the whole remote system, printer queue and text go to the output file; the printed report cuts them
 Dcl-S rmtSysFul varchar(255);
@@ -51,26 +53,10 @@ Dcl-Proc Main;
   Write #PAGEHDR;
   AddOutfHeaders();
 
-  // build sql statement based on selection and sort criteria. The writer's name is the last part of its job
-  // name (number/user/name).
-  sqlStm = '+
-    Select +
-      q.Output_Queue_Library_Name, +
-      q.Output_Queue_Name, +
-      case q.Output_Queue_Status when ''HELD'' then ''HLD'' when ''RELEASED'' then ''RLS'' +
-        else coalesce(q.Output_Queue_Status, '''') end, +
-      coalesce(q.Remote_System_Name, ''''), +
-      coalesce(q.Remote_Printer_Queue, ''''), +
-      coalesce(substr(q.Writer_Job_Name, locate_in_string(q.Writer_Job_Name, ''/'', -1) + 1), ''''), +
-      coalesce(q.Writer_Job_Status, ''''), +
-      coalesce(q.Writer_Type, ''''), +
-      q.Number_Of_Files, +
-      coalesce(q.Text_Description, '''') +
-    From QSYS2.Output_Queue_Info q +
-    Where q.Remote_System_Name is not null';
-
-  // Add selection criteria
-  sqlStm += QueueWhere(rmtOtqBrDs.otqNme:rmtOtqBrDs.otqLib);
+  // load the queues the report parameters select, then read them in the report's order
+  RMTOTQB2(rmtOtqBrDs.otqNme:rmtOtqBrDs.otqLib:'RMTOTQB1TP':rows);
+  sqlStm = 'Select OtqLib, OtqNme, OtqSts, RmtSys, RmtPrtQ, WtrNme, WtrSts, WtrTyp, NbrFle, Txt +
+            From QTEMP/RMTOTQB1TP';
 
   // Add order by
   If rmtOtqBrDs.srtCde = 2;
@@ -186,7 +172,3 @@ Dcl-Proc AddOutfHeaders;
   #$AddChar('Text':'H');
 
 End-Proc;
-
-
-// QueueWhere: the output queues to list, shared with the list RMTOTQD1
-/Copy QSRC,RMTOTQWH

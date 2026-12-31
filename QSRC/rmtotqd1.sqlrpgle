@@ -5,6 +5,8 @@ Ctl-Opt Option(*SrcStmt:*nounref) DftActGrp(*No) ActGrp(*New) BndDir('APLLIB/APL
 // Every output queue that sends its spooled files to another system (it has a remote system), with the queue's
 // status, its writer and the writer's status. The options work with the queue and start, hold, release and end
 // its writer (RMTOTQB0). F21 prints the list through the output options (RMTOTQBR).
+// The queues are loaded into QTEMP/RMTOTQD1TP (RMTOTQB2) when the list starts, on F5 and after an option has run.
+// Paging, searching and positioning read that table, so the list stays as it was loaded until then.
 // Command WRKRMTOUTQ (RMTOTQC1) calls it with the output queue to list and the output: *PRINT, or a batch job,
 // prints the list without showing it.
 
@@ -16,6 +18,7 @@ Dcl-F RMTOTQF1 WorkStn SFile(SFL:RRN1) InfDS(dspDs) UsrOpn;
 /Copy QSRC,RMTOTQD1PR // Always include the prototype for the current program
 /Copy QSRC,RMTOTQB0PR // Remote output queues - navigator
 /Copy QSRC,RMTOTQBRPR // Remote output queues - report driver
+/Copy QSRC,RMTOTQB2PR // Remote output queues - load
 
 Dcl-S RRN1   Like(OutRRN1); // the relative record number for the SFL
 Dcl-S RRN1SV Like(OutRRN1); // the relative record number for the SFL
@@ -37,7 +40,6 @@ Dcl-S option  like(APLDCT.OPTION); // global variable to store the option parame
 Dcl-S message Varchar(256); // what the navigator reports back after an option
 
 Dcl-S sqlStm Varchar(5120); // used for the select statment for the fields
-Dcl-S sqlStmCnt like(sqlStm); // used to get the count of total records
 Dcl-S orderBy Varchar(1024); // used to build the order by clause
 Dcl-S Where Char(5); // used to change the first where to an and after the first use
 
@@ -207,6 +209,7 @@ End-Proc;
 
 // Update anything entered on the screen
 Dcl-Proc UpdateScreen;
+  Dcl-S optionRun Ind inz(*off);
 
   // Save the SFL options entered on the current screen
   SaveOptions();
@@ -237,10 +240,15 @@ Dcl-Proc UpdateScreen;
       positionToKey = optionsArray(1).key;
       ProcessLine();
       PopOptions();
+      optionRun = *on;
       If keyPressed = 'F3' or keyPressed = 'F12';
         Leave;
       EndIf;
     EndDo;
+    // an option can change a queue or its writer, so read them again
+    If optionRun and keyPressed <> 'F3';
+      LoadQueues();
+    EndIf;
   EndIf;
 
   // rebuild subfile so the options are cleared and the queue and writer states are current
@@ -392,36 +400,20 @@ Dcl-Proc BuildSQLStatement;
 
   Where = 'Where';
 
-  // the writer's name is the last part of its job name (number/user/name); a remote writer's name is not
-  // always the queue's
+  // the queues loaded in QTEMP; the names and types here are what the screen's search and position-to use
   sqlStm = '+
     Select * +
     From ( +
       Select +
-        cast(cast(q.Output_Queue_Library_Name as char(10)) concat q.Output_Queue_Name +
-             as char(20)) Key, +
-        cast(q.Output_Queue_Library_Name as char(10)) OtqLib, +
-        cast(q.Output_Queue_Name as char(10)) OtqNme, +
-        cast(case q.Output_Queue_Status when ''HELD'' then ''HLD'' when ''RELEASED'' then ''RLS'' +
-             else coalesce(q.Output_Queue_Status, '''') end as char(3)) OtqSts, +
-        cast(coalesce(q.Remote_System_Name, '''') as char(20)) RmtSys, +
-        cast(coalesce(substr(q.Writer_Job_Name, locate_in_string(q.Writer_Job_Name, ''/'', -1) + 1), '''') +
-             as char(10)) WtrNme, +
-        cast(coalesce(q.Writer_Job_Status, '''') as char(4)) WtrSts, +
-        cast(lpad(varchar(q.Number_Of_Files), 6) as char(6)) NbrFle +
-      From QSYS2.Output_Queue_Info q +
-      Where q.Remote_System_Name is not null';
-
-  // Get the total number of remote queues, this is used for a message at the bottom
-  sqlStmCnt = 'Select count(*) from (' + sqlStm + '))';
-  Exec SQL Prepare sqlStm3 From :sqlStmCnt;
-  Exec SQL Declare SQLCrs3 Cursor For sqlStm3;
-  Exec SQL Open  SQLCrs3;
-  Exec SQL Fetch next from sqlCrs3 into :totalNumberOfRows;
-  Exec SQL Close SQLCrs3;
-
-  // the output queues the command asked for go inside, on the catalog's own columns
-  sqlStm += QueueWhere(otqNmeFlt:otqLibFlt) + ')';
+        cast(OtqLib concat OtqNme as char(20)) Key, +
+        OtqLib, +
+        OtqNme, +
+        OtqSts, +
+        cast(RmtSys as char(20)) RmtSys, +
+        WtrNme, +
+        cast(WtrSts as char(4)) WtrSts, +
+        cast(lpad(varchar(NbrFle), 6) as char(6)) NbrFle +
+      From QTEMP/RMTOTQD1TP)';
 
   // Select Search Values
   If SchVal > '';
@@ -443,6 +435,15 @@ Dcl-Proc BuildSQLStatement;
   Exec SQL Open  SQLCrs;
   Exec SQL Get DIAGNOSTICS :NumberOfRows = DB2_NUMBER_ROWS;
   Exec SQL Close SQLCrs;
+
+End-Proc;
+
+
+// Load the output queues the command asked for into QTEMP/RMTOTQD1TP. The number loaded is the total in the message
+// at the bottom.
+Dcl-Proc LoadQueues;
+
+  RMTOTQB2(otqNmeFlt:otqLibFlt:'RMTOTQD1TP':totalNumberOfRows);
 
 End-Proc;
 
@@ -498,6 +499,7 @@ Dcl-Proc ProgramInitialization;
   fncDs = $GetFunctionKeys(psdsPgmNam:option:optDs:79);
   fncKeys = $NextFunctionKeys(fncDs);
 
+  LoadQueues();
   LoadSFL();
 
 End-Proc;
@@ -510,7 +512,3 @@ End-Proc;
 // Copies in procedures SaveOptions, PopOptions, SoprtOptions and Get Options
 // These never change so no point in duplicating the code in each program
 /Copy APLLIB/QSRC,$options
-
-
-// QueueWhere: the output queues to list, shared with the report RMTOTQB1
-/Copy QSRC,RMTOTQWH

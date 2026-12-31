@@ -39,10 +39,15 @@ EXPJRN FLPOHDR FROMDATE(120126) FROMTIME(080000) TODATE(120126)
 it to batch.
 :P.:HP2.What can not be exported:EHP2.
 :UL COMPACT.
-:LI.Files with large object columns, like CLOB or BLOB.
+:LI.Files with DATALINK columns.
 :LI.Minimized entries, from a journal with MINENTDTA(*FILE).
 :EUL.
 :P.The command ends with an error message in these cases.
+:P.:HP2.Large object and XML columns:EHP2.
+:P.The values of CLOB, BLOB, DBCLOB and XML columns are exported too. The
+journal is read a second time to get them, so a file with these columns
+takes longer. Column JOINCDAT is 1 for these entries, but the values in
+the output file are complete.
 :EHELP.
 .*---------------------------------------------------------------------
 :HELP   NAME='EXPJRN/OBJ'.Object - Help
