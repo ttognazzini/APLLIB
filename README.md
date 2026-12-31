@@ -112,6 +112,8 @@ written from `Documentation Template.docx` to the rules in `Documentation Standa
 | SPLTOPDF Spooled File to PDF V1 | Report PDFs on real paper with margins |
 | MOVSPLF Move Spooled Files V1 | Moving spooled files between output queues (replaces TK/MOVESPLF) |
 | DUPSPLF Duplicate Spooled File V1 | Copying a spooled file (replaces TAATOOL/DUPSPLF) |
+| Print Programs | The standard for a report: the prompt, driver and report programs, the report parameters, date values such as *MONTHEND-1, the output options and the Excel, CSV or XML file |
+| Fast List Programs V1 | The standard for a list over system information: load it once by API into QTEMP, reload on F5 |
 | SQL Command Documentation | The SQL command |
 | APLLIB commands, Program Master System, User Role System and the others | The older tools |
 
